@@ -1,9 +1,10 @@
 /**
- * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN ES6 THUẦN (CHẠY MƯỢT CPU)
+ * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN ES6 THUẦN V2 (CHẠY MƯỢT CPU)
  * ============================================================================
  * - Nạp trực tiếp từ window.LIENHOA_SITE_DATA (./data/site-data.js)
- * - Quick View, Tìm kiếm có dấu & không dấu, Đếm món từng nhóm, Giỏ đặt tạm
- * - 4 vị trí Video (preload="none", tự ngắt video khác khi phát), Lightbox ảnh
+ * - Tối ưu ngầm 4 hành trình thực khách (Quyết đoán, Cảm xúc, Gia đình, Thực dưỡng)
+ * - Đảo Buffet Suối Sen 6 quầy + Thực đơn 39 món + Lọc khẩu vị + Chi tiết 7 Mâm cỗ
+ * - 4 vị trí Video (preload="none", tự ngắt video khác khi phát), Lightbox, FAQ
  * - Đặt bàn 1 chạm tự động sao chép phiếu vào bộ nhớ tạm & mở Zalo
  * ============================================================================
  */
@@ -104,6 +105,7 @@
   }
 
   let activeCat = "all";
+  let activeTaste = "all";
   let searchQuery = "";
 
   function applyFontScale(idx, notifyUser = false) {
@@ -178,7 +180,7 @@
     if (!listEl) return;
 
     if (entries.length === 0) {
-      listEl.innerHTML = `<p style="font-size:0.9rem;color:var(--text-sub);margin-top:0.4rem;">Chưa có món chọn trước (Quý khách có thể đặt bàn ngay hoặc chọn trước món ở mục Thực đơn).</p>`;
+      listEl.innerHTML = `<p style="font-size:0.9rem;color:var(--text-sub);margin-top:0.4rem;">Chưa có món chọn trước (Quý khách có thể giữ bàn ngay hoặc chọn trước món ở mục Thực đơn).</p>`;
       if (totalRow) totalRow.hidden = true;
       if (clearBtn) clearBtn.hidden = true;
       return;
@@ -209,7 +211,88 @@
       .join("");
   }
 
-  /* ── Render Phân khu 3 & 4: Giá trị cốt lõi, Trải nghiệm & Không gian ── */
+  /* ── Render Hero Metrics, 4 Thẻ Hành Trình Nhu Cầu & Đảo Buffet Suối Sen ── */
+  function renderHeroAndJourneys() {
+    const metricsBar = $("#heroMetricsBar");
+    if (metricsBar && Array.isArray(DATA.hero?.metrics)) {
+      metricsBar.innerHTML = DATA.hero.metrics
+        .map(
+          (m) => `
+          <div class="hero-metric-item">
+            <strong class="hero-metric-val">${esc(m.value)}</strong>
+            <span class="hero-metric-lbl">${esc(m.label)}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const jGrid = $("#journeyCardsGrid");
+    if (jGrid && Array.isArray(DATA.journeyCards)) {
+      jGrid.innerHTML = DATA.journeyCards
+        .map(
+          (j) => `
+          <article class="journey-card">
+            <div class="journey-icon-row">
+              <span class="journey-icon" aria-hidden="true">${esc(j.icon)}</span>
+              <span class="journey-tag">${esc(j.tag)}</span>
+            </div>
+            <h3 class="balance-text">${balanceVi(j.title)}</h3>
+            <p>${esc(j.desc)}</p>
+            <button type="button" class="journey-cta-btn" data-journey-id="${esc(j.id)}">
+              ${esc(j.ctaText)} →
+            </button>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    const bf = DATA.buffetShowcase;
+    if (bf) {
+      if ($("#buffetPriceAdult")) $("#buffetPriceAdult").textContent = bf.priceAdult;
+      if ($("#buffetPriceNote")) $("#buffetPriceNote").textContent = bf.priceNote;
+
+      const mainBox = $("#buffetMainPhotoBox");
+      if (mainBox && bf.mainPhoto) {
+        mainBox.setAttribute("data-lightbox-src", bf.mainPhoto.fallback || bf.mainPhoto.src);
+        mainBox.setAttribute("data-lightbox-cap", bf.mainPhoto.caption);
+        mainBox.innerHTML = `
+          <img src="${esc(bf.mainPhoto.src)}" alt="${esc(bf.mainPhoto.caption)}" width="760" height="520" loading="lazy" ${fallbackAttr(bf.mainPhoto.fallback)}>
+          <span class="zoom-hint">🔍 Phóng to toàn cảnh Đảo Buffet</span>
+        `;
+      }
+
+      const galStrip = $("#buffetGalleryStrip");
+      if (galStrip && Array.isArray(bf.gallery)) {
+        galStrip.innerHTML = bf.gallery
+          .map(
+            (g) => `
+            <button type="button" data-lightbox-src="${esc(g.fallback || g.src)}" data-lightbox-cap="${esc(g.caption)}" aria-label="${esc(g.caption)}">
+              <img src="${esc(g.src)}" alt="${esc(g.caption)}" width="220" height="165" loading="lazy" ${fallbackAttr(g.fallback)}>
+            </button>
+          `
+          )
+          .join("");
+      }
+
+      const stGrid = $("#buffetStationsGrid");
+      if (stGrid && Array.isArray(bf.stations)) {
+        stGrid.innerHTML = bf.stations
+          .map(
+            (st) => `
+            <div class="buffet-station-item">
+              <strong>${esc(st.icon)} ${esc(st.name)}</strong>
+              <p>${esc(st.items)}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+  }
+
+  /* ── Render Giá trị cốt lõi, 5 Chuẩn Bếp Lành, Trải nghiệm & Không gian ── */
   function renderValuesAndSpaces() {
     const valGrid = $("#coreValuesGrid");
     if (valGrid && DATA.coreValues) {
@@ -221,6 +304,21 @@
             <h3 class="balance-text">${balanceVi(v.title)}</h3>
             <p>${esc(cleanNote(v.desc))}</p>
           </article>
+        `
+        )
+        .join("");
+    }
+
+    const cleanGrid = $("#cleanStandardsGrid");
+    if (cleanGrid && Array.isArray(DATA.cleanStandards)) {
+      cleanGrid.innerHTML = DATA.cleanStandards
+        .map(
+          (c) => `
+          <div class="clean-std-item">
+            <span class="clean-std-num">Chuẩn ${esc(c.code)}</span>
+            <strong>${esc(c.title)}</strong>
+            <p>${esc(c.detail)}</p>
+          </div>
         `
         )
         .join("");
@@ -285,7 +383,7 @@
     }
   }
 
-  /* ── Render Phân khu 5: Món yêu thích nhất & Thực đơn thông minh ── */
+  /* ── Render Món yêu thích nhất, Bộ lọc Khẩu vị & Thực đơn 39 món ── */
   function renderFavoritesAndTabs() {
     const favGrid = $("#favoritesGrid");
     if (favGrid && DATA.favoriteDishIds) {
@@ -311,8 +409,24 @@
         .join("");
     }
 
+    renderTastePills();
     renderCategoryTabs();
     renderMenuGrid();
+  }
+
+  function renderTastePills() {
+    const wrap = $("#tasteFilterPills");
+    if (!wrap || !Array.isArray(DATA.tasteFilters)) return;
+    wrap.innerHTML = DATA.tasteFilters
+      .map((tf) => {
+        const on = activeTaste === tf.id;
+        return `
+          <button type="button" class="taste-pill ${on ? "active" : ""}" data-taste-id="${esc(tf.id)}" aria-pressed="${on}">
+            ${esc(tf.label)}
+          </button>
+        `;
+      })
+      .join("");
   }
 
   function renderCategoryTabs() {
@@ -320,10 +434,11 @@
     if (!tabs || !DATA.categories) return;
     tabs.innerHTML = DATA.categories
       .map((c) => {
-        const count =
-          c.id === "all"
-            ? DATA.menu.length
-            : DATA.menu.filter((m) => m.category === c.id).length;
+        const count = (DATA.menu || []).filter((m) => {
+          if (c.id !== "all" && m.category !== c.id) return false;
+          if (activeTaste !== "all" && !(m.tasteTags || []).includes(activeTaste)) return false;
+          return true;
+        }).length;
         const on = activeCat === c.id;
         return `
           <button type="button" role="tab" aria-selected="${on}" class="cat-tab ${on ? "active" : ""}" data-cat-id="${esc(c.id)}">
@@ -345,8 +460,9 @@
 
     const list = (DATA.menu || []).filter((m) => {
       if (activeCat !== "all" && m.category !== activeCat) return false;
+      if (activeTaste !== "all" && !(m.tasteTags || []).includes(activeTaste)) return false;
       if (!qRaw) return true;
-      const fullText = `${m.name} ${m.desc} ${m.healthNote} ${m.badge || ""}`;
+      const fullText = `${m.name} ${m.desc} ${m.ingredients || ""} ${m.healthNote} ${m.suitability || ""} ${m.badge || ""}`;
       return (
         fullText.toLowerCase().includes(qRaw) ||
         stripDiacritics(fullText).includes(qNorm)
@@ -369,6 +485,7 @@
             ${m.badge ? `<span class="dish-pill">${esc(m.badge)}</span>` : ""}
           </div>
           <div class="dish-info">
+            ${m.suitability ? `<span class="dish-suitability-tag">${esc(m.suitability)}</span>` : ""}
             <div class="dish-top-row">
               <h3 class="balance-text">${balanceVi(m.name)}</h3>
               <span class="dish-price-tag">${formatMoney(m.price)}</span>
@@ -376,10 +493,10 @@
             <p class="dish-desc-txt">${esc(cleanNote(m.desc))}</p>
             <p class="dish-health-txt">🌿 ${esc(cleanNote(m.healthNote))}</p>
             <div class="dish-btn-pair">
-              <button type="button" class="lh-btn lh-btn-outline" style="padding-inline:0.75rem;" data-quick-view="${esc(m.id)}">
-                Xem nhanh
+              <button type="button" class="lh-btn lh-btn-outline" style="padding-inline:0.65rem;" data-quick-view="${esc(m.id)}">
+                Chi tiết
               </button>
-              <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.75rem;" data-add-cart="${esc(m.id)}">
+              <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.65rem;" data-add-cart="${esc(m.id)}">
                 + Chọn món
               </button>
             </div>
@@ -390,7 +507,7 @@
       .join("");
   }
 
-  /* ── Render Phân khu 6, 7, 8: Tiệc cưới & 7 Mâm cỗ, Căn bếp, Reels & SEO ── */
+  /* ── Render Tiệc cưới & 7 Mâm cỗ chi tiết, Căn bếp, Reels, Cẩm nang & FAQ ── */
   function renderFeastsFounderAndWellness() {
     const fw = DATA.feastAndWedding;
     if (fw) {
@@ -415,35 +532,55 @@
       const fGrid = $("#feastPackagesGrid");
       if (fGrid && Array.isArray(fw.packages)) {
         fGrid.innerHTML = fw.packages
-          .map(
-            (pkg) => `
-            <article class="lh-dish-card">
-              <div class="dish-img-box" data-lightbox-src="${esc(pkg.imageFallback || pkg.image)}" data-lightbox-cap="${esc(pkg.name)} — ${formatMoney(pkg.price)}">
-                <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" width="600" height="450" loading="lazy" ${fallbackAttr(pkg.imageFallback)}>
-                ${pkg.badge ? `<span class="dish-pill">${esc(pkg.badge)}</span>` : ""}
-              </div>
-              <div class="dish-info">
-                <div class="feast-meta-row">
-                  <span class="feast-chip">🍲 ${esc(pkg.dishCount)}</span>
-                  <span class="feast-chip">👨‍👩‍👧‍👦 ${esc(pkg.guests)}</span>
+          .map((pkg) => {
+            const samplePreview = Array.isArray(pkg.sampleDishes)
+              ? pkg.sampleDishes.slice(0, 4)
+              : [];
+            const moreCount =
+              Array.isArray(pkg.sampleDishes) && pkg.sampleDishes.length > 4
+                ? pkg.sampleDishes.length - 4
+                : 0;
+            return `
+              <article class="lh-dish-card">
+                <div class="dish-img-box" data-feast-detail="${esc(pkg.id)}">
+                  <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" width="600" height="450" loading="lazy" ${fallbackAttr(pkg.imageFallback)}>
+                  ${pkg.badge ? `<span class="dish-pill">${esc(pkg.badge)}</span>` : ""}
                 </div>
-                <div class="dish-top-row">
-                  <h3 class="balance-text">${balanceVi(pkg.name)}</h3>
-                  <span class="dish-price-tag">${formatMoney(pkg.price)}</span>
+                <div class="dish-info">
+                  <div class="feast-meta-row">
+                    <span class="feast-chip">🍲 ${esc(pkg.dishCount)}</span>
+                    <span class="feast-chip">👨‍👩‍👧‍👦 ${esc(pkg.guests)}</span>
+                  </div>
+                  <div class="dish-top-row">
+                    <h3 class="balance-text">${balanceVi(pkg.name)}</h3>
+                    <span class="dish-price-tag">${formatMoney(pkg.price)}</span>
+                  </div>
+                  <p class="dish-desc-txt">${esc(cleanNote(pkg.desc))}</p>
+                  ${
+                    samplePreview.length
+                      ? `<ul class="feast-preview-list">
+                          ${samplePreview.map((d) => `<li>• ${esc(d)}</li>`).join("")}
+                          ${moreCount > 0 ? `<li style="color:var(--accent-bronze-text);font-weight:700;">+ ${moreCount} món khác trong mâm...</li>` : ""}
+                        </ul>`
+                      : ""
+                  }
+                  <div class="dish-btn-pair">
+                    <button type="button" class="lh-btn lh-btn-outline" style="padding-inline:0.6rem;" data-feast-detail="${esc(pkg.id)}">
+                      Xem thực đơn
+                    </button>
+                    <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.6rem;" data-select-feast="${esc(pkg.id)}">
+                      + Chọn gói cỗ
+                    </button>
+                  </div>
                 </div>
-                <p class="dish-desc-txt" style="margin-bottom:1rem;">${esc(cleanNote(pkg.desc))}</p>
-                <button type="button" class="lh-btn lh-btn-primary" style="margin-top:auto;width:100%;" data-select-feast="${esc(pkg.id)}">
-                  Chọn gói này (${formatMoney(pkg.price)})
-                </button>
-              </div>
-            </article>
-          `
-          )
+              </article>
+            `;
+          })
           .join("");
       }
     }
 
-    // Người sáng lập & Trong căn bếp (hiển thị duy nhất 1 lần)
+    // Người sáng lập & Trong căn bếp
     const fk = DATA.founderAndKitchen;
     if (fk) {
       if ($("#founderQuote")) $("#founderQuote").innerHTML = balanceVi(fk.quote);
@@ -505,7 +642,7 @@
         .join("");
     }
 
-    // Góc Sống Lành SEO Hải Dương
+    // Góc Sống Lành & Cẩm nang thực dưỡng
     const seoGrid = $("#seoArticlesGrid");
     if (seoGrid && Array.isArray(DATA.seoArticles)) {
       seoGrid.innerHTML = DATA.seoArticles
@@ -526,9 +663,27 @@
         )
         .join("");
     }
+
+    // Câu hỏi thường gặp (FAQ Accordion)
+    const faqList = $("#faqAccordionList");
+    if (faqList && Array.isArray(DATA.faqs)) {
+      faqList.innerHTML = DATA.faqs
+        .map(
+          (f, i) => `
+          <details class="lh-faq-item" ${i === 0 ? "open" : ""}>
+            <summary>
+              <span>${esc(f.q)}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="lh-faq-answer">${esc(f.a)}</div>
+          </details>
+        `
+        )
+        .join("");
+    }
   }
 
-  /* ── Hộp thoại Modal đa năng (Quick View / Video / Lightbox / Bài viết) ── */
+  /* ── Hộp thoại Modal đa năng ── */
   function openModal(html) {
     const bd = $("#lhModalBackdrop");
     const body = $("#lhModalBody");
@@ -552,7 +707,6 @@
 
   /* ── Kết nối sự kiện toàn trang ── */
   function bindAllEvents() {
-    // Ngày mặc định là hôm nay
     const dateInput = $("#bookDate");
     if (dateInput && !dateInput.value) {
       const now = new Date();
@@ -586,6 +740,11 @@
       $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    // Đặt nhanh suất Buffet 119.000đ từ khu vực Đảo Buffet
+    $("#btnBookBuffetQuick")?.addEventListener("click", () => {
+      addToCart("buffet-hang-ngay", true);
+    });
+
     // Hộp chiếu phim Hero (Vị trí Video 1)
     $("#btnPlayHeroFilm")?.addEventListener("click", () => {
       const h = DATA.hero;
@@ -600,6 +759,16 @@
           </div>
         </div>
       `);
+    });
+
+    // Bộ lọc nhanh theo khẩu vị (Taste Filters)
+    $("#tasteFilterPills")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-taste-id]");
+      if (!btn) return;
+      activeTaste = btn.dataset.tasteId || "all";
+      renderTastePills();
+      renderCategoryTabs();
+      renderMenuGrid();
     });
 
     // Lọc danh mục & Tìm kiếm có dấu / không dấu
@@ -618,10 +787,27 @@
 
     $("#btnResetSearch")?.addEventListener("click", () => {
       activeCat = "all";
+      activeTaste = "all";
       searchQuery = "";
       if ($("#menuSearchInput")) $("#menuSearchInput").value = "";
+      renderTastePills();
       renderCategoryTabs();
       renderMenuGrid();
+    });
+
+    // Thẻ ghi chú nhanh 1 chạm trong biểu mẫu đặt bàn
+    $$("[data-note-append]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const noteEl = $("#bookNote");
+        const phrase = chip.dataset.noteAppend || "";
+        if (!noteEl || !phrase) return;
+        const cur = noteEl.value.trim();
+        if (!cur.toLowerCase().includes(phrase.toLowerCase())) {
+          noteEl.value = cur ? `${cur}; ${phrase}` : phrase;
+          chip.classList.add("active");
+          toast(`Đã thêm ghi chú: ${phrase}`);
+        }
+      });
     });
 
     // Làm trống giỏ món
@@ -721,21 +907,62 @@
       if (e.key === "Escape") closeModal();
     });
 
-    // Ủy quyền click toàn trang (Quick View, Thêm giỏ, Chọn gói cỗ, Chọn tầng, Lightbox, Bài viết)
+    // Ủy quyền click toàn trang
     document.addEventListener("click", (e) => {
+      // 1. Điều hướng thông minh từ 4 Thẻ Hành Trình Nhu Cầu
+      const jBtn = e.target.closest("[data-journey-id]");
+      if (jBtn) {
+        const card = (DATA.journeyCards || []).find((x) => x.id === jBtn.dataset.journeyId);
+        if (!card) return;
+        if (card.actionType === "book-preset") {
+          const zSel = $("#bookZone");
+          if (zSel && card.presetZone) {
+            const opt = Array.from(zSel.options).find((o) => o.value.includes("Tầng 2"));
+            if (opt) zSel.value = opt.value;
+          }
+          if ($("#bookNote") && card.presetNote && !$("#bookNote").value.trim()) {
+            $("#bookNote").value = card.presetNote;
+          }
+          toast("Đã chọn sẵn khu vực Bàn Trà Thiền Tầng 2 yên tĩnh!");
+          $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (card.actionType === "scroll-target" && card.targetSelector) {
+          $(card.targetSelector)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (card.actionType === "filter-taste" && card.tasteFilter) {
+          activeCat = "all";
+          activeTaste = card.tasteFilter;
+          renderTastePills();
+          renderCategoryTabs();
+          renderMenuGrid();
+          toast("Đã lọc danh sách món ăn phù hợp theo nhu cầu của quý khách!");
+          $("#menuSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
+
+      // 2. Chi tiết món ăn & Nguyên liệu dưỡng sinh (Quick View)
       const qvBtn = e.target.closest("[data-quick-view]");
       if (qvBtn) {
         const dish = (DATA.menu || []).find((m) => m.id === qvBtn.dataset.quickView);
         if (!dish) return;
         openModal(`
-          <div style="display:grid;gap:1rem;">
+          <div style="display:grid;gap:0.95rem;">
             <img src="${esc(dish.image)}" alt="${esc(dish.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;" ${fallbackAttr(dish.imageFallback)}>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              ${dish.badge ? `<span class="eyebrow-tag" style="margin:0;">${esc(dish.badge)}</span>` : ""}
+              ${dish.suitability ? `<span class="dish-suitability-tag" style="margin:0;padding:0.32rem 0.75rem;">${esc(dish.suitability)}</span>` : ""}
+            </div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
-              <h3 class="balance-text" style="font-size:1.45rem;">${balanceVi(dish.name)}</h3>
+              <h3 class="balance-text" style="font-size:1.42rem;">${balanceVi(dish.name)}</h3>
               <span class="dish-price-tag" style="font-size:1.35rem;">${formatMoney(dish.price)}</span>
             </div>
             <p style="color:var(--text-sub);">${esc(cleanNote(dish.desc))}</p>
-            <p class="dish-health-txt" style="margin:0;">🌿 <strong>Công dụng sức khỏe:</strong> ${esc(cleanNote(dish.healthNote))}</p>
+            ${
+              dish.ingredients
+                ? `<div class="modal-info-box">🥢 <strong>Nguyên liệu tuyển chọn:</strong> ${esc(dish.ingredients)}</div>`
+                : ""
+            }
+            <p class="dish-health-txt" style="margin:0;">🌿 <strong>Giá trị dưỡng sinh:</strong> ${esc(cleanNote(dish.healthNote))}</p>
+            <div style="font-size:0.84rem;color:var(--text-sub);">🪷 Hỗ trợ chế biến riêng <strong>Không Ngũ Vị Tân (không hành, tỏi)</strong> khi quý khách dặn trước trong phiếu đặt bàn.</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
               <button type="button" class="lh-btn lh-btn-primary" style="flex:1 1 200px;" data-add-cart="${esc(dish.id)}">
                 + Chọn món vào giỏ đặt bàn
@@ -743,6 +970,46 @@
               <a href="#bookingSection" class="lh-btn lh-btn-outline" onclick="document.getElementById('btnCloseLhModal').click();">
                 Đi tới phiếu đặt bàn
               </a>
+            </div>
+          </div>
+        `);
+        return;
+      }
+
+      // 3. Chi tiết thực đơn từng gói Mâm cỗ (500k -> 1.000k)
+      const fdBtn = e.target.closest("[data-feast-detail]");
+      if (fdBtn) {
+        const pkg = (DATA.feastAndWedding?.packages || []).find((p) => p.id === fdBtn.dataset.feastDetail);
+        if (!pkg) return;
+        openModal(`
+          <div style="display:grid;gap:0.95rem;">
+            <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;" ${fallbackAttr(pkg.imageFallback)}>
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+              <span class="feast-chip">🍲 ${esc(pkg.dishCount)}</span>
+              <span class="feast-chip">👨‍👩‍👧‍👦 ${esc(pkg.guests)}</span>
+              ${pkg.badge ? `<span class="dish-suitability-tag" style="margin:0;">${esc(pkg.badge)}</span>` : ""}
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+              <h3 class="balance-text" style="font-size:1.42rem;">${balanceVi(pkg.name)}</h3>
+              <span class="dish-price-tag" style="font-size:1.38rem;">${formatMoney(pkg.price)}</span>
+            </div>
+            <p style="color:var(--text-sub);">${esc(cleanNote(pkg.desc))}</p>
+            ${
+              Array.isArray(pkg.sampleDishes)
+                ? `<div>
+                    <strong style="display:block;color:var(--brand-green);margin-bottom:0.5rem;">📋 Thực đơn các món tiêu biểu trong mâm:</strong>
+                    <ul class="modal-feast-checklist">
+                      ${pkg.sampleDishes.map((d) => `<li>✓ ${esc(d)}</li>`).join("")}
+                    </ul>
+                  </div>`
+                : ""
+            }
+            <p style="font-size:0.86rem;color:var(--text-sub);">💡 Gia chủ có thể linh hoạt đổi món tương đương theo khẩu vị gia đình hoặc dặn nấu riêng Không Ngũ Vị Tân để dâng cúng Phật &amp; gia tiên trang nghiêm.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+              <button type="button" class="lh-btn lh-btn-primary" style="flex:1 1 220px;" data-select-feast="${esc(pkg.id)}" onclick="document.getElementById('btnCloseLhModal').click();">
+                + Chọn gói mâm này (${formatMoney(pkg.price)})
+              </button>
+              <a href="tel:0933286133" class="lh-btn lh-btn-outline">📞 Gọi tư vấn thực đơn</a>
             </div>
           </div>
         `);
@@ -800,8 +1067,12 @@
       if (lbEl) {
         openModal(`
           <figure style="text-align:center;">
-            <img src="${esc(lbEl.dataset.lightboxSrc)}" alt="${esc(lbEl.dataset.lightboxCap || "")}" style="max-height:74vh;margin-inline:auto;border-radius:12px;">
-            <figcaption style="margin-top:0.75rem;font-weight:600;">${esc(lbEl.dataset.lightboxCap || "")}</figcaption>
+            <img src="${esc(lbEl.dataset.lightboxSrc)}" alt="${esc(lbEl.dataset.lightboxCap || "Hình ảnh Liên Hoa Chay")}" style="max-height:74vh;margin:0 auto;border-radius:12px;">
+            ${
+              lbEl.dataset.lightboxCap
+                ? `<figcaption style="margin-top:0.75rem;color:var(--text-sub);font-weight:600;">${esc(lbEl.dataset.lightboxCap)}</figcaption>`
+                : ""
+            }
           </figure>
         `);
         return;
@@ -812,12 +1083,15 @@
         const art = (DATA.seoArticles || []).find((a) => a.id === artBtn.dataset.readArticle);
         if (!art) return;
         openModal(`
-          <article>
-            <span class="eyebrow-tag">${esc(art.tag)} • ${esc(art.readTime)}</span>
-            <h3 class="balance-text" style="font-size:1.45rem;margin-bottom:0.95rem;">${balanceVi(art.title)}</h3>
-            <img src="${esc(art.image)}" alt="${esc(art.title)}" style="width:100%;max-height:340px;object-fit:cover;border-radius:12px;margin-bottom:1rem;" ${fallbackAttr(art.imageFallback)}>
-            <div style="display:grid;gap:0.85rem;color:var(--text-sub);">
-              ${(art.content || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+          <article style="display:grid;gap:0.95rem;">
+            <span class="eyebrow-tag" style="justify-self:start;margin:0;">${esc(art.tag)} • ${esc(art.readTime)}</span>
+            <h3 class="balance-text" style="font-size:1.45rem;">${balanceVi(art.title)}</h3>
+            <img src="${esc(art.image)}" alt="${esc(art.title)}" style="width:100%;max-height:330px;object-fit:cover;border-radius:14px;" ${fallbackAttr(art.imageFallback)}>
+            ${(art.content || []).map((p) => `<p style="color:var(--text-main);">${esc(p)}</p>`).join("")}
+            <div style="padding-top:0.5rem;">
+              <a href="#bookingSection" class="lh-btn lh-btn-primary" onclick="document.getElementById('btnCloseLhModal').click();">
+                Đặt bàn / Đặt mâm cỗ Liên Hoa Chay
+              </a>
             </div>
           </article>
         `);
@@ -827,6 +1101,7 @@
 
   /* ── Khởi chạy ── */
   applyFontScale(fontIdx, false);
+  renderHeroAndJourneys();
   renderValuesAndSpaces();
   renderFavoritesAndTabs();
   renderFeastsFounderAndWellness();
