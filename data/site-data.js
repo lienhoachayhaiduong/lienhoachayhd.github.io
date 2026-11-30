@@ -1,12 +1,13 @@
 /**
  * DỮ LIỆU TRUNG TÂM DUY NHẤT — NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG
  * ============================================================================
- * Hướng dẫn dành cho Chủ quán / Quản lý:
- * - Chỉ cần mở tệp này bằng Notepad để đổi giá, sửa tên món hoặc thay ảnh mới.
- * - Khi có bộ ảnh chụp mới từ quán, chỉ cần chép ảnh vào ./assets/images/food/
- *   rồi đổi đường dẫn ở dòng "image" của món tương ứng.
- * - Tất cả đường dẫn ảnh & video đều dùng tương đối "./assets/..." để chạy mượt
- *   cả trên máy tính lẫn trên https://lienhoachayhaiduong.vn/.
+ * Nguồn dữ liệu đối chiếu 100% chính chủ từ kho D:\Lienhoa:
+ * - Bảng giá Buffet để bàn thật (IMG_5694.HEIC):
+ *   + Thứ 4, Thứ 7 & Chủ Nhật: Người lớn 129.000đ • Trẻ em (1m–dưới 1,3m) 65.000đ • Dưới 1m Miễn phí.
+ *   + Ngày Rằm & Mùng 1 Âm lịch: Người lớn 169.000đ • Trẻ em (1m–dưới 1,3m) 85.000đ • Dưới 1m Miễn phí.
+ *   + Thứ 2, Thứ 3, Thứ 5 & Thứ 6: Phục vụ Menu Gọi Món Nóng, Lẩu Chay Ninh 8 Giờ & Đặt Mâm Cỗ / Tiệc Đoàn.
+ *   + Giờ mở cửa: Trưa từ 11h00 (11:00–13:30) • Tối từ 18h00 (18:00–20:30). Giá chưa gồm VAT 8%.
+ * - 08 Gói Mâm Cỗ Chay & 05 Bảng Thực Đơn Set Cỗ chính chủ (500k, 550k, 600k, 650k, 700k, 750k, 800k, 1.000k–1.100k).
  * ============================================================================
  */
 
@@ -29,7 +30,7 @@ window.LIENHOA_SITE_DATA = {
       qrZalo: "./assets/images/qr-zalo-lienhoa.jpg",
       email: "lienhoachayhd@gmail.com",
       address: "Lô 94.7 Đường Trường Chinh (Đối diện đường Hoàng Quốc Việt), Phường Tứ Minh, Thành phố Hải Dương",
-      hours: "Trưa 11:00 – 13:30 & Tối 18:00 – 20:30 (Phục vụ tất cả các ngày trong tuần)",
+      hours: "Trưa từ 11h00 (11:00 – 13:30) & Tối từ 18h00 (18:00 – 20:30) tất cả các ngày trong tuần",
       mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=L%C3%B4+94.7+%C4%90%C6%B0%E1%BB%9Dng+Tr%C6%B0%E1%BB%9Dng+Chinh+Ph%C6%B0%E1%BB%9Dng+T%E1%BB%A9+Minh+H%E1%BA%A3i+D%C6%B0%C6%A1ng",
       mapsEmbedUrl: "https://maps.google.com/maps?q=L%C3%B4%2094.7%20%C4%90%C6%B0%E1%BB%9Dng%20Tr%C6%B0%E1%BB%9Dng%20Chinh,%20T%E1%BB%A9%20Minh,%20H%E1%BA%A3i%20D%C6%B0%C6%A1ng&t=&z=16&ie=UTF8&iwloc=&output=embed",
       fanpageUrl: "https://www.facebook.com/profile.php?id=61559156548781",
@@ -44,13 +45,13 @@ window.LIENHOA_SITE_DATA = {
   },
 
   hero: {
-    eyebrow: "Không Gian Ẩm Thực Thuần Chay & Tiệc Chay Thanh Tịnh • TP. Hải Dương",
+    eyebrow: "Đệ Nhất Buffet Chay Suối Sen Tại Hải Dương • 129.000đ (Thứ 4, 7, CN) & 169.000đ (Rằm, Mùng 1)",
     manifestoLines: [
-      "Dưỡng Thân Bằng Vị Ngọt Thuần Khiết Của Đất Mẹ,",
-      "An Tâm Giữa Nếp Gỗ Trầm Ấm Dịu Êm,",
-      "Sáng Trí Trong Từng Khoảnh Khắc Sum Vầy."
+      "Đảo Buffet Chay Suối Sen",
+      "Thưởng Thức 35+ Món Tươi Nóng,",
+      "Trọn Vị Ngọt Lành Ninh 8 Giờ."
     ],
-    subtitle: "Chốn dừng chân thanh lịch tại Lô 94.7 đại lộ Trường Chinh — nơi hội tụ Đảo Buffet Suối Sen 35+ món hàng ngày 119.000đ, thực đơn 41+ món chay dưỡng sinh ninh củ quả 8 giờ và dịch vụ Mâm cỗ – Tiệc cưới chay trọn gói.",
+    subtitle: "Điểm hẹn ẩm thực thuần chay hàng đầu tại Lô 94.7 đại lộ Trường Chinh (P. Tứ Minh, TP. Hải Dương) — Đảo Buffet Suối Sen 35+ món Thứ 4, Thứ 7 & Chủ Nhật chỉ 129.000đ/người lớn (Trẻ em 65.000đ), Đại Tiệc Buffet Rằm & Mùng 1 (169.000đ), thực đơn Gọi món – Lẩu chay Thứ 2, 3, 5, 6 và 08 gói Mâm cỗ – Tiệc cưới chay trọn gói.",
     heroImage: "./assets/images/space/space-10.webp",
     heroImageFallback: "./assets/images/space/space-10.jpg",
     filmSrc: "./assets/videos/video-lien-hoa-chay.mp4",
@@ -59,7 +60,7 @@ window.LIENHOA_SITE_DATA = {
     orbitalDishes: [
       {
         dishId: "com-cuon-ngu-sac",
-        label: "Cơm Cuộn Ngũ Sắc",
+        label: "Thố Mix Sushi & Sashimi",
         image: "./assets/images/food/food-08.webp",
         fallback: "./assets/images/food/food-08.jpg",
         pos: "center"
@@ -80,14 +81,14 @@ window.LIENHOA_SITE_DATA = {
       },
       {
         dishId: "goi-ngo-sen",
-        label: "Gỏi Ngó Sen Tươi",
+        label: "Nộm Rong Sụn & Ngó Sen",
         image: "./assets/images/food/food-17.webp",
         fallback: "./assets/images/food/food-17.jpg",
         pos: "bottom-right"
       },
       {
         dishId: "nam-dui-ga-kho-tieu",
-        label: "Nấm Đông Cô Khía Hoa",
+        label: "Nấm Kho Tiêu Xanh",
         image: "./assets/images/food/food-53.webp",
         fallback: "./assets/images/food/food-53.jpg",
         pos: "bottom-left"
@@ -98,13 +99,13 @@ window.LIENHOA_SITE_DATA = {
         num: "35",
         sup: "+",
         value: "35+ Món Nóng",
-        label: "Đảo Buffet Suối Sen 119.000đ"
+        label: "Buffet T4, T7, CN (129k) & Rằm/M1 (169k)"
       },
       {
         num: "41",
         sup: "+",
         value: "41+ Thực Đơn",
-        label: "Món Ký Danh & Thực Dưỡng"
+        label: "Món Ký Danh & Lẩu Chay Cả Tuần"
       },
       {
         num: "08",
@@ -113,22 +114,22 @@ window.LIENHOA_SITE_DATA = {
         label: "Ngọt Thanh Không Mì Chính"
       },
       {
-        num: "07",
+        num: "08",
         sup: "gói",
-        value: "07 Gói Mâm Cỗ",
-        label: "Cúng Rằm & Tiệc Cưới Trọn Gói"
+        value: "08 Gói Mâm Cỗ",
+        label: "Từ 500k Đến 1.100k Có Bảng Món Thật"
       }
     ]
   },
 
-  // 4 Thẻ hành trình nhu cầu (Ngầm tối ưu trọn vẹn cho 4 nhóm tâm lý thực khách)
+  // 4 Thẻ hành trình nhu cầu (Ngầm tối ưu trọn vẹn cho 4 nhóm tâm lý thực khách DISC)
   journeyCards: [
     {
       id: "journey-vip",
       icon: "🍵",
       tag: "Nhanh Gọn • Riêng Tư • Chuẩn Mực",
       title: "Tiếp Khách Quý & Họp Mặt Tinh Tế",
-      desc: "Không gian bàn trà Tầng 2 tĩnh lặng, lên món ký danh chuẩn giờ (Súp Đông Trùng, Cơm Bí Ngô Hạt Sen, Lẩu Trường Thọ), đỗ ô tô rộng ngay mặt đại lộ và xuất hóa đơn công ty đầy đủ.",
+      desc: "Không gian bàn trà Tầng 2 tĩnh lặng, phục vụ cả tuần các món ký danh chuẩn vị (Thố Mix Sushi & Sashimi chay, Nấm hầu thủ sốt tiêu đen, Lẩu Trường Thọ), đỗ ô tô ngay cửa và xuất hóa đơn VAT 8%.",
       ctaText: "Giữ bàn Tầng 2 trong 30 giây",
       actionType: "book-preset",
       presetZone: "Không Gian Tĩnh Lạc & Bàn Trà Thiền — Tầng 2",
@@ -138,10 +139,10 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "journey-buffet",
       icon: "🪷",
-      tag: "119.000đ • Đảo Suối Sen Khói Sương",
-      title: "Hẹn Hò Bạn Bè & Thưởng Thức Buffet",
-      desc: "Dạo bước quanh đảo suối sen làn sương mát lành với hơn 35 món đổi mới mỗi ngày: từ Phở cuốn, Nem sen, Nấm rang muối, Pizza đút lò tới quầy Chè dưỡng nhan 8 vị.",
-      ctaText: "Khám phá Đảo Buffet 35+ món",
+      tag: "129k (T4, T7, CN) • 169k (Rằm, Mùng 1)",
+      title: "Hẹn Hò Bạn Bè & Thưởng Thức Đảo Buffet",
+      desc: "Dạo bước quanh đảo suối sen làn sương mát lành: Phở cuốn, Nem thính, Bắp ram chiên cốm, Nấm rang muối, Bánh bao nấm hương cùng quầy Chè 9 vị & Trà thảo mộc tự chọn.",
+      ctaText: "Xem lịch & Đặt vé Đảo Buffet",
       actionType: "scroll-target",
       targetSelector: "#buffetShowcaseSection"
     },
@@ -149,8 +150,8 @@ window.LIENHOA_SITE_DATA = {
       id: "journey-family",
       icon: "💛",
       tag: "Ấm Áp Gia Đình • Hiếu Kính Ông Bà",
-      title: "Sum Vầy Đa Thế Hệ & Cỗ Cúng Gia Tiên",
-      desc: "Sảnh gỗ Tầng 1 phẳng rộng dễ đi lại cho các cụ cao tuổi, ghế em bé chu đáo, nhiều món hầm mềm ấm bụng dễ tiêu và 07 gói mâm cỗ Rằm – Mùng 1 giao nóng đúng giờ lễ.",
+      title: "Sum Vầy Đa Thế Hệ & 08 Gói Cỗ Cúng",
+      desc: "Sảnh gỗ Tầng 1 phẳng rộng dễ đi lại cho ông bà, vé trẻ em ưu đãi rõ ràng (65k/85k, bé dưới 1m miễn phí) và 08 gói mâm cỗ từ 500.000đ đến 1.100.000đ giao nóng đúng giờ cúng lễ.",
       ctaText: "Xem món mềm ấm cho Gia đình",
       actionType: "filter-taste",
       tasteFilter: "elder-kids"
@@ -171,12 +172,12 @@ window.LIENHOA_SITE_DATA = {
     {
       icon: "🪷",
       title: "Không Gian Thiền Mộc 2 Tầng",
-      desc: "Kiến trúc gỗ mái ngói Á Đông trầm ấm với đảo suối sen tầng 1 thoáng rộng, phòng trà vòm trăng tầng 2 yên tĩnh và bãi đỗ xe ô tô ngay cửa quán."
+      desc: "Kiến trúc gỗ mái ngói Á Đông trầm ấm với đảo suối sen tầng 1 thoáng rộng, phòng trà vòm trăng tầng 2 yên tĩnh và bãi đỗ xe ô tô ngay mặt đại lộ Trường Chinh."
     },
     {
       icon: "🌱",
       title: "Nguyên Liệu Tươi Sạch Mỗi Sớm",
-      desc: "Tuyển chọn 100% rau củ quả theo mùa tại nông trại uy tín cùng hơn 10 loại nấm quý, hạt dinh dưỡng — tuyệt đối không dùng chất bảo quản hay phẩm màu."
+      desc: "Tuyển chọn 100% rau củ quả theo mùa cùng nấm hầu thủ, nấm đông cô, nấm đùi gà, rong sụn và hạt sen tươi — tuyệt đối không dùng chất bảo quản hay phẩm màu."
     },
     {
       icon: "🍲",
@@ -193,8 +194,8 @@ window.LIENHOA_SITE_DATA = {
     },
     {
       code: "02",
-      title: "Không Giả Mặn Phẩm Màu",
-      detail: "Tôn vinh trọn vẹn cấu trúc và sắc màu nguyên bản của nấm, đậu hũ non, củ sen, hạt sen."
+      title: "Văn Hóa Thưởng Chay Văn Minh",
+      detail: "Không gian thanh lịch với phương châm: “Đi nhẹ – Nói khẽ – Cười duyên • Ăn bao nhiêu – Lấy bấy nhiêu”."
     },
     {
       code: "03",
@@ -204,12 +205,12 @@ window.LIENHOA_SITE_DATA = {
     {
       code: "04",
       title: "Nấu Nóng Theo Khung Giờ",
-      detail: "Thực phẩm sơ chế tươi mới mỗi ca Trưa (11h00) và Tối (18h00), không để món qua ngày."
+      detail: "Thực phẩm sơ chế tươi mới mỗi ca Trưa (từ 11h00) và Tối (từ 18h00), ủ nóng liên tục trên hệ nồi Inox giữ nhiệt."
     },
     {
       code: "05",
-      title: "Giá Niêm Yết & Hóa Đơn VAT",
-      detail: "Không tăng giá hay thu phụ phí dịp Rằm, Mùng 1, Lễ Tết; hỗ trợ xuất hóa đơn đỏ doanh nghiệp."
+      title: "Giá Niêm Yết & Hóa Đơn VAT 8%",
+      detail: "Bảng giá người lớn – trẻ em và 08 gói mâm cỗ niêm yết rõ ràng; hỗ trợ xuất hóa đơn VAT 8% của Công ty TNHH Liên Hoa Sinh Thái."
     }
   ],
 
@@ -217,7 +218,7 @@ window.LIENHOA_SITE_DATA = {
     {
       badge: "Nghệ Thuật Dưỡng – Vị – Thị",
       title: "Chậm Lại Giữa Lòng Phố Thị Để Thưởng Thức Bữa Cơm Lành",
-      text: "Mỗi món ăn tại Liên Hoa Chay là sự cân bằng hài hòa giữa ba yếu tố: Dưỡng (bổ sung đạm thực vật và vi chất lành mạnh), Vị (đậm đà thanh thoát hợp khẩu vị người miền Bắc) và Thị (trình bày trang nhã trên gốm mộc, lá sen và tre đan).",
+      text: "Mỗi món ăn tại Liên Hoa Chay là sự cân bằng hài hòa giữa ba yếu tố: Dưỡng (bổ sung đạm thực vật từ nấm hầu thủ, hạt sen, phù trúc), Vị (đậm đà thanh thoát hợp khẩu vị miền Bắc) và Thị (trình bày trang nhã trên thố đồng, gốm mộc và mẹt tre).",
       imageMain: "./assets/images/buffet/buffet-88.webp",
       imageMainFallback: "./assets/images/buffet/buffet-88.jpg",
       imageSub: "./assets/images/food/food-50.webp",
@@ -226,7 +227,7 @@ window.LIENHOA_SITE_DATA = {
     {
       badge: "Nếp Sống Sẻ Chia Tại Hải Dương",
       title: "Từ Bàn Cơm Đoàn Viên Đến Những Bát Phở Chay 0 Đồng Ấm Áp",
-      text: "Hơn cả một nhà hàng ẩm thực chay, Liên Hoa mong muốn là mái nhà an lành cho các gia đình ba thế hệ mỗi dịp cuối tuần, nơi tổ chức Lễ hằng thuận – Mừng thọ trang nghiêm và duy trì đều đặn những buổi sáng trao gửi Phở Chay 0 Đồng ấm tình người.",
+      text: "Hơn cả một nhà hàng ẩm thực chay, Liên Hoa mong muốn là mái nhà an lành cho các gia đình ba thế hệ mỗi dịp Thứ 4, cuối tuần hay ngày Rằm, nơi tổ chức Lễ hằng thuận – Mừng thọ trang nghiêm và duy trì đều đặn chương trình Phở Chay 0 Đồng ấm tình người.",
       imageMain: "./assets/images/buffet/buffet-84.webp",
       imageMainFallback: "./assets/images/buffet/buffet-84.jpg",
       imageSub: "./assets/images/moments/moment-01.webp",
@@ -234,37 +235,37 @@ window.LIENHOA_SITE_DATA = {
     }
   ],
 
-  // Phân khu điểm nhấn số 1: Đảo Buffet Suối Sen 35+ Món (Mô hình chủ lực hàng đầu của quán)
+  // Phân khu điểm nhấn số 1: Đảo Buffet Suối Sen (Chuẩn 100% theo bảng giá thật tại quầy IMG_5694.HEIC)
   buffetShowcase: {
-    eyebrow: "Đệ Nhất Buffet Chay Hải Dương • Trưa 11:00–13:30 & Tối 18:00–20:30",
+    eyebrow: "Bảng Giá & Lịch Phục Vụ Chính Thức • Trưa từ 11h00 (11:00–13:30) & Tối từ 18h00 (18:00–20:30)",
     title: "Đảo Buffet Suối Sen Khói Sương — Đại Tiệc 35+ Món Chay Tươi Nóng",
-    priceAdult: "119.000đ / thực khách",
-    priceNote: "Phục vụ xuyên suốt Thứ 2 – Chủ Nhật (cả ngày thường lẫn Rằm, Mùng 1 — không phụ thu) • Đã bao gồm quầy Chè dưỡng sinh & Trà thảo mộc",
-    lead: "Tâm điểm của Liên Hoa Chay là đảo suối sen uốn lượn tỏa làn sương thanh mát ngay sảnh Tầng 1, nơi thực khách thưởng thức không giới hạn hơn 35 món chay tươi nóng xoay vòng mỗi ngày trên 06 quầy bếp.",
+    priceAdult: "129.000đ (Thứ 4, 7, CN) • 169.000đ (Rằm, Mùng 1)",
+    priceNote: "Trẻ em cao 1m – dưới 1,3m: 65.000đ (T4, T7, CN) / 85.000đ (Rằm, Mùng 1) • Trẻ dưới 1m đi kèm người lớn: MIỄN PHÍ • Thứ 2, 3, 5, 6: Phục vụ Gọi món, Lẩu chay & Đặt mâm cỗ • Giá chưa bao gồm VAT 8%",
+    lead: "Tâm điểm của Liên Hoa Chay là đảo suối sen uốn lượn tỏa làn sương thanh mát ngay sảnh Tầng 1 cùng hệ thống nồi Inox giữ nhiệt & quầy Chè 9 món tự chọn, nơi thực khách thưởng thức không giới hạn hơn 35–40+ món chay tươi nóng.",
     ticketTiers: [
       {
-        id: "tier-adult",
-        badge: "Vé tiêu chuẩn cả tuần",
-        title: "Vé Buffet Người Lớn",
-        priceText: "119.000đ / khách",
-        detail: "Thưởng thức trọn gói không giới hạn 35+ món tại 06 quầy nóng – lạnh, phở/bún chan nước củ quả 8 giờ, chè dưỡng nhan & trà thảo mộc."
+        id: "tier-regular-buffet",
+        badge: "Thứ 4 • Thứ 7 • Chủ Nhật hàng tuần",
+        title: "Vé Buffet Thứ 4, Thứ 7 & Chủ Nhật",
+        priceText: "Người lớn: 129.000đ • Trẻ em (1m–1,3m): 65.000đ",
+        detail: "Trẻ em dưới 1m đi kèm người lớn: Miễn phí 100%. Thưởng thức trọn gói 35+ món tại 06 quầy nóng – lạnh, phở/bún nước củ quả 8 giờ, quầy chè 9 vị & trà thảo mộc."
       },
       {
-        id: "tier-kids",
-        badge: "Thân thiện cho bé",
-        title: "Ưu Đãi Trẻ Em Đi Cùng",
-        priceText: "Tính theo chiều cao tại quầy",
-        detail: "Miễn phí cho bé nhỏ bế tay, mức vé ưu đãi riêng cho trẻ em; có sẵn ghế em bé, Pizza đút lò, Bánh bao nấm & Cơm cuộn ngũ sắc."
+        id: "tier-lunar-buffet",
+        badge: "Đại Lễ Ngày Rằm (15/ÂL) & Mùng 1 (01/ÂL)",
+        title: "Vé Đại Tiệc Buffet Ngày Rằm & Mùng 1",
+        priceText: "Người lớn: 169.000đ • Trẻ em (1m–1,3m): 85.000đ",
+        detail: "Trẻ em dưới 1m đi kèm người lớn: Miễn phí 100%. Thực đơn đại tiệc nâng cấp 40+ món thượng hạng (bổ sung Nấm hầu thủ, Mix Sushi & Sashimi chay, Súp dưỡng sinh, Bánh bao nấm hương)."
       },
       {
-        id: "tier-group",
-        badge: "Đoàn 10 – 150+ khách",
-        title: "Đặt Đoàn, Công Ty & Đạo Tràng",
-        priceText: "Giữ khu riêng & Hóa đơn VAT",
-        detail: "Xếp bàn dài sum họp hoặc khu riêng yên tĩnh, lên món nóng liên tục không chờ đợi, xuất đầy đủ hóa đơn đỏ doanh nghiệp."
+        id: "tier-alacarte-weekdays",
+        badge: "Thứ 2 • Thứ 3 • Thứ 5 • Thứ 6",
+        title: "Ngày Gọi Món Nóng, Lẩu Chay & Đặt Cỗ Đoàn",
+        priceText: "Gọi món từ 35.000đ • Lẩu 229k • Cỗ từ 500k",
+        detail: "Vào Thứ 2, 3, 5, 6 (trừ ngày trùng Rằm/Mùng 1 mở Buffet), bếp phục vụ thực đơn gọi món nóng tại bàn, Lẩu nấm ninh củ quả 8 giờ, đặt mâm cỗ và nhận tiệc đoàn riêng (xuất hóa đơn VAT 8%)."
       }
     ],
-    rotationNote: "Thực đơn hơn 35 món trên Đảo Buffet được bếp trưởng luân phiên đổi mới mỗi ngày (vào ngày Mùng 1 & Rằm tăng cường lên 40+ món đặc sắc) để thực khách ghé ăn thường xuyên luôn thấy ngon miệng, mới lạ.",
+    rotationNote: "Văn hóa thưởng chay tại Đảo Suối Sen: “Quý khách hoan hỷ Đi nhẹ – Nói khẽ – Cười duyên • Ăn bao nhiêu – Lấy bấy nhiêu”. Thực đơn 35–40+ món được bếp trưởng luân phiên đổi mới theo mùa để mỗi lần ghé quán đều là một trải nghiệm trọn vị.",
     mainPhoto: {
       src: "./assets/images/buffet/buffet-34.webp",
       fallback: "./assets/images/buffet/buffet-34.jpg",
@@ -272,56 +273,56 @@ window.LIENHOA_SITE_DATA = {
     },
     gallery: [
       {
+        src: "./assets/images/buffet/buffet-92.webp",
+        fallback: "./assets/images/buffet/buffet-92.jpg",
+        caption: "Hệ thống nồi Inox giữ nhiệt ủ nóng các món kho, súp, canh và thức ăn trên Đảo Buffet (Ảnh thực tế IMG_5693)"
+      },
+      {
+        src: "./assets/images/buffet/buffet-93.webp",
+        fallback: "./assets/images/buffet/buffet-93.jpg",
+        caption: "Quầy Chè 9 món tự chọn (Chè đỗ đen, Chè cốm, Thạch găng, Thạch hoa đậu biếc, Tàu hũ) & Bảng giá Buffet niêm yết tại quầy (IMG_5694)"
+      },
+      {
         src: "./assets/images/buffet/buffet-89.webp",
         fallback: "./assets/images/buffet/buffet-89.jpg",
-        caption: "Đông đảo gia đình và các bạn trẻ thưởng thức quầy Buffet chay ấm cúng"
+        caption: "Đông đảo gia đình và thực khách Hải Dương thưởng thức quầy Buffet chay ấm cúng"
       },
       {
         src: "./assets/images/buffet/buffet-40.webp",
         fallback: "./assets/images/buffet/buffet-40.jpg",
-        caption: "Đĩa đại tiệc Phở cuốn ngũ sắc thanh mát cuốn tươi liên tục trong ngày"
-      },
-      {
-        src: "./assets/images/buffet/buffet-62.webp",
-        fallback: "./assets/images/buffet/buffet-62.jpg",
-        caption: "Quầy Chè dưỡng nhan, chè sen cốm, sương sáo hạt chia và trà thảo mộc miễn phí"
-      },
-      {
-        src: "./assets/images/buffet/buffet-67.webp",
-        fallback: "./assets/images/buffet/buffet-67.jpg",
-        caption: "Dãy thố sứ ủ nóng các món kho tộ, nấm xào và thức ăn kèm cơm dẻo"
+        caption: "Đĩa đại tiệc Phở cuốn & Gỏi cuốn sắc màu cuốn tươi liên tục trong ngày"
       }
     ],
     stations: [
       {
         icon: "🥗",
-        name: "Quầy Cuốn & Gỏi Thanh Mát",
-        items: "Phở cuốn ngũ sắc, Nem Phùng chay lá sung, Gỏi ngó sen, Nộm đu đủ nấm đùi gà, Salad hoa quả sốt chanh dây."
+        name: "Quầy Cuốn, Gỏi & Nộm Thanh Mát",
+        items: "Gỏi cuốn sắc màu, Phở cuốn ngũ sắc, Nem thính Liên Hoa lá sung, Nộm rong sụn, Salad đồng quê, Salad hoa quả sốt chanh dây."
       },
       {
         icon: "🥟",
-        name: "Quầy Quà Quê & Món Chiên Ráo Dầu",
-        items: "Nem sen giòn rụm, Phù trúc cuộn nấm, Nấm tươi rang muối tuyết, Nấm đậu xúc bánh đa, Khoai môn tẩm vừng, Bánh bao nấm."
+        name: "Quầy Quà Quê, Bánh Bao & Món Chiên Cốm",
+        items: "Bắp ram chiên cốm, Bánh bao nấm hương hấp, Giò bò chay, Giò nấm, Chả cốm / Khoai môn Lệ Phố, Phù trúc cuộn nấm, Nấm rang muối."
       },
       {
         icon: "🍲",
-        name: "Quầy Thố Nóng & Món Kho Đưa Cơm",
-        items: "Nấm đùi gà kho tiêu xanh, Cà tím om chuối đậu, Đậu non sốt nấm đông cô, Rau củ luộc chấm kho quẹt, Cơm gạo lứt hạt sen."
+        name: "Quầy Nồi Giữ Nhiệt & Món Kho Đưa Cơm",
+        items: "Nấm kho tiêu xanh, Nấm hầu thủ xào sả ớt / sốt tiêu đen, Sườn non chay chua ngọt, Bò kho chay + bánh bao, Rau củ luộc & Xôi xéo."
       },
       {
         icon: "🍜",
-        name: "Quầy Bún – Phở & Súp Nóng Tại Chỗ",
-        items: "Phở chay & Bún nấm chan nước dùng củ quả ninh 8 giờ, Súp kem bí đỏ hoàng kim, Cháo nấm đông cô ấm bụng."
+        name: "Quầy Bún – Phở, Miến Xào & Canh Nóng",
+        items: "Miến xào thập cẩm, Phở/Bún chan nước củ quả ninh 8 giờ, Canh chuối đậu, Canh măng, Canh chua, Súp kem bí đỏ."
       },
       {
-        icon: "🍕",
-        name: "Quầy Giao Thoa Á – Âu Trẻ Trung",
-        items: "Pizza rau củ phô mai thuần chay nướng giòn, Cơm cuộn rong biển bơ tươi, Mì xào giòn hoàng kim — các bé đặc biệt mê thích."
+        icon: "🍣",
+        name: "Quầy Sushi, Sashimi Chay & Món Âu",
+        items: "Mix Sushi & Sashimi chay nhiều tầng, Cơm cuộn rong biển bơ tươi, Pizza rau củ đút lò — các bé và bạn trẻ đặc biệt yêu thích."
       },
       {
         icon: "🍧",
-        name: "Quầy Chè Dưỡng Sinh & Trà Hoa",
-        items: "Chè dưỡng nhan tuyết yến, Tàu hũ nước đường gừng ấm, Chè cốm hạt sen, Trái cây tươi theo mùa & Trà thảo mộc."
+        name: "Quầy Chè 9 Vị Tự Chọn & Trà Thảo Mộc",
+        items: "Chè đỗ đen, Chè cốm hạt sen, Tàu hũ tươi, Thạch găng, Thạch hoa đậu biếc, Trân châu sắc màu, Nước cốt dừa, Trà mận & Trà hoa cúc."
       }
     ]
   },
@@ -376,7 +377,7 @@ window.LIENHOA_SITE_DATA = {
     "lau-nam-lien-hoa"
   ],
 
-  // Bộ lọc nhanh theo nhu cầu thực tế (Ngầm khớp 4 nhóm tâm lý khách hàng)
+  // Bộ lọc nhanh theo nhu cầu thực tế (Ngầm khớp 4 nhóm tâm lý khách hàng DISC)
   tasteFilters: [
     { id: "all", label: "Tất cả khẩu vị" },
     { id: "vip-host", label: "✨ Món ký danh tiếp khách" },
@@ -387,36 +388,84 @@ window.LIENHOA_SITE_DATA = {
 
   categories: [
     { id: "all", name: "Tất cả món" },
-    { id: "buffet", name: "Buffet hàng ngày" },
-    { id: "signature", name: "Súp, Gỏi & Khai vị" },
-    { id: "artisan", name: "Món cuốn & Ăn chơi" },
-    { id: "main", name: "Món chính & Kho tộ" },
-    { id: "rice", name: "Cơm sen, Bún & Mì" },
+    { id: "buffet", name: "Vé Buffet niêm yết" },
+    { id: "signature", name: "Súp, Gỏi & Nộm" },
+    { id: "artisan", name: "Món cuốn, Sushi & Quà quê" },
+    { id: "main", name: "Món chính, Nấm quý & Kho" },
+    { id: "rice", name: "Xôi, Cơm sen, Bún & Miến" },
     { id: "hotpot", name: "Lẩu chay dưỡng sinh" },
-    { id: "drink", name: "Trà thiền & Chè dưỡng nhan" }
+    { id: "drink", name: "Trà thiền & Quầy chè 9 vị" }
   ],
 
-  // THỰC ĐƠN ĐẦY ĐỦ 39 MÓN TINH HOA (100% ghép ảnh thật tại bếp Liên Hoa)
+  // THỰC ĐƠN ĐẦY ĐỦ 41 MỤC TINH HOA (Chuẩn hóa 100% theo Bảng Giá Buffet & Bảng Thực Đơn Set Cỗ trong D:\Lienhoa)
   menu: [
-    // --- 1. BUFFET CHỦ LỰC ---
+    // --- 1. HỆ THỐNG 04 HẠNG VÉ BUFFET CHÍNH THỨC (Theo biển mica tại quầy IMG_5694.HEIC) ---
     {
       id: "buffet-hang-ngay",
       category: "buffet",
-      name: "Suất Buffet Chay Liên Hoa Hàng Ngày (35+ Món)",
-      price: 119000,
+      name: "Vé Buffet Người Lớn — Thứ 4, Thứ 7 & Chủ Nhật (35+ Món)",
+      price: 129000,
       inBuffet: true,
       buffetLineOnly: false,
       badge: "Bán chạy số 1",
-      suitability: "Phù hợp mọi lứa tuổi",
+      suitability: "Thứ 4, Thứ 7 & Chủ Nhật (Trưa & Tối)",
       tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
       image: "./assets/images/buffet/buffet-01.webp",
       imageFallback: "./assets/images/buffet/buffet-01.jpg",
-      ingredients: "Hơn 35 món nóng & lạnh đổi mới mỗi ngày: súp dưỡng sinh, phở cuốn, gỏi ngó sen, nem sen, nấm rang muối, kho tộ, pizza chay, chè tuyết yến và trà thảo mộc.",
-      desc: "Thưởng thức không giới hạn đại tiệc hơn 35 món thuần chay trên đảo suối sen khói sương, phục vụ cả trưa và tối xuyên suốt tuần.",
+      ingredients: "Thưởng thức không giới hạn 35+ món nóng & lạnh trên Đảo Suối Sen: Gỏi cuốn sắc màu, Phở cuốn, Nem thính, Bắp ram chiên cốm, Bánh bao nấm hương, Nấm kho tiêu xanh, Sườn chua ngọt, Bò kho, Canh măng/Canh chuối đậu cùng Quầy Chè 9 vị & Trà thảo mộc.",
+      desc: "Mức vé tiêu chuẩn niêm yết chính thức vào Thứ 4, Thứ 7 & Chủ Nhật hàng tuần (Trưa từ 11h00, Tối từ 18h00). Trẻ em dưới 1m đi kèm miễn phí. Giá chưa gồm VAT 8%.",
       healthNote: "Cân bằng trọn vẹn 4 nhóm dưỡng chất thực vật từ rau xanh, củ quả, các loại hạt và nấm tươi trong ngày."
     },
+    {
+      id: "buffet-tre-em",
+      category: "buffet",
+      name: "Vé Buffet Trẻ Em (1m – dưới 1,3m) — Thứ 4, Thứ 7 & CN",
+      price: 65000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Ưu đãi cho bé",
+      suitability: "Trẻ cao 1m–1,3m (Dưới 1m Miễn phí)",
+      tasteTags: ["creative-fun", "elder-kids"],
+      image: "./assets/images/buffet/buffet-89.webp",
+      imageFallback: "./assets/images/buffet/buffet-89.jpg",
+      ingredients: "Đầy đủ các món các bé yêu thích trên Đảo Buffet: Bánh bao nấm hương hấp xốp mềm, Bắp ram chiên cốm giòn ngọt, Sushi cơm cuộn ngũ sắc, Súp kem bí đỏ, Chè cốm hạt sen & Thạch hoa đậu biếc.",
+      desc: "Vé ưu đãi dành cho trẻ em cao từ 1m đến dưới 1,3m đi cùng gia đình vào Thứ 4, Thứ 7 & Chủ Nhật (các bé dưới 1m được miễn phí 100%).",
+      healthNote: "Thực phẩm hấp và chiên ráo dầu từ rau củ tự nhiên, không phẩm màu công nghiệp, an toàn cho hệ tiêu hóa của trẻ."
+    },
+    {
+      id: "buffet-ram-mung-1",
+      category: "buffet",
+      name: "Vé Đại Tiệc Buffet Ngày Rằm & Mùng 1 — Người Lớn (40+ Món)",
+      price: 169000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Đại tiệc Rằm & Mùng 1",
+      suitability: "Ngày 01 & 15 Âm lịch hàng tháng",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
+      image: "./assets/images/buffet/buffet-92.webp",
+      imageFallback: "./assets/images/buffet/buffet-92.jpg",
+      ingredients: "Thực đơn đại tiệc 40+ món đặc biệt ngày Sóc Vọng: tăng cường Nấm hầu thủ xào sả ớt / sốt tiêu đen, Thố Mix Sushi & Sashimi chay, Súp nấm đông trùng tuyết nhĩ, Giò bò chay, Bánh bao nấm hương cùng trọn bộ Quầy Chè 9 món.",
+      desc: "Mức vé niêm yết chính thức cho ngày Rằm (15 Âm lịch) và Mùng 1 đầu tháng (Trưa từ 11h00, Tối từ 18h00). Quý khách nên đặt giữ bàn trước để có vị trí đẹp quanh Đảo Suối Sen.",
+      healthNote: "Các món nấm quý như nấm hầu thủ và đông trùng hạ thảo giúp bồi bổ nguyên khí, thanh lọc thân tâm ngày lễ chay."
+    },
+    {
+      id: "buffet-tre-em-ram",
+      category: "buffet",
+      name: "Vé Buffet Trẻ Em (1m – dưới 1,3m) — Ngày Rằm & Mùng 1",
+      price: 85000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Trẻ em ngày Rằm/M1",
+      suitability: "Trẻ cao 1m–1,3m dịp Rằm & Mùng 1",
+      tasteTags: ["creative-fun", "elder-kids"],
+      image: "./assets/images/buffet/buffet-93.webp",
+      imageFallback: "./assets/images/buffet/buffet-93.jpg",
+      ingredients: "Thưởng thức toàn bộ 40+ món trên Đảo Buffet ngày Rằm & Mùng 1 cùng quầy Chè 9 vị (Tàu hũ tươi, Chè cốm, Thạch găng, Trân châu sắc màu, Nước cốt dừa) và Trà thảo mộc.",
+      desc: "Vé trẻ em (cao từ 1m đến dưới 1,3m) áp dụng vào ngày Rằm & Mùng 1 Âm lịch. Trẻ em cao dưới 1m đi kèm người lớn được miễn phí hoàn toàn.",
+      healthNote: "Giúp các bé hình thành thói quen ăn nhiều rau xanh, nấm tươi và hạt dinh dưỡng trong không khí sum họp gia đình."
+    },
 
-    // --- 2. SÚP, GỎI & KHAI VỊ (10 món) ---
+    // --- 2. SÚP, GỎI & NỘM KHAI VỊ (8 món) ---
     {
       id: "tau-hu-lien-hoa",
       category: "signature",
@@ -438,7 +487,7 @@ window.LIENHOA_SITE_DATA = {
       category: "signature",
       name: "Súp Kem Bí Đỏ Hoàng Kim Hạt Thông",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Khai vị ấm bụng",
@@ -470,42 +519,42 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "goi-ngo-sen",
       category: "signature",
-      name: "Gỏi Ngó Sen Hoa Chuối Phù Trúc",
+      name: "Nộm Rong Sụn & Ngó Sen Tươi Liên Hoa",
       price: 69000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Thanh mát",
-      suitability: "Giàu chất xơ • Kích thích vị giác",
+      badge: "Món đinh Set Cỗ",
+      suitability: "Giòn sần sật • Giàu khoáng chất",
       tasteTags: ["vip-host", "clean-zen"],
       image: "./assets/images/food/food-17.webp",
       imageFallback: "./assets/images/food/food-17.jpg",
-      ingredients: "Ngó sen non trắng giòn, bắp chuối hột thái mỏng, phù trúc chiên phồng, lạc rang, rau răm và mắm chay ủ dứa.",
-      desc: "Sự hòa quyện giòn tan giữa ngó sen non và hoa chuối đồng quê trong làn sốt mắm dứa chua ngọt thanh dịu, ăn kèm phồng chay.",
-      healthNote: "Ngó sen giúp thanh tâm mát huyết; hoa chuối cung cấp chất xơ hòa tan hỗ trợ đường ruột khỏe mạnh."
+      ingredients: "Rong sụn biển trắng giòn, ngó sen non, cà rốt, xoài xanh, lạc rang, rau thơm và nước sốt mắm dứa chua ngọt thanh dịu.",
+      desc: "Món nộm chủ lực xuất hiện trong cả các mâm cỗ 500k–1.100k lẫn Đảo Buffet: rong sụn biển và ngó sen giòn tan đánh thức vị giác.",
+      healthNote: "Rong sụn giàu canxi và collagen biển tự nhiên; ngó sen giúp thanh tâm mát huyết và hỗ trợ tiêu hóa."
     },
     {
       id: "nem-thinh-la-sung",
       category: "signature",
-      name: "Nem Phùng Chay Trộn Thính Gạo Rang",
+      name: "Nem Thính Liên Hoa Cuốn Lá Sung",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet & Set Cỗ",
       inBuffet: true,
       buffetLineOnly: true,
-      badge: "Đặc sản Bắc Bộ",
-      suitability: "Hương vị truyền thống",
+      badge: "Món số 1 mọi Set Cỗ",
+      suitability: "Hương vị truyền thống Bắc Bộ",
       tasteTags: ["vip-host", "creative-fun"],
       image: "./assets/images/food/food-07.webp",
       imageFallback: "./assets/images/food/food-07.jpg",
-      ingredients: "Nấm đùi gà và nấm bào ngư hấp xé sợi, miến dong, thính gạo nếp cái hoa vàng rang tay, lá chanh non và lá sung tươi.",
-      desc: "Phiên bản thuần chay tinh tế của thức quà Kinh Bắc: sợi nấm dai ngọt quyện thính gạo thơm lừng, cuốn lá sung chấm tương ớt chua ngọt.",
+      ingredients: "Nấm đùi gà và phù trúc thái chỉ, miến dong, thính gạo nếp cái hoa vàng rang tay, lá chanh non, lá sung tươi và tương ớt chua ngọt.",
+      desc: "Món khai vị truyền thống đứng đầu trong cả 5 bảng thực đơn Set Cỗ Liên Hoa (500k–1.100k): sợi nấm dai ngọt quyện thính gạo rang thơm nức.",
       healthNote: "Ít chất béo, giàu đạm nấm tự nhiên; lá sung và đinh lăng ăn kèm giúp tiêu thực, ấm bụng."
     },
     {
       id: "nom-du-du-nam-dui-ga",
       category: "signature",
-      name: "Nộm Đu Đủ Xanh & Nấm Đùi Gà Áp Chảo",
+      name: "Salad Đồng Quê & Nộm Rau Củ Theo Mùa",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet & Set Cỗ",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Giòn mát",
@@ -513,16 +562,16 @@ window.LIENHOA_SITE_DATA = {
       tasteTags: ["creative-fun", "clean-zen"],
       image: "./assets/images/buffet/buffet-50.webp",
       imageFallback: "./assets/images/buffet/buffet-50.jpg",
-      ingredients: "Đu đủ xanh bào sợi ướp đá giòn, cà rốt, nấm đùi gà áp chảo, kinh giới, vừng rang và nước trộn chanh tắc.",
-      desc: "Món nộm giòn sần sật đánh thức vị giác đầu bữa ăn với vị chua thanh tự nhiên từ trái tắc tươi và nấm áp chảo thơm bùi.",
-      healthNote: "Enzyme papain tự nhiên trong đu đủ xanh giúp tiêu hóa đạm thực vật nhẹ nhàng, không đầy hơi."
+      ingredients: "Đu đủ xanh, su hào/bắp cải tím bào sợi ướp lạnh giòn, cà rốt, nấm đùi gà áp chảo, kinh giới, vừng rang và sốt chanh tắc.",
+      desc: "Đĩa Salad đồng quê thanh mát góp mặt trong Set Cỗ 600k và quầy Buffet hàng tuần với vị chua ngọt dịu nhẹ, giòn sần sật.",
+      healthNote: "Enzyme tự nhiên trong rau củ tươi giúp tiêu hóa đạm thực vật nhẹ nhàng, không đầy hơi."
     },
     {
       id: "salad-hoa-qua-bo-tuoi",
       category: "signature",
-      name: "Salad Trái Cây Bơ Sáp & Hạt Điều Sốt Chanh Dây",
+      name: "Salad Hoa Quả Tươi & Bơ Sáp Sốt Chanh Dây",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet & Set 700k",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Tươi trẻ",
@@ -530,16 +579,16 @@ window.LIENHOA_SITE_DATA = {
       tasteTags: ["vip-host", "creative-fun", "clean-zen"],
       image: "./assets/images/food/food-23.webp",
       imageFallback: "./assets/images/food/food-23.jpg",
-      ingredients: "Bơ sáp chín tới, táo đỏ, lê Hàn Quốc, xà lách thủy canh, ngô ngọt, hạt điều rang và sốt kem chanh dây tươi.",
-      desc: "Đĩa salad rực rỡ sắc màu kết hợp độ béo mịn của bơ tươi và vị chua thơm thanh khiết của sốt chanh dây đánh thủ công.",
-      healthNote: "Cung cấp chất béo tốt Omega-9 từ quả bơ cùng nguồn vitamin C, E dồi dào giúp sáng da, chống oxy hóa."
+      ingredients: "Táo đỏ, lê Hàn Quốc, bơ sáp chín tới, xà lách thủy canh, ngô ngọt, hạt điều rang và sốt kem chanh dây tươi.",
+      desc: "Món Salad hoa quả tươi mát có trong Set Cỗ 700k–750k và Đảo Buffet, kết hợp độ béo mịn của quả bơ cùng vị chua thơm của sốt chanh dây.",
+      healthNote: "Cung cấp chất béo tốt Omega-9 và nguồn vitamin C, E dồi dào giúp sáng da, chống oxy hóa."
     },
     {
       id: "salad-rau-mam-me-rang",
       category: "signature",
       name: "Salad Rau Mầm Hữu Cơ Sốt Mè Rang Nhật",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Thực dưỡng",
@@ -551,31 +600,14 @@ window.LIENHOA_SITE_DATA = {
       desc: "Rau mầm non mơn mởn thu hoạch sáng sớm dùng kèm chén sốt mè rang bùi ngậy để thực khách tự rưới vừa miệng.",
       healthNote: "Rau mầm chứa hàm lượng vi chất cao gấp nhiều lần rau trưởng thành, giàu canxi thực vật từ mè trắng."
     },
-    {
-      id: "dau-nanh-long-hap-muoi",
-      category: "signature",
-      name: "Đậu Nành Lông Nhật Hấp Muối Biển",
-      price: 0,
-      priceLabel: "Có trong Buffet 119k",
-      inBuffet: true,
-      buffetLineOnly: true,
-      badge: "Khai vị nhẹ",
-      suitability: "Thuần khiết • Không dầu mỡ",
-      tasteTags: ["clean-zen", "elder-kids"],
-      image: "./assets/images/food/food-12.webp",
-      imageFallback: "./assets/images/food/food-12.jpg",
-      ingredients: "Đậu nành lông (Edamame) tuyển hạt non xanh mướt hấp cách thủy cùng chút muối biển hạt.",
-      desc: "Món khai vị mộc mạc giữ trọn vị ngọt bùi nguyên bản trong từng hạt đậu non nóng hổi vừa nhâm nhi vừa trò chuyện.",
-      healthNote: "Nguồn protein thực vật hoàn chỉnh và folate tự nhiên, 0% dầu chiên, tốt cho tim mạch."
-    },
 
-    // --- 3. MÓN CUỐN & ĂN CHƠI NGHỆ THUẬT (9 món) ---
+    // --- 3. MÓN CUỐN, SUSHI & QUÀ QUÊ NGHỆ THUẬT (9 món) ---
     {
       id: "pho-cuon-ngu-sac",
       category: "artisan",
-      name: "Phở Cuốn Ngũ Sắc Chấm Mắm Dứa Ủ",
+      name: "Gỏi Cuốn Sắc Màu & Phở Cuốn Liên Hoa",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet & Set Cỗ",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Thanh tao",
@@ -583,48 +615,65 @@ window.LIENHOA_SITE_DATA = {
       tasteTags: ["creative-fun", "elder-kids", "clean-zen"],
       image: "./assets/images/food/food-48.webp",
       imageFallback: "./assets/images/food/food-48.jpg",
-      ingredients: "Bánh phở tươi tráng mỏng, nấm đùi gà xào sả, đậu phụ rán vàng, cà rốt, dưa leo, xà lách và rau thơm.",
-      desc: "Những cuốn phở trắng mềm ôm trọn sắc màu rau nấm tươi giòn, chấm đẫm bát mắm chay ủ từ dứa chín dịu ngọt.",
+      ingredients: "Bánh phở tươi & bánh tráng ngũ sắc, nấm đùi gà xào sả, đậu phụ rán vàng, bơ tươi, cà rốt, dưa leo, xà lách và mắm dứa ủ.",
+      desc: "Món cuốn thanh mát xuất hiện xuyên suốt từ Set Cỗ 500k đến 1.100k và trên Đảo Buffet: cuốn tay chắc nịch, rau nấm tươi giòn rực rỡ.",
       healthNote: "Mềm mát, ít calo, cân bằng hài hòa tinh bột nhẹ và chất xơ tươi cho cả bữa trưa lẫn bữa tối."
     },
     {
       id: "com-cuon-ngu-sac",
       category: "artisan",
-      name: "Cơm Cuộn Ngũ Sắc & Sushi Bơ Tươi",
+      name: "Thố Đồng Mix Sushi & Sashimi Chay Thượng Hạng",
       price: 75000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Thực dưỡng",
-      suitability: "Trẻ nhỏ & Bạn trẻ yêu thích",
-      tasteTags: ["creative-fun", "elder-kids"],
-      image: "./assets/images/food/food-15.webp",
-      imageFallback: "./assets/images/food/food-15.jpg",
-      ingredients: "Gạo Nhật dẻo trộn giấm táo nhẹ, lá rong biển Nori, bơ sáp, cà rốt, dưa chuột, củ cải vàng và vừng rang.",
-      desc: "Cuộn thủ công chắc tay với lớp nhân rau củ 5 màu tươi giòn cùng lát bơ béo mịn, bày trí tinh tế đẹp mắt.",
-      healthNote: "Rong biển giàu i-ốt tự nhiên tốt cho tuyến giáp; khẩu phần vừa miệng giúp các bé ăn ngon hào hứng."
+      badge: "Tuyệt phẩm Set 1.100k",
+      suitability: "Trẻ nhỏ, Bạn trẻ & Bàn tiệc VIP",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids"],
+      image: "./assets/images/food/food-08.webp",
+      imageFallback: "./assets/images/food/food-08.jpg",
+      ingredients: "Gạo Nhật trộn giấm táo nhẹ, lá rong biển Nori, sashimi thuần chay từ konjac & cà rốt, bơ sáp, dưa leo, vừng rang và sốt mayonnaise thuần chay.",
+      desc: "Tâm điểm của Mâm Cỗ Đại Tiệc 1.100.000đ và Đảo Buffet ngày lễ: thố đồng nhiều tầng bày trí Sushi cuộn & Sashimi chay đẹp như tác phẩm nghệ thuật.",
+      healthNote: "Rong biển giàu i-ốt tự nhiên tốt cho tuyến giáp; sashimi konjac thanh mát, 0% cholesterol."
     },
     {
       id: "cha-gio-nam",
       category: "artisan",
-      name: "Nem Sen & Chả Giò Nấm Liên Hoa Giòn Rụm",
+      name: "Bắp Ram Chiên Cốm & Nem Sen Giòn Rụm",
       price: 60000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Ưa chuộng",
-      suitability: "Món đinh bàn tiệc & mâm cỗ",
+      badge: "Món đinh mọi Set Cỗ",
+      suitability: "Giòn ngọt • Ông bà & trẻ nhỏ đều mê",
       tasteTags: ["vip-host", "creative-fun", "elder-kids"],
       image: "./assets/images/food/food-20.webp",
       imageFallback: "./assets/images/food/food-20.jpg",
-      ingredients: "Hạt sen tươi giã dập, nấm hương rừng, mộc nhĩ, khoai môn Lệ Phố, miến dong và vỏ bánh đa nem mỏng giòn.",
-      desc: "Cuốn nem vàng ươm ráo dầu, cắn nhẹ lớp vỏ giòn tan là vị bùi thơm của hạt sen hòa quyện khoai môn và nấm rừng.",
-      healthNote: "Hạt sen và khoai môn cung cấp tinh bột chậm cùng khoáng chất magie, chiên kiểm soát nhiệt nên không ngấy dầu."
+      ingredients: "Ngô ngọt non (bắp mỹ), cốm xanh làng Vòng, hạt sen tươi, nấm hương rừng, khoai môn Lệ Phố và vỏ bánh ram mỏng giòn.",
+      desc: "Món chiên đặc sản có mặt trong 100% các gói Mâm Cỗ Liên Hoa (500k–1.100k): lớp áo cốm xanh giòn tan bọc nhân bắp non ngọt lịm.",
+      healthNote: "Bắp non và cốm xanh cung cấp tinh bột chậm cùng chất xơ tự nhiên, chiên kiểm soát nhiệt nên ráo dầu, không ngấy."
+    },
+    {
+      id: "banh-bao-nam-nghe-thuat",
+      category: "artisan",
+      name: "Bánh Bao Nấm Hương Hấp Tạo Hình Thủ Công",
+      price: 0,
+      priceLabel: "Có trên Buffet & Set 600k–1.100k",
+      inBuffet: true,
+      buffetLineOnly: true,
+      badge: "Nghệ nhân nặn tay",
+      suitability: "Mềm xốp cho ông bà & trẻ em",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids"],
+      image: "./assets/images/buffet/buffet-52.webp",
+      imageFallback: "./assets/images/buffet/buffet-52.jpg",
+      ingredients: "Vỏ bột mì hữu cơ phủ ca cao tạo vân mũ nấm tự nhiên; nhân nấm hương rừng, mộc nhĩ, miến dong và đậu xanh bùi.",
+      desc: "Món bánh hấp trứ danh trong các Set Cỗ 600k, 700k, 750k, 1.100k và Đảo Buffet: tạo hình cây nấm hương sinh động, vỏ bánh xốp mềm thơm dịu.",
+      healthNote: "Món hấp 100% không dầu mỡ, màu sắc hoàn toàn từ bột ca cao & rau củ tự nhiên an toàn cho trẻ nhỏ."
     },
     {
       id: "phu-truc-cuon-nam",
       category: "artisan",
       name: "Phù Trúc Cuộn Nấm Quý Áp Chảo",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Món đặc trưng",
@@ -641,7 +690,7 @@ window.LIENHOA_SITE_DATA = {
       category: "artisan",
       name: "Nấm Đậu Xào Sả Nghệ Xúc Bánh Đa Vừng",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Món ăn chơi vui miệng",
@@ -658,7 +707,7 @@ window.LIENHOA_SITE_DATA = {
       category: "artisan",
       name: "Nấm Tươi Rang Muối Tuyết Lá Chanh",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Bắt vị",
@@ -673,26 +722,26 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "cu-sen-chien-lac",
       category: "artisan",
-      name: "Củ Sen Non & Nấm Chiên Sả Ớt Tây Bắc",
+      name: "Chả Cốm Hạt Sen & Khoai Môn Lệ Phố Chiên Vàng",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Buffet & Set 550k/650k",
       inBuffet: true,
       buffetLineOnly: true,
-      badge: "Giòn bùi",
-      suitability: "Lạ miệng • Đưa chuyện",
-      tasteTags: ["creative-fun"],
+      badge: "Dẻo thơm cốm mới",
+      suitability: "Bùi ngọt • Hợp mâm cỗ gia tiên",
+      tasteTags: ["creative-fun", "elder-kids"],
       image: "./assets/images/food/food-18.webp",
       imageFallback: "./assets/images/food/food-18.jpg",
-      ingredients: "Củ sen hồng thái con chì, nấm tươi, sả non băm nhuyễn, vừng trắng và gia vị thảo mộc vùng cao.",
-      desc: "Củ sen bùi giòn kết hợp sả non thơm nức bày trên tàu lá chuối xanh mướt, là món nhâm nhi tuyệt vời trên bàn tiệc chay.",
-      healthNote: "Củ sen giàu vitamin C, chất xơ và sắt thực vật, giúp an thần và bền thành mạch."
+      ingredients: "Cốm non dẻo, đậu xanh đồ chín, khoai môn Lệ Phố tán mịn, hạt sen và vừng trắng chiên vàng ráo dầu.",
+      desc: "Những viên khoai môn Lệ Phố và chả cốm vàng ươm xuất hiện trên mâm cỗ 550k – 650k, vỏ ngoài giòn nhẹ mà bên trong dẻo bùi thơm phức.",
+      healthNote: "Khoai môn và đậu xanh giàu kali, chất xơ hòa tan và vitamin nhóm B tốt cho tim mạch."
     },
     {
       id: "pizza-rau-cu-thuan-chay",
       category: "artisan",
       name: "Pizza Rau Củ Phô Mai Thuần Chay Đút Lò",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Trẻ nhỏ mê tít",
@@ -704,41 +753,23 @@ window.LIENHOA_SITE_DATA = {
       desc: "Chiếc pizza nướng nóng giòn rụm trên thớt gỗ mộc, phủ lớp phô mai hạt điều kéo sợi thơm ngậy khiến các bạn nhỏ thích mê khi đi ăn chay cùng gia đình.",
       healthNote: "100% không bơ sữa động vật (không lactose), dễ tiêu hóa cho cả trẻ nhỏ nhạy cảm đường ruột."
     },
-    {
-      id: "banh-bao-nam-nghe-thuat",
-      category: "artisan",
-      name: "Bánh Bao Nấm Hương Tạo Hình Thủ Công",
-      price: 0,
-      priceLabel: "Có trong Buffet 119k",
-      inBuffet: true,
-      buffetLineOnly: true,
-      badge: "Khéo tay",
-      suitability: "Mềm xốp cho ông bà & trẻ em",
-      tasteTags: ["creative-fun", "elder-kids"],
-      image: "./assets/images/buffet/buffet-52.webp",
-      imageFallback: "./assets/images/buffet/buffet-52.jpg",
-      ingredients: "Vỏ bột mì hữu cơ nhuộm màu tự nhiên từ bột ca cao, lá dứa, củ dền; nhân nấm hương, mộc nhĩ, đậu xanh bùi.",
-      desc: "Những chiếc bánh bao hấp nóng xốp mềm được nghệ nhân bếp nặn tay thành hình cây nấm hương sinh động, thơm dịu tự nhiên.",
-      healthNote: "Món hấp 100% không dầu mỡ, màu sắc hoàn toàn từ rau củ tự nhiên an toàn tuyệt đối cho trẻ nhỏ."
-    },
 
-    // --- 4. MÓN CHÍNH & KHO TỘ ĐƯA CƠM (8 món) ---
+    // --- 4. MÓN CHÍNH, NẤM HẦU THỦ & MÓN KHO ĐƯA CƠM (10 món chuẩn bảng Set Cỗ) ---
     {
-      id: "rau-cu-luoc-kho-quet",
+      id: "nam-hau-thu-sot-tieu-den",
       category: "main",
-      name: "Ngũ Quả Theo Mùa Hấp Chấm Kho Quẹt Chay",
-      price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      name: "Nấm Hầu Thủ Thượng Hạng Sốt Tiêu Đen / Xào Sả Ớt",
+      price: 85000,
       inBuffet: true,
-      buffetLineOnly: true,
-      badge: "Thanh đạm đưa cơm",
-      suitability: "Thực dưỡng • Ít dầu mỡ",
+      buffetLineOnly: false,
+      badge: "Đặc sản Set 750k & 1.100k",
+      suitability: "Bổ não & dạ dày • Đậm đà sang trọng",
       tasteTags: ["vip-host", "elder-kids", "clean-zen"],
-      image: "./assets/images/food/food-06.webp",
-      imageFallback: "./assets/images/food/food-06.jpg",
-      ingredients: "Súp lơ xanh, súp lơ trắng, cà rốt, củ cải đường, đậu bắp hấp giữ màu xanh, chấm niêu kho quẹt nấm tóp đậu hũ tiêu sọ.",
-      desc: "Đĩa củ quả hấp chín tới ngọt giòn nguyên bản, quệt cùng niêu nước chấm kho quẹt sệt sánh đậm đà vị nấm rim và tiêu xanh.",
-      healthNote: "Giữ trọn gần như 100% vitamin tự nhiên nhờ phương pháp hấp nhanh, hỗ trợ kiểm soát đường huyết và mỡ máu."
+      image: "./assets/images/food/food-21.webp",
+      imageFallback: "./assets/images/food/food-21.jpg",
+      ingredients: "Nấm hầu thủ (nấm đầu khỉ) tươi áp chảo vàng hai mặt, sốt tiêu đen Phú Quốc sánh quyện hoặc xào sả ớt Tây Bắc thơm nồng.",
+      desc: "Ngôi sao của Mâm Cỗ 750.000đ (Nấm hầu thủ sốt tiêu đen) và Mâm Cỗ 1.100.000đ (Nấm hầu thủ xào sả ớt): từng thớ nấm dày, mềm ngọt đậm đà.",
+      healthNote: "Nấm hầu thủ nổi tiếng với hoạt chất Hericenones hỗ trợ trí nhớ, phục hồi niêm mạc dạ dày và tăng cường miễn dịch."
     },
     {
       id: "nam-dui-ga-kho-tieu",
@@ -748,13 +779,61 @@ window.LIENHOA_SITE_DATA = {
       inBuffet: true,
       buffetLineOnly: false,
       badge: "Đưa cơm số 1",
-      suitability: "Ấm tỳ vị • Đậm đà cơm nhà",
+      suitability: "Ấm tỳ vị • Món chính mọi Set Cỗ",
       tasteTags: ["vip-host", "elder-kids", "clean-zen"],
       image: "./assets/images/food/food-53.webp",
       imageFallback: "./assets/images/food/food-53.jpg",
       ingredients: "Nấm đông cô tươi khía hoa cúc, nấm đùi gà non, nước dừa xiêm, tương đậu nành ủ chum và chùm tiêu xanh Phú Quốc.",
-      desc: "Mũ nấm dày thịt khía hoa thấm đẫm nước kho dừa xiêm sóng sánh trong nồi đất giữ nhiệt, dậy mùi thơm cay dịu của tiêu xanh.",
+      desc: "Món kho chủ lực trong các bảng thực đơn Set Cỗ 500k–750k và Đảo Buffet: mũ nấm dày thịt thấm đẫm nước kho dừa xiêm sóng sánh.",
       healthNote: "Nấm đông cô chứa lentinan hỗ trợ miễn dịch và giảm cholesterol; tiêu xanh làm ấm dạ dày ngày mưa lạnh."
+    },
+    {
+      id: "bo-kho-chay-banh-bao",
+      category: "main",
+      name: "Bò Kho Thuần Chay Thảo Mộc & Bánh Bao Chiên/Hấp",
+      price: 75000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Món chính Set 500k–1.100k",
+      suitability: "Mềm thơm • Chấm bánh bao cực cuốn",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids"],
+      image: "./assets/images/food/food-32.webp",
+      imageFallback: "./assets/images/food/food-32.jpg",
+      ingredients: "Chân nấm hương và đạm đậu nành hầm mềm cùng cà rốt, khoai tây, sả cây, quế hồi thảo mộc, nước dừa tươi; dùng kèm bánh bao.",
+      desc: "Món hầm sánh đỏ thơm lừng thảo mộc xuất hiện trong thực đơn chính thức từ Set Cỗ 500k đến 1.100k, chấm kèm bánh bao nóng hổi.",
+      healthNote: "Giàu đạm thực vật và beta-carotene từ cà rốt hầm mềm, rất dễ nhai nuốt cho cả ông bà và trẻ nhỏ."
+    },
+    {
+      id: "suon-non-chay-chua-ngot",
+      category: "main",
+      name: "Sườn Non Thuần Chay Rim Sốt Chua Ngọt",
+      price: 68000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Đậm đà bắt cơm",
+      suitability: "Hài hòa chua ngọt • Trẻ nhỏ rất thích",
+      tasteTags: ["creative-fun", "elder-kids"],
+      image: "./assets/images/food/food-14.webp",
+      imageFallback: "./assets/images/food/food-14.jpg",
+      ingredients: "Sườn non làm từ váng đậu nành & củ sen áp chảo vàng, rim sốt cà chua, dứa chín, ớt chuông Đà Lạt và vừng trắng.",
+      desc: "Một trong 3 lựa chọn món mặn chính của các Set Cỗ Liên Hoa (cùng Nấm kho tiêu xanh và Bò kho), vị chua ngọt hài hòa cực kỳ đưa cơm.",
+      healthNote: "Vị chua ngọt tự nhiên từ dứa và cà chua chín cây kích thích vị giác, giàu vitamin C."
+    },
+    {
+      id: "cha-gio-rong-bien-la-lot",
+      category: "main",
+      name: "Giò Bò Chay & Giò Nấm Hương Hấp Lá Chuối",
+      price: 60000,
+      inBuffet: true,
+      buffetLineOnly: false,
+      badge: "Món truyền thống Set Cỗ",
+      suitability: "Thơm tiêu sọ • Không thể thiếu trên mâm cúng",
+      tasteTags: ["vip-host", "elder-kids", "clean-zen"],
+      image: "./assets/images/food/food-58.webp",
+      imageFallback: "./assets/images/food/food-58.jpg",
+      ingredients: "Chân nấm hương giã tay, phù trúc tươi, tiêu sọ nguyên hạt, lá rong biển cuộn chặt trong lá chuối tươi hấp cách thủy.",
+      desc: "Đĩa Giò nấm (Set 500k) và Giò bò chay (Set 600k–1.100k) thái khoanh tròn đầy đặn, giữ trọn độ dai giòn tự nhiên và hương thơm lá chuối.",
+      healthNote: "Chế biến hấp cách thủy hạn chế tối đa dầu mỡ, giàu đạm thực vật sạch."
     },
     {
       id: "dau-hu-non-sot-dong-co",
@@ -773,28 +852,28 @@ window.LIENHOA_SITE_DATA = {
       healthNote: "Mềm ấm dễ nhai nuốt, cung cấp canxi và isoflavone thực vật tốt cho xương khớp cô chú trung niên."
     },
     {
-      id: "dau-phu-me-den-miso",
+      id: "rau-cu-luoc-kho-quet",
       category: "main",
-      name: "Đậu Phụ Mè Đen Thủ Công Sốt Tương Nhật",
+      name: "Rau Củ Luộc Ngũ Sắc & Rau Xào Theo Mùa",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Buffet & Set 600k–1.100k",
       inBuffet: true,
       buffetLineOnly: true,
-      badge: "Ký danh thực dưỡng",
-      suitability: "Bổ thận • Dưỡng tóc & xương",
-      tasteTags: ["vip-host", "clean-zen"],
-      image: "./assets/images/food/food-21.webp",
-      imageFallback: "./assets/images/food/food-21.jpg",
-      ingredients: "Đậu phụ xay thủ công cùng mè đen (hắc chi ma) rang thơm, sốt tương Miso lên men tự nhiên và vừng trắng.",
-      desc: "Miếng đậu mè đen sánh mịn mang sắc trầm sang trọng trên lá chuối tươi, quyện vị bùi sâu của vừng đen và tương lên men dịu ngọt.",
-      healthNote: "Theo Đông y, mè đen giúp bổ can thận, đen tóc, nhuận tràng; tương Miso bổ sung lợi khuẩn đường ruột."
+      badge: "Thanh đạm đưa cơm",
+      suitability: "Thực dưỡng • Ít dầu mỡ",
+      tasteTags: ["vip-host", "elder-kids", "clean-zen"],
+      image: "./assets/images/food/food-06.webp",
+      imageFallback: "./assets/images/food/food-06.jpg",
+      ingredients: "Súp lơ xanh, cà rốt, củ cải, su su, đậu bắp luộc giữ màu xanh ngọc hoặc rau xào nấm tươi theo mùa, chấm muối vừng / kho quẹt chay.",
+      desc: "Đĩa rau củ luộc / rau xào theo mùa trong các Set Cỗ 600k–1.100k và Đảo Buffet, giữ trọn vị ngọt giòn tự nhiên của nông sản tươi.",
+      healthNote: "Giữ trọn gần như 100% vitamin tự nhiên, hỗ trợ kiểm soát đường huyết và mỡ máu."
     },
     {
       id: "mang-tay-xao-nam-quy",
       category: "main",
       name: "Măng Tây Xanh Xào Nấm Bạch Tuyết & Hạt Điều",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
       badge: "Món sang bàn tiệc",
@@ -807,56 +886,40 @@ window.LIENHOA_SITE_DATA = {
       healthNote: "Măng tây rất giàu glutathione và folate tự nhiên, giúp giải độc gan và bảo vệ hệ tim mạch."
     },
     {
-      id: "cha-gio-rong-bien-la-lot",
-      category: "main",
-      name: "Giò Nấm Rong Biển & Chả Lá Lốt Hấp Thanh Đạm",
-      price: 0,
-      priceLabel: "Có trong Buffet 119k",
-      inBuffet: true,
-      buffetLineOnly: true,
-      badge: "Ít dầu mỡ",
-      suitability: "Thơm mộc • Dễ tiêu hóa",
-      tasteTags: ["elder-kids", "clean-zen"],
-      image: "./assets/images/food/food-58.webp",
-      imageFallback: "./assets/images/food/food-58.jpg",
-      ingredients: "Chân nấm hương giã tay, đậu xanh cà vỏ, lá rong biển cuộn chặt hấp chín cùng lá lốt vườn thơm ấm.",
-      desc: "Đĩa giò nấm cuộn rong biển thái lát đều tăm tắp, giữ độ dai giòn tự nhiên từ chân nấm và hương thơm mộc mạc của tiêu sọ, lá lốt.",
-      healthNote: "Chế biến hấp cách thủy hạn chế tối đa dầu mỡ, lá lốt giúp trừ phong thấp và ấm khớp cho người lớn tuổi."
-    },
-    {
-      id: "nam-rau-cu-chien-gion",
-      category: "main",
-      name: "Tempura Nấm & Rau Củ Theo Mùa Chiên Giòn",
-      price: 55000,
-      inBuffet: true,
-      buffetLineOnly: false,
-      badge: "Giòn xốp",
-      suitability: "Các bé ăn rau ngon miệng",
-      tasteTags: ["creative-fun", "elder-kids"],
-      image: "./assets/images/food/food-14.webp",
-      imageFallback: "./assets/images/food/food-14.jpg",
-      ingredients: "Nấm kim châm, khoai lang mật, bí đỏ, lá tía tô áo lớp bột gạo lạnh mỏng tang, dùng kèm sốt mè & tương cà.",
-      desc: "Lớp áo bột mỏng nhẹ như ren giữ nguyên vị ngọt mọng của nấm và rau củ bên trong, giúp các bé hào hứng ăn nhiều rau hơn.",
-      healthNote: "Lá tía tô giúp giải cảm tự nhiên; khoai lang mật giàu chất xơ và vitamin nhóm B."
-    },
-    {
       id: "canh-duong-sinh-nam-sen",
       category: "main",
-      name: "Canh Dưỡng Sinh Củ Sen Hồng & Nấm Tươi",
+      name: "Canh Chuối Đậu / Canh Măng / Canh Chua Liên Hoa",
       price: 65000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Bồi bổ",
-      suitability: "Thanh nhiệt • Ngủ ngon giấc",
+      badge: "3 Vị canh Set Cỗ",
+      suitability: "Ấm bụng • Linh hoạt chọn theo khẩu vị",
       tasteTags: ["vip-host", "elder-kids", "clean-zen"],
       image: "./assets/images/food/food-41.webp",
       imageFallback: "./assets/images/food/food-41.jpg",
-      ingredients: "Củ sen hồng, hạt sen tươi, táo đỏ Tân Cương, kỷ tử, nấm kim châm và nước cốt rau củ ninh chậm 8 tiếng.",
-      desc: "Bát canh trong vắt thanh tao khép lại mâm cơm gia đình bằng vị ngọt dịu dàng, bùi bở của củ sen và hạt sen hầm mềm.",
-      healthNote: "Dưỡng tâm an thần, thanh nhiệt giải độc và làm dịu dạ dày sau bữa ăn."
+      ingredients: "Gia chủ tùy chọn 1 trong 3 vị canh truyền thống: Canh chuối đậu om nghệ tía tô sánh bùi, Canh măng nấm cổ truyền hoặc Canh chua dọc mùng dứa chín thanh mát.",
+      desc: "Bộ 3 món canh chuẩn mực khép lại mọi mâm cỗ Liên Hoa từ 500k đến 1.100k cũng như trên quầy nồi Inox giữ nhiệt của Đảo Buffet.",
+      healthNote: "Nước canh ninh từ củ quả suốt 8 giờ kết hợp lá tía tô, nghệ tươi giúp ấm tỳ vị và dễ tiêu hóa."
     },
 
-    // --- 5. CƠM SEN, BÚN & MÌ (6 món) ---
+    // --- 5. XÔI XÉO, CƠM SEN, MIẾN XÀO & BÚN (6 món) ---
+    {
+      id: "xoi-xeo-hat-sen",
+      category: "rice",
+      name: "Xôi Xéo Đậu Xanh Hạt Sen & Nấm Hương",
+      price: 0,
+      priceLabel: "Có trên Buffet & Set 600k",
+      inBuffet: true,
+      buffetLineOnly: true,
+      badge: "Đặc sản Set 600k",
+      suitability: "Dẻo thơm • Trang nghiêm mâm cúng",
+      tasteTags: ["vip-host", "elder-kids"],
+      image: "./assets/images/food/food-15.webp",
+      imageFallback: "./assets/images/food/food-15.jpg",
+      ingredients: "Gạo nếp cái hoa vàng đồ chín dẻo, đậu xanh đồ nắm thái lát mỏng, hạt sen bùi, nấm hương rim và ruốc nấm thơm.",
+      desc: "Đĩa xôi xéo vàng óng ả có mặt trong bảng thực đơn Set Cỗ 600.000đ và các mâm cúng Rằm, hạt nếp căng bóng quyện đậu xanh bùi béo.",
+      healthNote: "Cung cấp năng lượng bền bỉ từ nếp cái hoa vàng và đạm thực vật từ đậu xanh, hạt sen."
+    },
     {
       id: "bi-ngo-hat-sen-bo-lo",
       category: "rice",
@@ -891,23 +954,6 @@ window.LIENHOA_SITE_DATA = {
       healthNote: "Chỉ số đường huyết thấp (GI thấp), giàu vitamin B1 và chất xơ cám gạo, cực kỳ phù hợp cho người ăn thực dưỡng, tiểu đường."
     },
     {
-      id: "ca-ri-do-thuan-chay",
-      category: "rice",
-      name: "Cà Ri Thảo Mộc Cốt Dừa Dùng Kèm Cơm Trắng",
-      price: 0,
-      priceLabel: "Có trong Buffet 119k",
-      inBuffet: true,
-      buffetLineOnly: true,
-      badge: "Thơm béo thanh",
-      suitability: "Ấm nồng • Đổi vị lạ miệng",
-      tasteTags: ["creative-fun", "elder-kids"],
-      image: "./assets/images/food/food-32.webp",
-      imageFallback: "./assets/images/food/food-32.jpg",
-      ingredients: "Khoai lang Nhật, cà rốt, đậu hũ non, nấm đùi gà hầm cùng sả cây, nghệ tươi, bột cà ri thảo mộc và nước cốt dừa non.",
-      desc: "Phần sốt cà ri vàng ươm thơm dịu mùi sả nghệ, béo thanh vừa phải không ngấy, dùng kèm cơm gạo tám nóng dẻo và ngô nướng.",
-      healthNote: "Hoạt chất curcumin từ nghệ tươi kết hợp cốt dừa giúp bảo vệ niêm mạc dạ dày và tăng cường trao đổi chất."
-    },
-    {
       id: "com-chien-trai-thom",
       category: "rice",
       name: "Cơm Chiên Trái Thơm Hạt Điều Ngũ Sắc",
@@ -926,38 +972,38 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "mi-xao-gion-nam",
       category: "rice",
-      name: "Mì Xào Giòn Nấm Hoàng Kim Rau Cải",
+      name: "Miến Dong Xào Nấm Quý & Rau Củ Thập Cẩm",
       price: 75000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Nóng giòn",
-      suitability: "Đậm đà • Đủ rau nấm",
-      tasteTags: ["creative-fun"],
+      badge: "Món chính Set 700k & 800k",
+      suitability: "Dai ngon không dính • Đủ rau nấm",
+      tasteTags: ["vip-host", "creative-fun", "clean-zen"],
       image: "./assets/images/food/food-33.webp",
       imageFallback: "./assets/images/food/food-33.jpg",
-      ingredients: "Vắt mì trứng chay chiên giòn ráo dầu, nấm đông cô, nấm bào ngư, cải thìa, cà rốt và nước sốt nấm sánh.",
-      desc: "Sợi mì vàng giòn thấm dần làn sốt nấm rau củ nóng hổi vừa xào trên chảo lửa lớn, giòn mềm đan xen thú vị.",
-      healthNote: "Cân đối tinh bột năng lượng cùng lượng rau cải xanh tươi giàu canxi và chất xơ."
+      ingredients: "Miến dong làng So sợi dai trong, nấm hương rừng, mộc nhĩ, nấm đùi gà, cà rốt, cải ngọt, giá đỗ và rau mùi.",
+      desc: "Đĩa miến xào thập cẩm nóng hổi trong bảng thực đơn Set Cỗ 700.000đ – 800.000đ và Đảo Buffet: sợi miến săn tơi thấm vị ngọt nấm rừng.",
+      healthNote: "Miến nguyên chất từ củ dong riềng có chỉ số đường huyết thấp, mát lành và giàu chất xơ."
     },
     {
       id: "bun-tron-nam-bo-chay",
       category: "rice",
-      name: "Bún Trộn Nam Bộ Giò Nấm & Rau Thơm",
+      name: "Bún / Phở Chay Nước Củ Quả Ninh 8 Giờ",
       price: 0,
-      priceLabel: "Có trong Buffet 119k",
+      priceLabel: "Có trên Đảo Buffet",
       inBuffet: true,
       buffetLineOnly: true,
-      badge: "Bữa trưa thanh nhẹ",
-      suitability: "Tươi mát • Nhanh gọn",
-      tasteTags: ["creative-fun", "clean-zen"],
+      badge: "Nước dùng 8 tiếng",
+      suitability: "Nóng hổi • Ấm bụng trưa & tối",
+      tasteTags: ["creative-fun", "elder-kids", "clean-zen"],
       image: "./assets/images/food/food-60.webp",
       imageFallback: "./assets/images/food/food-60.jpg",
-      ingredients: "Bún tươi sợi nhỏ, giò nấm thái chỉ, chả giò giòn, giá đỗ, xà lách, kinh giới, lạc rang và nước mắm chay chua ngọt.",
-      desc: "Tô bún trộn đầy ắp rau sống xanh mướt rưới nước mắm dứa thanh nhẹ, lựa chọn tuyệt vời cho bữa trưa nhanh gọn mà đủ chất.",
-      healthNote: "Thanh nhẹ không nặng bụng buổi trưa, giúp cơ thể tỉnh táo làm việc suốt buổi chiều."
+      ingredients: "Bánh phở / bún tươi, giò nấm thái lát, đậu hũ ky, nấm tươi, rau thơm và nước dùng ninh suốt 8 giờ từ củ sen, mía lau, táo đỏ.",
+      desc: "Quầy bún phở chan nóng tại chỗ trên Đảo Buffet Suối Sen và cũng là tâm hồn của chương trình Phở Chay 0 Đồng thiện nguyện của quán.",
+      healthNote: "Thanh nhẹ không nặng bụng, nước dùng ngọt tự nhiên từ rau củ không gây khát nước."
     },
 
-    // --- 6. LẨU CHAY DƯỠNG SINH SUM VẦY (3 món) ---
+    // --- 6. LẨU CHAY DƯỠNG SINH SUM VẦY (3 món — Phục vụ cả tuần từ Thứ 2 đến CN) ---
     {
       id: "lau-nam-lien-hoa",
       category: "hotpot",
@@ -966,12 +1012,12 @@ window.LIENHOA_SITE_DATA = {
       inBuffet: false,
       buffetLineOnly: false,
       badge: "Ninh củ quả 8h",
-      suitability: "Sum họp gia đình • Ngọt thanh",
+      suitability: "Phục vụ cả tuần (Thứ 2 – Chủ Nhật)",
       tasteTags: ["vip-host", "elder-kids", "clean-zen"],
       image: "./assets/images/food/food-54.webp",
       imageFallback: "./assets/images/food/food-54.jpg",
       ingredients: "Nước lẩu hầm 8 tiếng từ củ sen, mía lau, táo đỏ, kỷ tử; mẹt nhúng gồm nấm đùi gà, nấm kim châm, nấm bào ngư, đậu hũ non, váng đậu, rau theo mùa và bún/mì.",
-      desc: "Nồi lẩu tâm điểm của Liên Hoa với vị ngọt trong trẻo từ củ quả ninh chậm, càng nhúng nấm tươi nước lẩu càng ngọt đậm tự nhiên.",
+      desc: "Nồi lẩu tâm điểm của Liên Hoa phục vụ xuyên suốt các ngày trong tuần (kể cả Thứ 2, 3, 5, 6), càng nhúng nấm tươi nước lẩu càng ngọt thanh.",
       healthNote: "Tổng hợp beta-glucan từ nhiều loại nấm tươi giúp tăng đề kháng, hoàn toàn không gây khát nước sau bữa ăn."
     },
     {
@@ -1008,7 +1054,7 @@ window.LIENHOA_SITE_DATA = {
       healthNote: "Tinh dầu thảo mộc tự nhiên từ sả, riềng, lá chanh giúp giải cảm, làm ấm cơ thể nhanh chóng."
     },
 
-    // --- 7. TRÀ THIỀN, SINH TỐ XANH & CHÈ DƯỠNG NHAN (5 món) ---
+    // --- 7. TRÀ THIỀN, SINH TỐ XANH & QUẦY CHÈ 9 VỊ (5 món) ---
     {
       id: "tra-man-thao-moc",
       category: "drink",
@@ -1045,18 +1091,18 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "che-duong-nhan",
       category: "drink",
-      name: "Chè Dưỡng Nhan Tuyết Yến Hạt Sen",
+      name: "Quầy Chè 9 Vị Tự Chọn (Chè Cốm, Tàu Hũ, Thạch Hoa Đậu Biếc)",
       price: 35000,
       inBuffet: true,
       buffetLineOnly: false,
-      badge: "Ít ngọt",
+      badge: "Miễn phí trong Buffet",
       suitability: "Thanh mát • Đẹp da an thần",
       tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
       image: "./assets/images/drinks/drink-02.webp",
       imageFallback: "./assets/images/drinks/drink-02.jpg",
-      ingredients: "Tuyết yến thực vật, nhựa đào, hạt sen bùi, táo đỏ, kỷ tử, long nhãn và đường phèn kết tinh tự nhiên.",
-      desc: "Món tráng miệng thanh tao hầm chậm nhiều giờ với độ ngọt thanh rất nhẹ, mát lành dịu cổ họng.",
-      healthNote: "Bổ sung dưỡng chất giữ ẩm làn da, thanh tâm nhuận phế cho phái đẹp và cô chú lớn tuổi."
+      ingredients: "Chè đỗ đen, Chè cốm hạt sen, Tàu hũ tươi, Thạch găng, Thạch hoa đậu biếc, Trân châu sắc màu, Nước cốt dừa, Nước đường gừng và Chè dưỡng nhan tuyết yến.",
+      desc: "Thực khách ăn Buffet được thưởng thức miễn phí không giới hạn tại Quầy Chè 9 món tự chọn với biển tên từng thố rõ ràng (ảnh thực tế IMG_5694).",
+      healthNote: "Nấu hoàn toàn bằng đường phèn và nguyên liệu thảo mộc tự nhiên giúp thanh nhiệt, mát gan."
     },
     {
       id: "tra-hoa-cuc-mat-ong",
@@ -1093,6 +1139,7 @@ window.LIENHOA_SITE_DATA = {
     }
   ],
 
+  // 08 GÓI MÂM CỖ CHAY CHÍNH THỨC (Chuẩn 100% theo 7 ảnh chụp mâm thật & 5 bảng thực đơn Set Cỗ trong D:\Lienhoa)
   feastAndWedding: {
     weddingVideo: {
       title: "Thực Tế Tiệc Cưới Chay & Đại Tiệc Chay Thanh Tao Tại Liên Hoa",
@@ -1112,158 +1159,204 @@ window.LIENHOA_SITE_DATA = {
       }
     ],
     policies: [
-      "Niêm yết minh bạch đủ 07 mức mâm cỗ trọn gói từ 500.000đ đến 1.000.000đ — tuyệt đối không phụ thu ngày Rằm hay lễ Tết.",
-      "Mỗi mâm đều có thực đơn gợi ý rõ ràng, gia chủ được linh hoạt đổi món theo khẩu vị hoặc dặn nấu riêng Không Ngũ Vị Tân (không hành tỏi).",
+      "Niêm yết minh bạch toàn bộ 08 mức Mâm cỗ trọn gói từ 500.000đ đến 1.100.000đ kèm cả ảnh chụp mâm cỗ thật lẫn bảng thực đơn gốc của nhà hàng.",
+      "Mỗi mâm đều có các món linh hoạt lựa chọn (ví dụ chọn Nấm kho tiêu xanh / Sườn chua ngọt / Bò kho + bánh bao; hoặc Canh măng / Canh chua / Canh chuối đậu) và hỗ trợ nấu riêng Không Ngũ Vị Tân.",
       "Nhận tổ chức trọn gói Tiệc cưới chay, Lễ hằng thuận, Đại lễ mừng thọ, Tân gia tại nhà hàng và giao mâm cỗ nóng tận cửa tại TP. Hải Dương.",
-      "Đặt cỗ lẻ vui lòng báo trước 3–4 giờ; đặt cỗ ngày Rằm/Mùng 1 hoặc tiệc đoàn từ 3 mâm vui lòng đặt trước tối thiểu 24 giờ (có xuất hóa đơn VAT công ty)."
+      "Đặt cỗ lẻ vui lòng báo trước 3–4 giờ; đặt cỗ ngày Rằm/Mùng 1 hoặc tiệc đoàn từ 3 mâm vui lòng đặt trước tối thiểu 24 giờ qua Hotline/Zalo 0933.286.133 (có xuất hóa đơn VAT 8%)."
     ],
     packages: [
       {
         id: "set-500",
-        name: "Mâm Cỗ Chay An Lạc",
+        name: "Set Cỗ Chay An Lạc 500.000đ",
         price: 500000,
-        dishCount: "7 món chọn lọc",
-        guests: "4 – 6 thực khách",
-        badge: "Gọn gàng ấm cúng",
+        dishCount: "07 món chuẩn bảng thực đơn",
+        guests: "4 – 6 thực khách / mâm",
+        badge: "Có bảng thực đơn gốc",
         image: "./assets/images/setco/set-500.000.webp",
         imageFallback: "./assets/images/setco/set-500.000.jpg",
-        desc: "Phù hợp bữa cơm gia đình nhỏ hoặc mâm cúng gia tiên thanh tịnh hàng tháng, cân đối đủ gỏi, nem, giò, kho, xào và canh.",
+        boardImage: "./assets/images/setco/board-set-500.webp",
+        boardImageFallback: "./assets/images/setco/board-set-500.jpg",
+        desc: "Mâm cỗ 7 món gọn gàng, thanh tịnh đúng theo bảng thực đơn Set Cỗ 500.000đ của Liên Hoa Chay — phù hợp bữa cơm gia đình hoặc mâm cúng gia tiên hàng tháng.",
         sampleDishes: [
-          "Gỏi ngó sen hoa chuối thanh mát",
-          "Nem nấm Liên Hoa chiên giòn",
-          "Giò nấm rong biển hấp lá lốt",
-          "Đậu hũ non sốt nấm đông cô",
-          "Rau củ ngũ sắc xào nấm tươi",
-          "Xôi hoa cau / Cơm tám dẻo",
-          "Canh dưỡng sinh củ quả hầm ngọt"
+          "1. Giò nấm Liên Hoa hấp lá chuối",
+          "2. Nem thính Liên Hoa cuốn lá sung",
+          "3. Bắp ram chiên cốm giòn ngọt",
+          "4. Gỏi cuốn sắc màu (hoặc Phở cuốn)",
+          "5. Nộm rong sụn (hoặc Salad theo mùa)",
+          "6. Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao)",
+          "7. Canh măng (hoặc Canh chua / Canh chuối đậu)"
         ]
       },
       {
         id: "set-550",
-        name: "Mâm Cỗ Chay Thanh Tịnh",
+        name: "Set Cỗ Chay Thanh Tịnh 550.000đ",
         price: 550000,
-        dishCount: "7 – 8 món hài hòa",
-        guests: "5 – 6 thực khách",
-        badge: "Cân đối tròn vị",
+        dishCount: "08 món đầy đặn",
+        guests: "5 – 6 thực khách / mâm",
+        badge: "Ảnh chụp mâm thật",
         image: "./assets/images/setco/set-550.000.webp",
         imageFallback: "./assets/images/setco/set-550.000.jpg",
-        desc: "Thực đơn truyền thống tươi ngon bổ sung súp khai vị ấm bụng, bày biện trang nhã cho mâm cơm sum họp cuối tuần hoặc cúng lễ.",
+        boardImage: "./assets/images/setco/board-set-500.webp",
+        boardImageFallback: "./assets/images/setco/board-set-500.jpg",
+        desc: "Nâng cấp từ Set 500.000đ với 8 đĩa món bày biện cân đối trên mẹt: bổ sung thêm đĩa Khoai môn Lệ Phố / Chả cốm chiên vàng rụm cho mâm cúng thêm sung túc.",
         sampleDishes: [
-          "Súp kem bí đỏ hoàng kim",
-          "Nộm đu đủ nấm đùi gà áp chảo",
-          "Nem sen Liên Hoa giòn rụm",
-          "Phù trúc cuộn nấm sốt tương mè",
-          "Nấm đùi gà kho tiêu xanh nồi đất",
-          "Ngũ quả luộc chấm kho quẹt chay",
-          "Xôi gấc / Cơm hạt sen & Canh củ sen"
+          "1. Giò nấm Liên Hoa hấp lá chuối",
+          "2. Nem thính Liên Hoa cuốn lá sung",
+          "3. Bắp ram chiên cốm giòn ngọt",
+          "4. Khoai môn Lệ Phố / Chả cốm chiên vàng (6 viên)",
+          "5. Gỏi cuốn sắc màu (hoặc Phở cuốn)",
+          "6. Nộm rong sụn thanh mát",
+          "7. Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao)",
+          "8. Canh chuối đậu (hoặc Canh măng / Canh chua)"
         ]
       },
       {
         id: "set-600",
-        name: "Mâm Cỗ Chay Viên Mãn",
+        name: "Set Cỗ Chay Viên Mãn 600.000đ",
         price: 600000,
-        dishCount: "8 món hài hòa",
-        guests: "6 thực khách",
-        badge: "Gia đình sum vầy",
+        dishCount: "09 món chuẩn bảng thực đơn",
+        guests: "6 thực khách / mâm",
+        badge: "Có bảng thực đơn gốc",
         image: "./assets/images/setco/set-600.000.webp",
         imageFallback: "./assets/images/setco/set-600.000.jpg",
-        desc: "Kết hợp đầy đặn các món truyền thống Bắc Bộ cùng Tàu hũ ký danh mềm mịn, rất hợp mâm cơm có cả ông bà và trẻ nhỏ.",
+        boardImage: "./assets/images/setco/board-set-600.webp",
+        boardImageFallback: "./assets/images/setco/board-set-600.jpg",
+        desc: "Mâm cỗ 9 món truyền thống chuẩn theo bảng Set Cỗ 600.000đ của nhà hàng: có thêm Xôi xéo (hoặc Bánh bao nấm hương), Giò bò chay và đĩa Rau xào/luộc theo mùa.",
         sampleDishes: [
-          "Súp nấm tuyết nhĩ hạt sen",
-          "Gỏi ngó sen phù trúc giòn tan",
-          "Nem sen & Chả giò nấm rừng",
-          "Tàu hũ Liên Hoa sốt nấm tuyết",
-          "Nấm tươi rang muối tuyết lá chanh",
-          "Nấm đông cô kho tiêu xanh",
-          "Cơm gạo lứt lá sen & Canh dưỡng sinh"
+          "1. Xôi xéo hạt sen (hoặc Bánh bao nấm hương hấp)",
+          "2. Giò bò chay Liên Hoa",
+          "3. Nem thính cuốn lá sung",
+          "4. Bắp ram chiên cốm",
+          "5. Gỏi cuốn sắc màu (hoặc Phở cuốn)",
+          "6. Salad đồng quê (hoặc Nộm)",
+          "7. Rau xào theo mùa (hoặc Rau củ luộc)",
+          "8. Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao)",
+          "9. Canh măng (hoặc Canh chua / Canh chuối đậu)"
         ]
       },
       {
         id: "set-650",
         name: "Mâm Cỗ Chay Cúng Rằm Truyền Thống",
         price: 650000,
-        dishCount: "8 – 9 món truyền thống",
-        guests: "6 – 8 thực khách",
+        dishCount: "09 món đặc tuyển",
+        guests: "6 – 7 thực khách / mâm",
         badge: "Đặt nhiều nhất dịp Rằm",
         image: "./assets/images/setco/set-650.000.webp",
         imageFallback: "./assets/images/setco/set-650.000.jpg",
-        desc: "Mâm cỗ chuẩn mực dành cho ngày Rằm, Mùng 1, Vu Lan và giỗ chạp gia tiên — trình bày trang nghiêm, giao nóng đúng giờ cúng.",
+        boardImage: "./assets/images/setco/board-set-600.webp",
+        boardImageFallback: "./assets/images/setco/board-set-600.jpg",
+        desc: "Gói mâm cỗ 650.000đ rất được ưa chuộng dịp Rằm, Mùng 1 và giỗ chạp: hội tụ cả Bánh bao nấm hương hấp lẫn Chả cốm / Khoai môn chiên vàng cùng món Bò kho chay.",
         sampleDishes: [
-          "Súp nấm đông trùng tuyết nhĩ",
-          "Nem Phùng chay trộn thính lá sung",
-          "Nem sen Liên Hoa giòn vàng",
-          "Giò lụa nấm & Chả quế thuần chay",
-          "Tàu hũ non bỏ lò sốt đông cô",
-          "Cà ri thảo mộc cốt dừa kèm bánh mì/cơm",
-          "Măng tây xào nấm tươi",
-          "Xôi hạt sen & Canh củ sen táo đỏ"
+          "1. Bánh bao nấm hương hấp tạo hình",
+          "2. Khoai môn Lệ Phố / Chả cốm chiên vàng",
+          "3. Giò bò chay (hoặc Giò nấm)",
+          "4. Nem thính Liên Hoa cuốn lá sung",
+          "5. Bắp ram chiên cốm giòn tan",
+          "6. Gỏi cuốn sắc màu (hoặc Phở cuốn)",
+          "7. Nộm rong sụn & Rau củ luộc ngũ sắc",
+          "8. Bò kho chay + bánh bao (hoặc Nấm kho tiêu xanh / Sườn chua ngọt)",
+          "9. Canh chuối đậu (hoặc Canh măng / Canh chua)"
         ]
       },
       {
         id: "set-700",
-        name: "Mâm Cỗ Chay Đoàn Viên",
+        name: "Set Cỗ Chay Đoàn Viên 700.000đ",
         price: 700000,
-        dishCount: "9 món đặc tuyển",
-        guests: "7 – 8 thực khách",
-        badge: "Đầy đặn trang trọng",
+        dishCount: "10 món chuẩn bảng thực đơn",
+        guests: "6 – 8 thực khách / mâm",
+        badge: "Có bảng thực đơn gốc",
         image: "./assets/images/setco/set-700.000.webp",
         imageFallback: "./assets/images/setco/set-700.000.jpg",
-        desc: "Nâng cấp với các món nấm quý, đậu phụ mè đen và chè dưỡng nhan tráng miệng, được ưa chuộng trong dịp họp mặt đại gia đình.",
+        boardImage: "./assets/images/setco/board-set-700.webp",
+        boardImageFallback: "./assets/images/setco/board-set-700.jpg",
+        desc: "Mâm cỗ 10 món đầy đặn đúng theo bảng Set Cỗ 700.000đ chính chủ: bổ sung đĩa Miến xào thập cẩm (hoặc Nem hoa quả) và Salad hoa quả tươi mát.",
         sampleDishes: [
-          "Súp kem bí đỏ hạt thông",
-          "Salad trái cây bơ sáp sốt chanh dây",
-          "Phở cuốn ngũ sắc & Nem sen giòn",
-          "Đậu phụ mè đen sốt tương Nhật",
-          "Nấm tươi rang muối tuyết sả non",
-          "Nấm đông cô khía hoa kho nồi đất",
-          "Măng tây xanh xào nấm bạch tuyết",
-          "Cơm hạt sen ủ lá sen & Canh dưỡng sinh",
-          "Tráng miệng: Chè dưỡng nhan tuyết yến"
+          "1. Nem thính Liên Hoa",
+          "2. Giò bò chay hấp lá chuối",
+          "3. Bánh bao nấm hương hấp",
+          "4. Bắp ram chiên cốm",
+          "5. Miến xào thập cẩm (hoặc Nem hoa quả)",
+          "6. Phở cuốn (hoặc Gỏi cuốn sắc màu)",
+          "7. Salad hoa quả tươi (hoặc Nộm)",
+          "8. Rau xào theo mùa (hoặc Rau củ luộc)",
+          "9. Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao)",
+          "10. Canh chua (hoặc Canh măng / Canh chuối đậu)"
+        ]
+      },
+      {
+        id: "set-750",
+        name: "Set Cỗ Chay Phú Quý 750.000đ",
+        price: 750000,
+        dishCount: "10 món có Nấm Hầu Thủ",
+        guests: "7 – 8 thực khách / mâm",
+        badge: "Có bảng thực đơn gốc",
+        image: "./assets/images/setco/set-700.000.webp",
+        imageFallback: "./assets/images/setco/set-700.000.jpg",
+        boardImage: "./assets/images/setco/board-set-750.webp",
+        boardImageFallback: "./assets/images/setco/board-set-750.jpg",
+        desc: "Chuẩn theo bảng thực đơn Set Cỗ 750.000đ của Liên Hoa Chay: nâng cấp với tuyệt phẩm dưỡng sinh Nấm hầu thủ sốt tiêu đen đậm đà sang trọng.",
+        sampleDishes: [
+          "1. Nem thính Liên Hoa",
+          "2. Giò bò chay hấp lá chuối",
+          "3. Bánh bao nấm hương hấp",
+          "4. Bắp ram chiên cốm",
+          "5. Nấm hầu thủ thượng hạng sốt tiêu đen",
+          "6. Phở cuốn (hoặc Gỏi cuốn sắc màu)",
+          "7. Salad hoa quả tươi (hoặc Nộm)",
+          "8. Rau xào theo mùa (hoặc Rau củ luộc)",
+          "9. Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao)",
+          "10. Canh chua (hoặc Canh măng / Canh chuối đậu)"
         ]
       },
       {
         id: "set-800",
-        name: "Mâm Cỗ Chay Hưng Thịnh",
+        name: "Set Cỗ Chay Hưng Thịnh 800.000đ",
         price: 800000,
-        dishCount: "9 món kèm Lẩu nấm",
-        guests: "8 – 10 thực khách",
-        badge: "Tiếp khách & Tân gia",
+        dishCount: "10 – 11 món kèm Sushi chay",
+        guests: "8 thực khách / mâm",
+        badge: "Ảnh chụp mâm thật",
         image: "./assets/images/setco/set-800.000.webp",
         imageFallback: "./assets/images/setco/set-800.000.jpg",
-        desc: "Thực đơn thịnh soạn hội tụ các món ký danh đặc sắc kết hợp Nồi lẩu nấm ninh củ quả 8 giờ nghi ngút khói cho bàn 8–10 người.",
+        boardImage: "./assets/images/setco/board-set-750.webp",
+        boardImageFallback: "./assets/images/setco/board-set-750.jpg",
+        desc: "Mâm cỗ 800.000đ thịnh soạn (ảnh chụp thực tế set-800.000) nổi bật với đĩa Sushi cuộn sắc cam đặc biệt, Miến xào, Bánh bao nấm hương và Bò kho chay.",
         sampleDishes: [
-          "Súp nấm đông trùng thảo mộc",
-          "Gỏi ngó sen hoa chuối & Cơm cuộn bơ tươi",
-          "Phù trúc cuộn nấm quý áp chảo",
-          "Tàu hũ Liên Hoa sốt nấm tuyết",
-          "Củ sen non & Nấm chiên sả ớt",
-          "Nấm đùi gà & Đông cô kho tiêu xanh",
-          "Cơm hạt sen hấp trái bí ngô hoàng kim",
-          "Nồi Lẩu Nấm Liên Hoa ninh củ quả 8 giờ",
-          "Tráng miệng: Chè dưỡng nhan & Trà hoa cúc"
+          "1. Đĩa Sushi cuộn sắc cam thuần chay đặc biệt",
+          "2. Bánh bao nấm hương hấp tạo hình",
+          "3. Miến dong xào nấm & rau củ",
+          "4. Nem thính Liên Hoa cuốn lá sung",
+          "5. Giò bò chay hấp lá chuối",
+          "6. Bắp ram chiên cốm giòn ngọt",
+          "7. Gỏi cuốn sắc màu (hoặc Phở cuốn)",
+          "8. Nộm rong sụn thanh mát",
+          "9. Rau củ luộc ngũ sắc",
+          "10. Bò kho chay + bánh bao (hoặc Nấm kho) & Canh chuối đậu"
         ]
       },
       {
         id: "set-1000",
-        name: "Mâm Cỗ Chay Đại Cát Thượng Hạng",
-        price: 1000000,
-        dishCount: "10 món thượng hạng",
-        guests: "10 thực khách",
-        badge: "Tiệc cưới & Mừng thọ",
+        name: "Đại Tiệc Cỗ Chay Thượng Hạng 1.000k – 1.100k",
+        price: 1100000,
+        dishCount: "11 món thượng hạng",
+        guests: "8 – 10 thực khách / mâm",
+        badge: "Thố đồng Mix Sushi & Nấm hầu thủ",
         image: "./assets/images/setco/set-1.000.000.webp",
         imageFallback: "./assets/images/setco/set-1.000.000.jpg",
-        desc: "Gói yến tiệc chay cao cấp nhất quy tụ đông trùng hạ thảo, bí ngô hấp hạt sen, lẩu trường thọ cho Tiệc cưới chay & Đại lễ mừng thọ.",
+        boardImage: "./assets/images/setco/board-set-1100.webp",
+        boardImageFallback: "./assets/images/setco/board-set-1100.jpg",
+        desc: "Gói yến tiệc chay cao cấp nhất cho Tiệc cưới chay, Lễ hằng thuận, Mừng thọ & Tiếp khách VIP: quy tụ Thố đồng Mix Sushi & Sashimi chay nhiều tầng và Nấm hầu thủ xào sả ớt (Set 1.000.000đ – 1.100.000đ theo bảng thực đơn gốc).",
         sampleDishes: [
-          "Súp thượng phẩm đông trùng tuyết nhĩ",
-          "Khai vị tam phúc (Phở cuốn, Gỏi sen, Nem thính)",
-          "Salad bơ sáp hạt điều sốt chanh dây",
-          "Nem sen Liên Hoa & Phù trúc cuộn nấm",
-          "Tàu hũ Liên Hoa sốt nấm tuyết ký danh",
-          "Đậu phụ mè đen thủ công sốt Miso",
-          "Măng tây xanh xào nấm quý & hạt điều",
-          "Tuyệt phẩm Cơm hạt sen hấp trái bí ngô",
-          "Lẩu Trường Thọ đông trùng & đại mẹt nấm quý",
-          "Chè dưỡng nhan tuyết yến & Ấm trà sen"
+          "1. Thố đồng Mix Sushi & Sashimi chay nhiều tầng",
+          "2. Nấm hầu thủ thượng hạng xào sả ớt",
+          "3. Bánh bao nấm hương hấp tạo hình",
+          "4. Nem thính Liên Hoa cuốn lá sung",
+          "5. Giò bò chay hấp lá chuối",
+          "6. Bắp ram chiên cốm giòn tan",
+          "7. Phở cuốn (hoặc Gỏi cuốn sắc màu)",
+          "8. Nộm rong sụn (hoặc Salad)",
+          "9. Rau củ luộc ngũ sắc (hoặc Rau xào theo mùa)",
+          "10. Bò kho + bánh bao (hoặc Sườn chua ngọt / Nấm kho tiêu xanh)",
+          "11. Canh chuối đậu (hoặc Canh măng / Canh chua)"
         ]
       }
     ]
@@ -1275,13 +1368,13 @@ window.LIENHOA_SITE_DATA = {
     quote: "“Mỗi đĩa rau sạch, mỗi nồi nước dùng ninh suốt 8 giờ đều được chuẩn bị bằng tấm lòng hiếu kính như nấu cho chính cha mẹ và người thân trong gia đình.”",
     paragraphs: [
       "Giữa nhịp sống bận rộn tại thành phố Hải Dương, chị Nguyễn Thị Thạo cùng tập thể đầu bếp Liên Hoa Chay luôn giữ vững nguyên tắc: bếp phải sạch từ gốc, nguyên liệu phải tươi mới mỗi sớm mai và lời chào đón khách phải luôn hiền hòa, chu đáo.",
-      "Dù là một suất Buffet buổi trưa giản dị, một mâm cỗ cúng gia tiên ngày Rằm hay cả trăm bàn tiệc cưới thuần chay trọng đại — từng món ăn bước ra khỏi gian bếp đều gửi gắm ước nguyện mang lại thân khỏe, tâm an và niềm vui đoàn viên cho mọi gia đình."
+      "Dù là một suất Buffet Thứ 4 hay cuối tuần ấm cúng, một mâm cỗ cúng gia tiên ngày Rằm hay cả trăm bàn tiệc cưới thuần chay trọng đại — từng món ăn bước ra khỏi gian bếp đều gửi gắm ước nguyện mang lại thân khỏe, tâm an và niềm vui đoàn viên cho mọi gia đình."
     ],
     portrait: "./assets/images/staff/staff-12.webp",
     portraitFallback: "./assets/images/staff/staff-12.jpg",
     kitchenPhotos: [
       { src: "./assets/images/staff/staff-01.webp", fallback: "./assets/images/staff/staff-01.jpg", caption: "Tập thể đầu bếp Liên Hoa Chay bên đài sen gỗ" },
-      { src: "./assets/images/staff/staff-02.webp", fallback: "./assets/images/staff/staff-02.jpg", caption: "Những người giữ lửa tận tâm đứng sau hơn 35 món chay mỗi ngày" },
+      { src: "./assets/images/staff/staff-02.webp", fallback: "./assets/images/staff/staff-02.jpg", caption: "Những người giữ lửa tận tâm đứng sau hơn 35–40+ món chay tươi nóng" },
       { src: "./assets/images/staff/staff-05.webp", fallback: "./assets/images/staff/staff-05.jpg", caption: "Đội ngũ nhân viên phục vụ nhẹ nhàng, lễ phép với người lớn tuổi" }
     ]
   },
@@ -1290,7 +1383,7 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "reel-buffet-weekend",
       tag: "Buffet Cuối Tuần",
-      title: "Đại Tiệc Buffet Chay 35+ Món Nóng Hổi",
+      title: "Đại Tiệc Buffet Chay 35+ Món Nóng Hổi Thứ 7 & CN",
       src: "./assets/videos/buffet-cuoi-tuan.mp4",
       poster: "./assets/images/posters/buffet-cuoi-tuan-poster.webp"
     },
@@ -1310,7 +1403,7 @@ window.LIENHOA_SITE_DATA = {
     },
     {
       id: "reel-buffet-wed",
-      tag: "Bếp Chay Hàng Ngày",
+      tag: "Buffet Thứ Tư 129k",
       title: "Không Khí Thưởng Chay Thứ Tư Thanh Tịnh",
       src: "./assets/videos/buffet-thu-tu.mp4",
       poster: "./assets/images/posters/buffet-thu-tu-poster.webp"
@@ -1356,19 +1449,19 @@ window.LIENHOA_SITE_DATA = {
     {
       name: "Cô Minh Tâm",
       role: "Phật tử Chùa Đống Cao • Khách ăn chay trường",
-      quote: "Tàu hũ Liên Hoa béo mịn, nước lẩu ngọt thanh tự nhiên không hề có vị mì chính. Quán còn chu đáo nấu riêng món không hành tỏi khi đoàn Phật tử dặn trước.",
+      quote: "Tàu hũ Liên Hoa béo mịn, nước lẩu ngọt thanh tự nhiên không hề có vị mì chính. Ngày Rằm và Mùng 1 quầy Buffet 169k lên hơn 40 món rất phong phú, quán còn chu đáo nấu riêng món không hành tỏi khi đoàn Phật tử dặn trước.",
       rating: 5
     },
     {
       name: "Anh Tuấn Vũ",
       role: "Doanh nhân tại P. Tứ Minh, TP. Hải Dương",
-      quote: "Mình thường đặt bàn trà trên Tầng 2 để tiếp đối tác. Không gian gỗ lịch sự, đỗ ô tô ngay cửa, món Cơm hạt sen hấp bí ngô và Lẩu trường thọ ai ăn cũng khen tinh tế.",
+      quote: "Mình thường đặt bàn trà trên Tầng 2 để tiếp đối tác. Không gian gỗ lịch sự, đỗ ô tô ngay cửa, món Nấm hầu thủ sốt tiêu đen, Thố Mix Sushi chay và Lẩu trường thọ ai ăn cũng khen tinh tế.",
       rating: 5
     },
     {
       name: "Gia đình chị Mai Lan",
       role: "Khách quen cuối tuần & Đặt cỗ Rằm tại Hải Dương",
-      quote: "Cuối tuần đưa ông bà và hai bé ra ăn Buffet 119k, các bé mê tít Pizza chay với Bánh bao nấm, ông bà thì ưng súp bí đỏ và chè dưỡng nhan. Đặt cỗ cúng Rằm giao rất đúng giờ.",
+      quote: "Thứ 4 và cuối tuần đưa ông bà cùng hai bé ra ăn Buffet 129k (bé nhà mình cao 1m15 vé chỉ 65k, bé út dưới 1m được miễn phí). Các bé mê tít Bánh bao nấm hương với Bắp ram chiên cốm, ông bà thì ưng quầy chè 9 vị.",
       rating: 5
     }
   ],
@@ -1378,27 +1471,27 @@ window.LIENHOA_SITE_DATA = {
       id: "quan-chay-ngon-hai-duong",
       tag: "Điểm Hẹn Hải Dương",
       readTime: "4 phút đọc",
-      title: "Kinh Nghiệm Chọn Quán Chay Ngon Hải Dương Ấm Cúng Cho Cả Gia Đình",
-      excerpt: "Gợi ý không gian thưởng chay thanh tịnh trên đại lộ Trường Chinh với thực đơn mềm dịu cho ông bà, món ngon bắt mắt cho trẻ nhỏ và bãi đỗ ô tô rộng rãi.",
+      title: "Lịch & Bảng Giá Buffet Chay Liên Hoa Hải Dương Chuẩn Nhất Cho Cả Gia Đình",
+      excerpt: "Cập nhật lịch phục vụ Đảo Buffet Suối Sen Thứ 4, Thứ 7 & Chủ Nhật (129.000đ/người lớn, trẻ em 65.000đ) và Đại Tiệc Buffet Rằm – Mùng 1 (169.000đ) tại Lô 94.7 Trường Chinh.",
       image: "./assets/images/space/space-07.webp",
       imageFallback: "./assets/images/space/space-07.jpg",
       content: [
         "Khi đi ăn cùng đại gia đình ba thế hệ tại Hải Dương, một nhà hàng lý tưởng cần dung hòa được cả 3 yếu tố: món ăn mềm ấm thanh lành cho ông bà, hương vị phong phú hấp dẫn cho các bạn trẻ & trẻ nhỏ, cùng lối đi tầng 1 bằng phẳng và chỗ đỗ xe thuận tiện.",
-        "Tọa lạc tại Lô 94.7 đường Trường Chinh (phường Tứ Minh), Nhà hàng Chay Liên Hoa thiết kế đảo Buffet suối sen hơn 35 món (119.000đ/người) ngay sảnh tầng 1 thoáng rộng, đồng thời mở ra không gian trà thiền vòm trăng tĩnh lặng nơi tầng 2.",
-        "Thực khách có thể vừa chọn súp kem bí đỏ, tàu hũ sốt nấm tuyết mềm mượt cho người cao tuổi, vừa gọi thêm pizza rau củ đút lò, cơm cuộn ngũ sắc hay bánh bao nấm tạo hình để các bé ăn chay thật vui vẻ."
+        "Tọa lạc tại Lô 94.7 đường Trường Chinh (phường Tứ Minh), Nhà hàng Chay Liên Hoa phục vụ Đảo Buffet Suối Sen vào Thứ 4, Thứ 7 & Chủ Nhật với mức vé 129.000đ/người lớn, 65.000đ/trẻ em (1m–1,3m) và miễn phí cho bé dưới 1m. Vào ngày Rằm và Mùng 1 Âm lịch, nhà hàng mở Đại Tiệc Buffet 40+ món với giá 169.000đ/người lớn và 85.000đ/trẻ em.",
+        "Vào các ngày Thứ 2, Thứ 3, Thứ 5 và Thứ 6, thực khách có thể thưởng thức không gian yên tĩnh với thực đơn Gọi món nóng tại bàn, Lẩu nấm ninh củ quả 8 giờ và dịch vụ đặt mâm cỗ theo yêu cầu."
       ]
     },
     {
       id: "dat-mam-co-chay-ngay-ram",
       tag: "Mâm Cỗ Truyền Thống",
       readTime: "4 phút đọc",
-      title: "Đặt Mâm Cỗ Chay Ngày Rằm & Giỗ Chạp Tại Hải Dương Cần Lưu Ý Gì?",
-      excerpt: "Cách chọn gói mâm cỗ chay từ 500.000đ đến 1.000.000đ hài hòa sắc – hương – vị, không lạm dụng đồ chiên rán và giao nóng đúng giờ cúng lễ.",
+      title: "Chi Tiết 08 Gói Mâm Cỗ Chay Từ 500.000đ Đến 1.100.000đ Tại Liên Hoa Hải Dương",
+      excerpt: "Tham khảo bảng thực đơn gốc từng mâm cỗ 7–11 món (Nem thính, Giò bò chay, Bắp ram chiên cốm, Bánh bao nấm, Nấm hầu thủ, Thố Mix Sushi) giao nóng tận nhà.",
       image: "./assets/images/setco/set-650.000.webp",
       imageFallback: "./assets/images/setco/set-650.000.jpg",
       content: [
-        "Mâm cỗ chay dâng cúng Phật và gia tiên ngày Rằm, Mùng 1, lễ Vu Lan hay ngày giỗ thể hiện tấm lòng hiếu kính trọn vẹn của con cháu. Một mâm cỗ khéo chọn nên kết hợp hài hòa giữa món súp ấm, món gỏi thanh, món cuốn giòn, món kho nồi đất và canh củ quả hầm.",
-        "Tại Liên Hoa Chay Hải Dương, cả 07 gói mâm cỗ từ 500.000đ đến 1.000.000đ đều công khai danh sách món gợi ý rõ ràng, chế biến hoàn toàn từ rau nấm tươi trong ngày không dùng đồ giả mặn phẩm màu, đóng hộp giữ nhiệt trang nhã giao tận nhà.",
+        "Mâm cỗ chay dâng cúng Phật và gia tiên ngày Rằm, Mùng 1, lễ Vu Lan hay ngày giỗ thể hiện tấm lòng hiếu kính trọn vẹn của con cháu. Tại Liên Hoa Chay Hải Dương, cả 08 gói mâm cỗ từ 500.000đ đến 1.100.000đ đều có bảng thực đơn đánh số rõ ràng từ 7 đến 11 món.",
+        "Ngay từ Set 500.000đ (7 món), mâm cỗ đã đầy đủ Giò nấm, Nem thính, Bắp ram chiên cốm, Gỏi cuốn sắc màu, Nộm rong sụn, Nấm kho tiêu xanh (hoặc Sườn chua ngọt / Bò kho + bánh bao) và Canh măng (hoặc Canh chua / Canh chuối đậu). Các gói 750.000đ – 1.100.000đ nâng cấp thêm Nấm hầu thủ sốt tiêu đen / xào sả ớt và Thố đồng Mix Sushi & Sashimi chay sang trọng.",
         "Nếu gia đình theo nếp chay tịnh nghiêm ngặt kiêng ngũ vị tân (không hành, tỏi, hẹ, kiệu, nén), quý khách chỉ cần ghi chú trong phiếu đặt mâm để bếp trưởng chuẩn bị nồi nấu riêng biệt."
       ]
     },
@@ -1406,13 +1499,13 @@ window.LIENHOA_SITE_DATA = {
       id: "dinh-duong-chay-du-dam",
       tag: "Dinh Dưỡng Thực Dưỡng",
       readTime: "4 phút đọc",
-      title: "Bí Quyết Ăn Chay Đủ Đạm, Nhẹ Bụng & Tràn Đầy Năng Lượng Mỗi Ngày",
-      excerpt: "Công thức phối hợp bộ ba Nấm quý – Họ đậu – Các loại hạt giúp bữa ăn thuần chay cung cấp trọn vẹn axit amin thiết yếu cho mọi lứa tuổi.",
+      title: "Giá Trị Dưỡng Sinh Của Nấm Hầu Thủ, Rong Sụn & Nước Dùng Ninh Củ Quả 8 Giờ",
+      excerpt: "Công thức phối hợp bộ ba Nấm quý – Họ đậu – Các loại hạt giúp bữa ăn thuần chay tại Liên Hoa cung cấp trọn vẹn axit amin thiết yếu cho mọi lứa tuổi.",
       image: "./assets/images/food/food-06.webp",
       imageFallback: "./assets/images/food/food-06.jpg",
       content: [
-        "Nhiều người mới bắt đầu ăn chay thường lo ngại thiếu hụt đạm hoặc nhanh đói. Thực tế, khi biết kết hợp đa dạng đạm thực vật từ đậu hũ non, phù trúc, đậu nành lông cùng các loại nấm (đông cô, đùi gà, tuyết nhĩ) và hạt (hạt sen, hạt điều, mè đen, hạt thông), cơ thể nhận đủ toàn bộ các axit amin thiết yếu mà không gánh thêm cholesterol xấu.",
-        "Tại gian bếp Liên Hoa, các món như Đậu phụ mè đen sốt tương, Cơm gạo lứt đỏ hạt sen, Măng tây xào nấm hạt điều hay Ngũ quả hấp chấm kho quẹt luôn giữ lượng dầu ở mức tối thiểu và ưu tiên hấp – hầm chậm.",
+        "Nhiều người mới bắt đầu ăn chay thường lo ngại thiếu hụt đạm hoặc nhanh đói. Thực tế, khi biết kết hợp đa dạng đạm thực vật từ đậu hũ non, phù trúc cùng các loại nấm quý (nấm hầu thủ, nấm đông cô, nấm đùi gà, tuyết nhĩ) và hạt (hạt sen, hạt điều, vừng), cơ thể nhận đủ toàn bộ axit amin thiết yếu mà không gánh thêm cholesterol.",
+        "Tại gian bếp Liên Hoa, các món như Nấm hầu thủ sốt tiêu đen, Nộm rong sụn ngó sen, Bánh bao nấm hương hấp hay Rau củ luộc ngũ sắc luôn giữ lượng dầu ở mức tối thiểu và ưu tiên hấp – hầm chậm.",
         "Nhờ đó sau bữa ăn, thực khách luôn cảm thấy no êm, nhẹ bụng, tinh thần tỉnh táo thay vì cảm giác nặng nề thường gặp ở các bữa tiệc nhiều đạm động vật."
       ]
     },
@@ -1426,37 +1519,37 @@ window.LIENHOA_SITE_DATA = {
       imageFallback: "./assets/images/space/space-08.jpg",
       content: [
         "Một bàn tiệc sang trọng ngày nay không còn đo bằng sự cầu kỳ quá tải mà đo bằng sự tinh tế, an lành và chu đáo dành cho sức khỏe khách mời. Tiệc cưới thuần chay, Lễ hằng thuận hay Tiệc mừng thọ ông bà tại Liên Hoa mang đến bầu không khí ấm cúng, thanh nhã hiếm có.",
-        "Bên cạnh sự kiện lớn, khu vực phòng trà Tầng 2 của nhà hàng cũng trở thành điểm hẹn quen thuộc của giới doanh nhân và cơ quan tại Hải Dương khi cần không gian yên tĩnh bàn công việc, thưởng thức Súp đông trùng, Cơm bí ngô hạt sen và ấm trà sen tĩnh tâm.",
-        "Nhà hàng hỗ trợ đặt thử mâm trước cho tiệc cưới/sự kiện đoàn lớn và cung cấp đầy đủ chứng từ, hóa đơn VAT của Công ty TNHH Liên Hoa Sinh Thái."
+        "Bên cạnh sự kiện lớn, khu vực phòng trà Tầng 2 của nhà hàng cũng trở thành điểm hẹn quen thuộc của giới doanh nhân và chuyên gia tại Hải Dương khi cần không gian yên tĩnh bàn công việc, thưởng thức Súp đông trùng, Thố Mix Sushi chay và ấm trà sen tĩnh tâm.",
+        "Nhà hàng hỗ trợ đặt thử mâm trước cho tiệc cưới/sự kiện đoàn lớn và cung cấp đầy đủ chứng từ, hóa đơn VAT 8% của Công ty TNHH Liên Hoa Sinh Thái."
       ]
     }
   ],
 
-  // 6 Câu hỏi giải đáp nhanh (Phục vụ cả khách quyết đoán lẫn khách kỹ tính)
+  // 6 Câu hỏi giải đáp nhanh (Chuẩn hóa 100% theo bảng giá thật IMG_5694.HEIC)
   faqs: [
     {
-      q: "Buffet chay 119.000đ phục vụ vào những ngày nào trong tuần?",
-      a: "Đảo Buffet Suối Sen 35+ món mức giá 119.000đ/người phục vụ đều đặn TẤT CẢ các buổi Trưa (11:00 – 13:30) và Tối (18:00 – 20:30) từ Thứ 2 đến Chủ Nhật, bao gồm cả ngày Rằm và Mùng 1 mà không thu thêm phụ phí."
+      q: "Lịch phục vụ và giá vé Buffet chay tại Liên Hoa Hải Dương như thế nào?",
+      a: "Theo bảng giá niêm yết tại quầy: (1) Thứ 4, Thứ 7 & Chủ Nhật: Người lớn 129.000đ/khách, Trẻ em (cao 1m – dưới 1,3m) 65.000đ/khách; (2) Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL): Người lớn 169.000đ/khách, Trẻ em (1m – dưới 1,3m) 85.000đ/khách; (3) Trẻ em dưới 1m đi kèm người lớn được MIỄN PHÍ 100%. Vào Thứ 2, Thứ 3, Thứ 5 & Thứ 6 (trừ ngày trùng Rằm/Mùng 1), nhà hàng phục vụ Menu Gọi món nóng, Lẩu chay ninh củ quả 8 giờ và Đặt mâm cỗ / tiệc đoàn. Giờ mở cửa: Trưa từ 11h00 (11:00–13:30) và Tối từ 18h00 (18:00–20:30)."
+    },
+    {
+      q: "Giá vé Buffet đã bao gồm quầy Chè, Trà thảo mộc và thuế VAT chưa?",
+      a: "Vé Buffet (129.000đ / 169.000đ) ĐÃ BAO GỒM trọn gói toàn bộ các quầy món nóng, món cuốn, súp, bún/phở cùng Quầy Chè 9 món tự chọn (chè đỗ đen, chè cốm, tàu hũ, thạch găng, thạch hoa đậu biếc...) và trà thảo mộc tại quầy. Giá niêm yết chưa bao gồm thuế VAT 8% (quý cơ quan, doanh nghiệp cần xuất hóa đơn đỏ VAT công ty sẽ cộng thêm 8% theo quy định)."
     },
     {
       q: "Nhà hàng có chỗ đỗ ô tô và không gian yên tĩnh để tiếp khách không?",
-      a: "Có ạ. Nhà hàng nằm ngay mặt đại lộ Trường Chinh (Lô 94.7, đối diện đường Hoàng Quốc Việt) với mặt tiền thoáng rộng đỗ nhiều xe ô tô 4–45 chỗ thuận tiện. Tầng 2 có khu bàn trà thiền và góc ngồi riêng tư rất lịch sự để tiếp đối tác hoặc họp mặt gia đình."
+      a: "Có ạ. Nhà hàng nằm ngay mặt đại lộ Trường Chinh (Lô 94.7, đối diện đường Hoàng Quốc Việt) với mặt tiền thoáng rộng đỗ nhiều xe ô tô 4–45 chỗ miễn phí ngay cửa. Tầng 2 có khu bàn trà thiền và góc ngồi riêng tư rất lịch sự để tiếp đối tác hoặc họp mặt gia đình."
     },
     {
       q: "Quán có phục vụ chay trường kiêng hành tỏi (không ngũ vị tân) và món mềm cho ông bà, trẻ nhỏ không?",
-      a: "Dạ hoàn toàn có ạ. Với các món gọi lẻ và mâm cỗ đặt trước, bếp Liên Hoa sẵn sàng chế biến riêng KHÔNG hành, tỏi, hẹ, kiệu, nén cho quý Phật tử. Thực đơn cũng có rất nhiều món súp kem, tàu hũ non, canh củ sen hầm mềm và bánh bao nấm, pizza chay cho ông bà và các bé."
+      a: "Dạ hoàn toàn có ạ. Với các món gọi lẻ và 08 gói mâm cỗ đặt trước, bếp Liên Hoa sẵn sàng chế biến riêng KHÔNG hành, tỏi, hẹ, kiệu, nén cho quý Phật tử. Thực đơn cũng có rất nhiều món súp kem, tàu hũ non, bánh bao nấm hương hấp, bắp ram chiên cốm và canh hầm mềm cho ông bà và các bé."
     },
     {
-      q: "Đặt mâm cỗ chay cúng Rằm / giỗ chạp giao tận nhà cần báo trước bao lâu?",
-      a: "Với ngày thường (1–2 mâm), quý khách chỉ cần đặt trước 3–4 tiếng để bếp nấu mới nóng hổi. Vào cao điểm ngày Mùng 1, ngày Rằm hoặc đặt từ 3 mâm trở lên, quý khách vui lòng đặt trước tối thiểu 24 giờ qua Zalo/Hotline 0933.286.133 để nhà hàng chuẩn bị chu toàn và giao đúng giờ cúng lễ."
+      q: "08 gói Mâm cỗ chay từ 500.000đ đến 1.100.000đ được chọn món như thế nào?",
+      a: "Mỗi gói mâm cỗ từ 500k (7 món), 550k (8 món), 600k–650k (9 món), 700k–800k (10 món) đến 1.000k–1.100k (11 món) đều có bảng thực đơn gốc rõ ràng. Gia chủ được tùy chọn món kho/mặn (Nấm kho tiêu xanh / Sườn chua ngọt / Bò kho + bánh bao) và món canh (Canh măng / Canh chua / Canh chuối đậu) theo đúng sở thích gia đình."
     },
     {
-      q: "Nhà hàng có xuất hóa đơn đỏ (VAT) cho cơ quan, công ty đặt tiệc không?",
-      a: "Dạ có đầy đủ ạ. Nhà hàng trực thuộc Công ty TNHH Liên Hoa Sinh Thái, hỗ trợ thanh toán chuyển khoản VietQR ACB minh bạch và xuất hóa đơn giá trị gia tăng (VAT) nhanh chóng cho cơ quan, doanh nghiệp."
-    },
-    {
-      q: "Nếu đặt Tiệc cưới chay, Lễ hằng thuận hoặc đoàn đông có được điều chỉnh thực đơn không?",
-      a: "Dạ được ạ. Bếp trưởng cùng Ms. Thạo (0933.286.133) sẽ tư vấn trực tiếp để cân chỉnh món ăn hợp ngân sách, khẩu vị vùng miền của hai họ và hỗ trợ đặt bàn dùng thử trước ngày tổ chức sự kiện."
+      q: "Đặt mâm cỗ chay giao tận nhà hoặc đặt Tiệc cưới chay cần báo trước bao lâu?",
+      a: "Với ngày thường (1–2 mâm), quý khách chỉ cần đặt trước 3–4 tiếng để bếp nấu mới nóng hổi. Vào cao điểm ngày Mùng 1, ngày Rằm hoặc đặt từ 3 mâm trở lên, quý khách vui lòng đặt trước tối thiểu 24 giờ qua Zalo/Hotline 0933.286.133 (Ms. Thạo) để nhà hàng chuẩn bị chu toàn và giao đúng giờ cúng lễ."
     }
   ],
 
@@ -1468,22 +1561,25 @@ window.LIENHOA_SITE_DATA = {
     vi: {
       navBuffet: "ĐẢO BUFFET",
       navMenu: "THỰC ĐƠN CHAY",
-      navFeast: "MÂM CỖ",
+      navFeast: "08 MÂM CỖ",
       navSpace: "TRẢI NGHIỆM",
       navBlog: "CẨM NANG",
       btnBookHeader: "Đặt bàn",
       cartLabel: "Giỏ món",
-      heroEyebrow: "Đệ Nhất Buffet Chay Suối Sen Tại Hải Dương • 119.000đ / Thực Khách",
+      heroEyebrow: "Đệ Nhất Buffet Chay Suối Sen Tại Hải Dương • 129.000đ (Thứ 4, 7, CN) & 169.000đ (Rằm, Mùng 1)",
       heroLine1: "Đảo Buffet Chay Suối Sen",
       heroLine2: "Thưởng Thức 35+ Món Tươi Nóng,",
       heroLine3: "Trọn Vị Ngọt Lành Ninh 8 Giờ.",
-      heroSub: "Điểm hẹn Buffet chay hàng đầu tại Lô 94.7 đại lộ Trường Chinh (P. Tứ Minh, TP. Hải Dương) — thưởng thức không giới hạn hơn 35 món chay nóng hổi trên đảo suối sen khói sương chỉ 119.000đ/người, cùng phòng trà Tầng 2 tiếp khách và 07 gói Mâm cỗ – Tiệc cưới chay trọn gói.",
-      heroCtaBuffet: "Đặt vé Buffet 119k ngay",
-      heroCtaExplore: "Khám phá 06 quầy Buffet",
+      heroSub: "Điểm hẹn ẩm thực thuần chay hàng đầu tại Lô 94.7 đại lộ Trường Chinh (P. Tứ Minh, TP. Hải Dương) — Đảo Buffet Suối Sen 35+ món Thứ 4, Thứ 7 & Chủ Nhật chỉ 129.000đ/người lớn (Trẻ em 65.000đ), Đại Tiệc Buffet Rằm & Mùng 1 (169.000đ), thực đơn Gọi món – Lẩu chay Thứ 2, 3, 5, 6 và 08 gói Mâm cỗ – Tiệc cưới chay trọn gói.",
+      heroCtaBuffet: "Đặt vé Buffet 129k ngay",
+      heroCtaExplore: "Xem lịch & 06 quầy Buffet",
       heroFilm: "Xem phim quán",
       buffetSectionTitle: "Đảo Buffet Suối Sen Khói Sương — Đại Tiệc 35+ Món Chay Tươi Nóng",
       menuSectionTitle: "41+ Món Chay Đặc Sắc Trên Đảo Buffet & Thực Đơn Gọi Thêm",
+      feastSectionTitle: "Trọn Vẹn Hiếu Kính Với 08 Gói Mâm Cỗ Có Bảng Thực Đơn Gốc",
       bookingSectionTitle: "Giữ Bàn Buffet & Đặt Mâm Cỗ Nhanh Gọn Không Cần Tài Khoản",
+      btnDriverCard: "🚕 Thẻ Đưa Tài Xế / 问路卡",
+      btnPrintQuote: "🖨️ In thực đơn & báo giá",
       fabCall: "Gọi ngay",
       fabZalo: "Nhắn Zalo",
       fabBook: "Đặt Buffet",
@@ -1492,22 +1588,25 @@ window.LIENHOA_SITE_DATA = {
     zh: {
       navBuffet: "莲花素食自助",
       navMenu: "精选素食菜单",
-      navFeast: "素食宴席",
+      navFeast: "08款素食宴席",
       navSpace: "雅致空间",
       navBlog: "养生指南",
       btnBookHeader: "立即订座",
       cartLabel: "已选餐单",
-      heroEyebrow: "海阳市首选素食自助餐厅 • 每位仅 119,000 越盾",
+      heroEyebrow: "海阳市首选素食自助餐厅 • 周三/六/日 129,000盾 • 初一/十五 169,000盾",
       heroLine1: "莲花雾泉素食自助岛",
       heroLine2: "畅享 35+ 道现做热素菜，",
       heroLine3: "八小时慢熬蔬果清甜高汤。",
-      heroSub: "坐落于海阳市长征大道 94.7 号（四明坊，近大安与 VSIP 工业园）— 每日午晚供应 35+ 道纯素自助餐（119,000 越盾/位，含养生甜品与花草茶），二楼设静谧茶席包间，支持开具公司 VAT 增值税发票及无五辛纯素定制。",
-      heroCtaBuffet: "预订 119k 自助餐位",
-      heroCtaExplore: "浏览 06 大自助餐台",
+      heroSub: "坐落于海阳市长征大道 94.7 号（四明坊，近大安与 VSIP 工业园）— 周三、周六、周日供应 35+ 道纯素自助餐（成人 129,000 越盾，1m-1.3m儿童 65,000 越盾，1m以下免费）；农历初一、十五盛大自助（成人 169,000 越盾）；周一、二、四、五供应单点热菜、养生火锅及 8 款素食宴席（50万-110万盾），支持开具 8% VAT 发票。",
+      heroCtaBuffet: "预订 129k 自助餐位",
+      heroCtaExplore: "查看时间表与 06 大餐台",
       heroFilm: "观看餐厅实景",
-      buffetSectionTitle: "莲花雾泉自助餐岛 — 每日 35+ 道新鲜热素食盛会",
-      menuSectionTitle: "41+ 道招牌素食（自助餐台轮换菜品 & 单点火锅）",
-      bookingSectionTitle: "一触快速预订餐位与宴席（支持 Zalo / 短信直发）",
+      buffetSectionTitle: "莲花雾泉自助餐岛 — 35+ 道新鲜热素食与 9 款养生甜品台",
+      menuSectionTitle: "41+ 道招牌素食（官方自助餐票、猴头菇、素寿司与养生火锅）",
+      feastSectionTitle: "08 款官方素食宴席套餐（500,000盾至 1,100,000盾附原版菜单）",
+      bookingSectionTitle: "一触快速预订餐位与宴席（支持 Zalo / 短信直发 / 打印报价单）",
+      btnDriverCard: "🚕 出租车司机问路卡",
+      btnPrintQuote: "🖨️ 打印餐单与报价",
       fabCall: "电话联系",
       fabZalo: "Zalo 咨询",
       fabBook: "预订自助",
@@ -1516,22 +1615,25 @@ window.LIENHOA_SITE_DATA = {
     en: {
       navBuffet: "LOTUS BUFFET",
       navMenu: "VEGAN MENU",
-      navFeast: "BANQUET SETS",
+      navFeast: "08 BANQUET SETS",
       navSpace: "OUR SPACES",
       navBlog: "WELLNESS",
       btnBookHeader: "Book Table",
       cartLabel: "Selection",
-      heroEyebrow: "Hai Duong's Premier Vegan Buffet • 119,000 VND / Guest",
+      heroEyebrow: "Hai Duong's Premier Vegan Buffet • 129k (Wed, Sat, Sun) & 169k (Lunar 1st & 15th)",
       heroLine1: "Misty Lotus Vegan Buffet",
       heroLine2: "Enjoy 35+ Fresh Daily Dishes,",
       heroLine3: "8-Hour Slow-Simmered Broth.",
-      heroSub: "Located at Lot 94.7 Truong Chinh Blvd, Tu Minh Ward, Hai Duong City — savor an unlimited 35+ dish pure plant-based buffet every lunch & dinner for just 119,000 VND/person, private 2nd-floor tea dining for VIP guests, VAT invoices, and full banquet catering.",
-      heroCtaBuffet: "Book 119k Buffet Now",
-      heroCtaExplore: "Explore 6 Buffet Stations",
+      heroSub: "Located at Lot 94.7 Truong Chinh Blvd, Tu Minh Ward, Hai Duong City — enjoy our 35+ dish vegan buffet every Wed, Sat & Sun for 129,000 VND/adult (Kids 1m–1.3m: 65,000 VND, under 1m Free), Grand Lunar 1st & 15th Buffet (169,000 VND), Mon/Tue/Thu/Fri à-la-carte & hotpot dining, private 2nd-floor tea rooms, and 8 official banquet packages (500k–1,100k VND).",
+      heroCtaBuffet: "Book 129k Buffet Now",
+      heroCtaExplore: "Schedule & 6 Buffet Stations",
       heroFilm: "Watch Film",
-      buffetSectionTitle: "Misty Lotus Stream Buffet — 35+ Fresh Hot Plant-Based Dishes",
-      menuSectionTitle: "41+ Signature Dishes Across Our Buffet Line & Hotpot Menu",
-      bookingSectionTitle: "1-Tap Table & Banquet Reservation (No Account Needed)",
+      buffetSectionTitle: "Misty Lotus Stream Buffet — 35+ Fresh Hot Dishes & 9-Dessert Bar",
+      menuSectionTitle: "41+ Signature Dishes Across Our Buffet Line, Sushi & Hotpot Menu",
+      feastSectionTitle: "08 Official Vegan Banquet Packages (500k – 1,100k VND With Menu Boards)",
+      bookingSectionTitle: "1-Tap Table & Banquet Reservation (Zalo, Pre-filled SMS & Printable Quote)",
+      btnDriverCard: "🚕 Show Taxi Driver Card",
+      btnPrintQuote: "🖨️ Print Menu & Quote",
       fabCall: "Call Now",
       fabZalo: "Zalo Chat",
       fabBook: "Book Buffet",
