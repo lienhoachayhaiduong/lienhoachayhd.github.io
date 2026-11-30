@@ -1,43 +1,53 @@
 /* ==========================================================================
-   NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — HỆ THẨM MỸ "THIỀN • MỘC • SANG" V2
-   - Bảng màu chuẩn tương phản cao WCAG AA: #F8F5F0, #EFE9DF, #FFFFFF,
-     #264230, #B6894A, #222A23, #5A625A
-   - Playfair Display (text-wrap: balance) & Be Vietnam Pro
-   - Tối ưu trải nghiệm ngầm cho 4 nhóm tâm lý thực khách, hỗ trợ A- / A+,
-     prefers-reduced-motion, vùng bấm chuẩn >= 44x44px, 0 tràn ngang.
+   NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — HỆ GIAO DIỆN HIỆN ĐẠI V3
+   "NGỌC LỤC BẢO TƯƠI • GỖ TRẦM ĐÊM • GIẤY KEM SÁNG"
+   - Học trọn ngôn ngữ nút viên thuốc viền sáng, vòng phát video hào quang,
+     mâm 5 món xoay tròn, khung chiếc lá, vòng cọ xanh & dải sóng cong mềm mại.
+   - Kết hợp hiệu ứng tương tác tinh tế từ các mẫu Fine-Dining mã nguồn mở.
+   - Tương phản cao WCAG AA, hỗ trợ A-/A+, vùng bấm >= 44px, 0 tràn ngang.
    ========================================================================== */
 
 :root {
-  --bg-paper: #F8F5F0;
-  --bg-alt: #EFE9DF;
+  --bg-paper: #FCF9F2;
+  --bg-alt: #F3EFE4;
   --bg-card: #FFFFFF;
-  --bg-footer: #1A281E;
+  --bg-wood: #1A1614;
+  --bg-wood-card: rgba(255, 255, 255, 0.07);
+  --bg-header: rgba(25, 25, 24, 0.96);
+  --bg-footer: #111512;
 
-  --brand-green: #264230;
-  --brand-green-hover: #1C3224;
-  --brand-green-soft: #E5EDE7;
+  /* Xanh lá ngọc lục bảo hiện đại, tươi sáng & sang trọng */
+  --brand-emerald: #1B9A08;
+  --brand-emerald-dark: #137805;
+  --brand-heading: #147208;
+  --brand-emerald-soft: #E7F6E5;
+  --brand-mint-glow: #4AE257;
 
-  --accent-bronze: #B6894A;
-  --accent-bronze-text: #744F1B;
-  --accent-bronze-soft: #F6EFE2;
+  /* Cam hổ phách & Vàng kim ấm */
+  --accent-amber: #F59B38;
+  --accent-amber-dark: #8F4F06;
+  --accent-amber-soft: #FFF4E4;
+  --accent-gold-bright: #FFD984;
 
-  --text-main: #222A23;
-  --text-sub: #545D54;
-  --text-light: #F8F5F0;
+  --text-main: #202621;
+  --text-sub: #555E56;
+  --text-light: #FFFAEE;
 
-  --border-warm: #DED6C8;
-  --shadow-card: 0 8px 26px rgba(34, 42, 35, 0.06);
-  --shadow-hover: 0 16px 38px rgba(34, 42, 35, 0.12);
+  --border-warm: #E2DACB;
+  --shadow-card: 0 10px 28px rgba(24, 34, 25, 0.07);
+  --shadow-hover: 0 18px 40px rgba(20, 90, 16, 0.14);
+  --shadow-pill: 0 6px 20px rgba(27, 154, 8, 0.34), 0 2px 8px rgba(0, 0, 0, 0.22);
 
   --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   --container-max: 1240px;
-  --section-py: clamp(3.4rem, 6.2vw, 5.5rem);
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --ease-zen: cubic-bezier(0.22, 1, 0.36, 1);
+  --section-py: clamp(3.5rem, 6.2vw, 5.5rem);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --ease-zen: cubic-bezier(0.16, 1, 0.3, 1);
 
   --font-scale: 1;
 }
@@ -45,7 +55,7 @@
 html {
   font-size: calc(16px * var(--font-scale));
   scroll-behavior: smooth;
-  scroll-padding-top: 86px;
+  scroll-padding-top: 84px;
   overflow-x: hidden;
 }
 
@@ -107,31 +117,108 @@ p, li {
   border-block: 1px solid var(--border-warm);
 }
 
+/* Nền gỗ trầm đêm nghệ thuật xen kẽ như trang mẫu */
+.section-dark-wood {
+  position: relative;
+  padding-block: calc(var(--section-py) + 2.2rem);
+  background-color: var(--bg-wood);
+  background-image:
+    radial-gradient(circle at 82% 22%, rgba(42, 168, 22, 0.16), transparent 46%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 248, 235, 0.02) 0px,
+      rgba(255, 248, 235, 0.02) 2px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(0, 0, 0, 0.14) 7px
+    ),
+    linear-gradient(160deg, #1E1916 0%, #141814 55%, #1C1714 100%);
+  color: var(--text-light);
+  overflow: hidden;
+}
+
+.curve-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.curve-divider svg {
+  width: 100%;
+  height: clamp(36px, 5vw, 68px);
+  display: block;
+}
+
+.curve-top {
+  top: -1px;
+}
+
+.curve-bottom {
+  bottom: -1px;
+}
+
 .section-head {
   max-width: 780px;
-  margin: 0 auto clamp(2rem, 4vw, 2.8rem);
+  margin: 0 auto clamp(2rem, 4vw, 2.85rem);
   text-align: center;
+}
+
+.section-head .section-title {
+  color: var(--brand-heading);
+  font-size: clamp(1.8rem, 3.15vw, 2.52rem);
+  margin-bottom: 0.78rem;
+}
+
+.section-head.dark-head .section-title {
+  color: var(--brand-mint-glow);
+}
+
+.section-head.dark-head .section-desc {
+  color: rgba(255, 250, 238, 0.88);
 }
 
 .eyebrow-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.35rem 0.95rem;
-  border-radius: 999px;
-  background: var(--accent-bronze-soft);
-  border: 1px solid rgba(182, 137, 74, 0.4);
-  color: var(--accent-bronze-text);
-  font-size: 0.81rem;
+  padding: 0.36rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-emerald-soft);
+  border: 1px solid rgba(27, 154, 8, 0.3);
+  color: var(--brand-heading);
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 0.85rem;
 }
 
-.section-title {
-  font-size: clamp(1.75rem, 3.1vw, 2.48rem);
-  margin-bottom: 0.8rem;
+.eyebrow-tag.eyebrow-dark {
+  background: rgba(74, 226, 87, 0.14);
+  border-color: rgba(74, 226, 87, 0.42);
+  color: #8AF393;
+}
+
+.swash-label {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-amber-dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--accent-amber);
+  padding-bottom: 2px;
+  margin-bottom: 0.35rem;
+}
+
+.emerald-line-divider {
+  width: min(240px, 55vw);
+  height: 3px;
+  margin: 0 auto 2rem;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, transparent, var(--brand-emerald), transparent);
 }
 
 .section-desc {
@@ -139,94 +226,249 @@ p, li {
   color: var(--text-sub);
 }
 
-/* ── HỆ NÚT BẤM CHUẨN CAO CẤP (>= 44x44px) ── */
+/* ==========================================================================
+   HỆ NÚT BẤM HIỆN ĐẠI (VIÊN THUỐC VIỀN SÁNG, TRƯỢT 2 LỚP, VÒNG HÀO QUANG)
+   ========================================================================== */
 .lh-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.48rem;
   min-height: 46px;
   min-width: 44px;
-  padding: 0.66rem 1.25rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid transparent;
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 0.68rem 1.38rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 0.94rem;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
-  transition: transform 0.2s var(--ease-zen), background-color 0.2s var(--ease-zen), border-color 0.2s var(--ease-zen), box-shadow 0.2s var(--ease-zen);
+  overflow: hidden;
+  transition: transform 0.32s var(--ease-zen), background-color 0.32s var(--ease-zen), color 0.32s var(--ease-zen), border-color 0.32s var(--ease-zen), box-shadow 0.32s var(--ease-zen);
 }
 
 .lh-btn:focus-visible,
+.lh-btn-dual:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid var(--accent-bronze);
+  outline: 3px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
-.lh-btn-primary {
-  background-color: var(--brand-green);
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-zen);
+}
+
+.lh-btn:hover .btn-arrow {
+  transform: translateX(5px);
+}
+
+/* 1. Nút viên thuốc xanh ngọc viền trắng nổi (Chuẩn phong cách trang mẫu) */
+.lh-btn-pill-groove {
+  background: linear-gradient(135deg, #23B20F 0%, #168706 100%);
   color: #FFFFFF;
-  box-shadow: 0 5px 16px rgba(38, 66, 48, 0.22);
+  border: 2px groove #FFFAEE;
+  box-shadow: var(--shadow-pill);
+}
+
+.lh-btn-pill-groove::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transition: transform 0.55s var(--ease-zen);
+  pointer-events: none;
+}
+
+.lh-btn-pill-groove:hover {
+  background: #FFFFFF;
+  color: var(--brand-heading);
+  border-color: var(--brand-emerald);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(27, 154, 8, 0.36);
+}
+
+.lh-btn-pill-groove:hover::after {
+  transform: translateX(340%);
+}
+
+/* 2. Nút chính tiêu chuẩn trên thẻ món / mâm cỗ */
+.lh-btn-primary {
+  background: linear-gradient(135deg, #21AC0E 0%, #158406 100%);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 5px 15px rgba(24, 140, 10, 0.25);
 }
 
 .lh-btn-primary:hover {
-  background-color: var(--brand-green-hover);
-  transform: translateY(-1px);
+  background: var(--brand-emerald-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(24, 140, 10, 0.34);
 }
 
-.lh-btn-bronze {
-  background-color: var(--accent-bronze);
-  color: #1A211B;
-  font-weight: 700;
+/* 3. Nút viên thuốc kính trắng sáng trên nền tối */
+.lh-btn-pill-white {
+  background: rgba(255, 255, 255, 0.13);
+  color: #FFFFFF;
+  border: 2px solid rgba(255, 250, 238, 0.82);
+  backdrop-filter: blur(8px);
 }
 
-.lh-btn-bronze:hover {
-  background-color: #C79A59;
-  transform: translateY(-1px);
+.lh-btn-pill-white:hover {
+  background: #FFFFFF;
+  color: var(--brand-heading);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
+/* 4. Nút viền xanh ngọc tinh gọn */
 .lh-btn-outline {
   background-color: var(--bg-card);
-  color: var(--brand-green);
-  border-color: var(--brand-green);
+  color: var(--brand-heading);
+  border: 1.8px solid var(--brand-emerald);
 }
 
 .lh-btn-outline:hover {
-  background-color: var(--brand-green-soft);
-}
-
-.lh-btn-ghost-light {
-  background: rgba(255, 255, 255, 0.14);
+  background-color: var(--brand-emerald);
   color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(6px);
+  transform: translateY(-1px);
 }
 
-.lh-btn-ghost-light:hover {
-  background: rgba(255, 255, 255, 0.25);
+/* 5. Nút hổ phách ấm */
+.lh-btn-amber {
+  background-color: var(--accent-amber);
+  color: #1A1815;
 }
 
-/* ── PHÂN KHU 1: STICKY HEADER (GỌN THẲNG 1 DÒNG TRÊN MỌI LAPTOP) ── */
+.lh-btn-amber:hover {
+  background-color: #FFA94D;
+  transform: translateY(-1px);
+}
+
+/* 6. Nút trượt 2 lớp chữ kép (Học từ nút Chỉ đường .jet-button__instance) */
+.lh-btn-dual {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.35rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--brand-emerald);
+  background: #FFFFFF;
+  color: var(--brand-heading);
+  font-weight: 700;
+  font-size: 0.94rem;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(27, 154, 8, 0.14);
+}
+
+.lh-btn-dual .dual-plane {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.34s var(--ease-zen), opacity 0.34s var(--ease-zen);
+}
+
+.lh-btn-dual .dual-hover {
+  position: absolute;
+  inset: 0;
+  background: var(--brand-emerald);
+  color: #FFFFFF;
+  transform: translateY(105%);
+}
+
+.lh-btn-dual:hover .dual-normal {
+  transform: translateY(-105%);
+  opacity: 0;
+}
+
+.lh-btn-dual:hover .dual-hover {
+  transform: translateY(0);
+}
+
+/* 7. Nút phát phim tỏa vòng hào quang cam-vàng ấm (.glow-btn) */
+.hero-video-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: transparent;
+  border: none;
+  color: #FFFAEE;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem 0.2rem 0.15rem;
+}
+
+.glow-play-circle {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--brand-emerald);
+  border: 2px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  font-size: 0.95rem;
+  box-shadow: 0 0 0 0 rgba(249, 162, 87, 0.65);
+  animation: glowPulseRing 2.3s infinite;
+  transition: background-color 0.3s var(--ease-zen), color 0.3s var(--ease-zen), transform 0.3s var(--ease-zen);
+}
+
+.hero-video-trigger:hover .glow-play-circle {
+  background: var(--brand-emerald);
+  color: #FFFFFF;
+  transform: scale(1.08);
+}
+
+@keyframes glowPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(249, 162, 87, 0.72), 0 0 0 0 rgba(74, 226, 87, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(249, 162, 87, 0), 0 0 0 20px rgba(74, 226, 87, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 162, 87, 0), 0 0 0 0 rgba(74, 226, 87, 0);
+  }
+}
+
+/* ==========================================================================
+   PHÂN KHU 1: THANH HEADER NỀN THAN TRẦM + MENU THẢ XUỐNG + HUY HIỆU TRÒN
+   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 900;
-  background: rgba(248, 245, 240, 0.96);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-warm);
+  z-index: 950;
+  background: var(--bg-header);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 250, 238, 0.1);
+  color: #FFFFFF;
 }
 
 .header-row {
-  min-height: 76px;
+  min-height: 74px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .brand-box {
@@ -241,7 +483,7 @@ summary:focus-visible {
   height: 46px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--accent-bronze);
+  border: 2px solid var(--brand-mint-glow);
   background: #FFF;
   flex-shrink: 0;
 }
@@ -255,36 +497,94 @@ summary:focus-visible {
 .brand-name {
   display: block;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.16rem;
   font-weight: 700;
-  color: var(--brand-green);
+  color: #FFFFFF;
   line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.brand-name em {
+  font-style: normal;
+  color: var(--brand-mint-glow);
 }
 
 .brand-city {
   display: block;
-  font-size: 0.75rem;
-  color: var(--text-sub);
+  font-size: 0.72rem;
+  color: rgba(255, 250, 238, 0.74);
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 0.85rem;
+  gap: 0.95rem;
+}
+
+.nav-dropdown {
+  position: relative;
 }
 
 .nav-item {
-  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.83rem;
   font-weight: 600;
-  color: var(--text-main);
-  padding: 0.35rem 0.1rem;
-  border-bottom: 2px solid transparent;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  padding: 0.6rem 0.15rem;
   white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-caret {
+  color: var(--brand-mint-glow);
+  font-size: 0.85rem;
 }
 
 .nav-item:hover {
-  color: var(--brand-green);
-  border-bottom-color: var(--accent-bronze);
+  color: var(--brand-mint-glow);
+}
+
+/* Bảng menu con thả xuống nền trắng sạch, rê chuột chuyển xanh lá */
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 245px;
+  background: #FFFFFF;
+  border-top: 3px solid var(--brand-emerald);
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  padding: 0.45rem 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.24s var(--ease-zen), transform 0.24s var(--ease-zen), visibility 0.24s;
+  z-index: 980;
+}
+
+.nav-dropdown:hover .dropdown-panel,
+.nav-dropdown:focus-within .dropdown-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.7rem 1.15rem;
+  color: #1D241E;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.dropdown-link:hover {
+  background-color: var(--brand-emerald);
+  color: #FFFFFF;
 }
 
 .header-utils {
@@ -294,97 +594,128 @@ summary:focus-visible {
   flex-shrink: 0;
 }
 
-.hotline-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  min-height: 44px;
-  padding: 0.4rem 0.68rem;
-  border-radius: var(--radius-sm);
-  background: var(--accent-bronze-soft);
-  color: var(--accent-bronze-text);
-  font-size: 0.84rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .font-ctrl {
   display: inline-flex;
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-sm);
-  background: var(--bg-card);
+  border: 1px solid rgba(255, 250, 238, 0.28);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.08);
   overflow: hidden;
   flex-shrink: 0;
 }
 
 .btn-font-step {
-  min-width: 40px;
-  min-height: 44px;
+  min-width: 38px;
+  min-height: 40px;
   border: none;
   background: transparent;
+  color: #FFFFFF;
   font-weight: 700;
-  font-size: 0.87rem;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
 .btn-font-step + .btn-font-step {
-  border-left: 1px solid var(--border-warm);
+  border-left: 1px solid rgba(255, 250, 238, 0.22);
 }
 
 .btn-font-step:hover {
-  background: var(--brand-green-soft);
-  color: var(--brand-green);
+  background: var(--brand-emerald);
 }
 
 .btn-cart-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.36rem;
-  min-height: 44px;
-  padding: 0.45rem 0.72rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--brand-green);
-  background: var(--bg-card);
-  color: var(--brand-green);
+  gap: 0.35rem;
+  min-height: 40px;
+  padding: 0.38rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(74, 226, 87, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
+}
+
+.btn-cart-pill:hover {
+  background: rgba(74, 226, 87, 0.2);
 }
 
 .cart-badge {
   min-width: 22px;
   height: 22px;
   padding-inline: 6px;
-  border-radius: 999px;
-  background: var(--brand-green);
+  border-radius: var(--radius-pill);
+  background: var(--brand-emerald);
   color: #FFF;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* 2 Huy hiệu tròn nổi bật góc phải Header (Học từ cụm nút tròn góc phải trang mẫu) */
+.header-circle-badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.74rem;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  flex-shrink: 0;
+  transition: transform 0.22s var(--ease-zen), box-shadow 0.22s var(--ease-zen);
+}
+
+.header-circle-badge:hover {
+  transform: scale(1.08);
+}
+
+.badge-call {
+  background: linear-gradient(135deg, #FF7A2F 0%, #E04F0E 100%);
+  box-shadow: 0 4px 12px rgba(242, 103, 34, 0.38);
+}
+
+.badge-zalo {
+  background: linear-gradient(135deg, #24B612 0%, #148406 100%);
+  box-shadow: 0 4px 12px rgba(27, 154, 8, 0.38);
+}
+
+.btn-header-book {
+  min-height: 42px;
+  padding: 0.48rem 1.05rem;
+  font-size: 0.86rem;
 }
 
 .btn-burger {
   display: none;
   min-width: 44px;
   min-height: 44px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-warm);
-  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--brand-emerald);
+  color: #FFFFFF;
   font-size: 1.25rem;
   cursor: pointer;
 }
 
-/* ── PHÂN KHU 2: HERO CHẠM TÂM HỒN & DẢI 4 CHỈ SỐ TIN CẬY ── */
+/* ==========================================================================
+   PHÂN KHU 2: HERO GỖ TRẦM ĐÊM + MÂM XOAY 5 ĐĨA TRÒN + BỘ ĐẾM ODOMETER
+   ========================================================================== */
 .hero-banner {
   position: relative;
-  min-height: clamp(560px, 78vh, 740px);
+  min-height: clamp(590px, 82vh, 770px);
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: #1B241D;
+  background: #181411;
   color: #FFFFFF;
+  padding-bottom: 3.4rem;
 }
 
 .hero-bg-media {
@@ -397,97 +728,239 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0.34;
 }
 
-.hero-warm-overlay {
+.hero-wood-overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(108deg, rgba(20, 30, 22, 0.92) 0%, rgba(28, 38, 30, 0.79) 56%, rgba(30, 23, 16, 0.62) 100%);
+  background:
+    radial-gradient(circle at 76% 48%, rgba(35, 178, 15, 0.18) 0%, transparent 48%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 245, 230, 0.018) 0px,
+      rgba(255, 245, 230, 0.018) 2px,
+      rgba(12, 10, 8, 0.22) 2px,
+      rgba(12, 10, 8, 0.22) 6px
+    ),
+    linear-gradient(102deg, rgba(22, 18, 15, 0.94) 0%, rgba(26, 22, 18, 0.84) 55%, rgba(20, 17, 14, 0.78) 100%);
 }
 
-.hero-inner {
+.hero-split-grid {
   position: relative;
   z-index: 2;
-  padding-block: clamp(2.8rem, 6vw, 4.6rem);
-  width: 100%;
+  padding-block: clamp(2.4rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: clamp(1.5rem, 3.6vw, 3rem);
+  align-items: center;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  padding: 0.38rem 0.95rem;
-  border-radius: 999px;
-  background: rgba(182, 137, 74, 0.26);
-  border: 1px solid rgba(246, 239, 226, 0.42);
-  color: #F7E5C4;
-  font-size: 0.84rem;
+.hero-lotus-emblem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero-eyebrow-text {
+  font-size: 0.92rem;
   font-weight: 600;
-  margin-bottom: 1.05rem;
+  color: rgba(255, 250, 238, 0.92);
+  letter-spacing: 0.02em;
 }
 
 .hero-manifesto {
   color: #FFFFFF;
-  font-size: clamp(1.9rem, 3.6vw, 3rem);
-  line-height: 1.25;
-  margin-bottom: 1.1rem;
-  max-width: 840px;
+  font-size: clamp(2rem, 3.65vw, 3.05rem);
+  line-height: 1.24;
+  margin-bottom: 1rem;
 }
 
 .hero-manifesto span {
   display: block;
 }
 
+.hero-manifesto .line-emerald {
+  color: var(--brand-mint-glow);
+}
+
 .hero-manifesto .line-gold {
-  color: #F3D19C;
+  color: var(--accent-gold-bright);
 }
 
 .hero-lead {
-  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
-  color: rgba(248, 245, 240, 0.93);
-  max-width: 66ch;
-  margin-bottom: 1.65rem;
+  font-size: clamp(0.96rem, 1.28vw, 1.06rem);
+  color: rgba(255, 250, 238, 0.9);
+  max-width: 60ch;
+  margin-bottom: 1.6rem;
 }
 
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  align-items: center;
+  gap: 0.85rem;
   margin-bottom: 2.1rem;
 }
 
-.hero-metrics-bar {
+/* Bộ đếm số Odometer phong cách trang mẫu (Chữ số xanh sáng + dấu + trắng nổi) */
+.hero-odometer-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.9rem;
-  padding-top: 1.35rem;
-  border-top: 1px solid rgba(248, 245, 240, 0.2);
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 250, 238, 0.16);
 }
 
-.hero-metric-item {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(243, 209, 156, 0.28);
-  border-radius: var(--radius-md);
-  padding: 0.85rem 1rem;
-  backdrop-filter: blur(8px);
+.hero-odo-item {
+  text-align: left;
 }
 
-.hero-metric-val {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.18rem;
+.hero-odo-num {
+  display: flex;
+  align-items: flex-start;
+  font-family: var(--font-body);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--brand-mint-glow);
+  margin-bottom: 0.25rem;
+}
+
+.hero-odo-num sup {
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #F5DFB8;
-  margin-bottom: 0.2rem;
+  color: #FFFFFF;
+  margin-left: 2px;
+  top: 0.1em;
 }
 
-.hero-metric-lbl {
+.hero-odo-lbl {
   display: block;
-  font-size: 0.84rem;
-  color: rgba(248, 245, 240, 0.9);
-  line-height: 1.4;
+  font-size: 0.82rem;
+  color: rgba(255, 250, 238, 0.88);
+  line-height: 1.35;
 }
 
-/* ── PHÂN KHU 2B: 4 THẺ HÀNH TRÌNH NHU CẦU (NGẦM PHỤC VỤ 4 NHÓM KHÁCH) ── */
+/* Nghệ thuật mâm 5 đĩa tròn xoay quanh tâm điểm (Cột phải Hero) */
+.hero-orbital-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbital-stage {
+  position: relative;
+  width: min(100%, 470px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(74, 226, 87, 0.28);
+}
+
+.orbital-stage::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 217, 132, 0.18);
+  pointer-events: none;
+}
+
+.orbital-plate {
+  position: absolute;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, rgba(74, 226, 87, 0.9), rgba(255, 217, 132, 0.85));
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.36s var(--ease-zen), box-shadow 0.36s var(--ease-zen);
+}
+
+.orbital-plate img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #FFFFFF;
+}
+
+.orbital-plate-cap {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 26, 21, 0.92);
+  color: #FFFAEE;
+  border: 1px solid rgba(74, 226, 87, 0.55);
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.62rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.orbital-plate:hover {
+  z-index: 6;
+  box-shadow: 0 20px 42px rgba(35, 178, 15, 0.42);
+}
+
+.orbital-plate.pos-center {
+  width: 41%;
+  top: 29%;
+  left: 14%;
+  z-index: 4;
+}
+
+.orbital-plate.pos-center:hover {
+  transform: scale(1.06);
+}
+
+.orbital-plate.pos-top {
+  width: 28%;
+  top: -2%;
+  left: 33%;
+  z-index: 5;
+}
+
+.orbital-plate.pos-top .orbital-plate-cap {
+  top: -11px;
+  bottom: auto;
+}
+
+.orbital-plate.pos-right {
+  width: 28%;
+  top: 18%;
+  right: 0%;
+  z-index: 5;
+}
+
+.orbital-plate.pos-bottom-right {
+  width: 28%;
+  bottom: 14%;
+  right: 1%;
+  z-index: 5;
+}
+
+.orbital-plate.pos-bottom-left {
+  width: 28%;
+  bottom: -2%;
+  left: 33%;
+  z-index: 5;
+}
+
+.orbital-plate:not(.pos-center):hover {
+  transform: scale(1.09);
+}
+
+/* ==========================================================================
+   PHÂN KHU 2B: 4 THẺ HÀNH TRÌNH NHU CẦU (NGẦM PHỤC VỤ 4 NHÓM KHÁCH)
+   ========================================================================== */
 .journey-section {
   padding-block: clamp(2.8rem, 5vw, 4.4rem);
 }
@@ -501,19 +974,18 @@ summary:focus-visible {
 .journey-card {
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
-  border-top: 4px solid var(--accent-bronze);
+  border-top: 4px solid var(--brand-emerald);
   border-radius: var(--radius-md);
   padding: 1.35rem 1.25rem;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  transition: transform 0.22s var(--ease-zen), box-shadow 0.22s var(--ease-zen), border-color 0.22s var(--ease-zen);
+  transition: transform 0.26s var(--ease-zen), box-shadow 0.26s var(--ease-zen);
 }
 
 .journey-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   box-shadow: var(--shadow-hover);
-  border-top-color: var(--brand-green);
 }
 
 .journey-icon-row {
@@ -525,34 +997,35 @@ summary:focus-visible {
 }
 
 .journey-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--accent-bronze-soft);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-emerald-soft);
+  border: 1.5px dashed var(--brand-emerald);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   flex-shrink: 0;
 }
 
 .journey-tag {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: var(--accent-bronze-text);
-  background: var(--accent-bronze-soft);
-  padding: 0.22rem 0.6rem;
-  border-radius: 999px;
+  color: var(--brand-heading);
+  background: var(--brand-emerald-soft);
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
 }
 
 .journey-card h3 {
   font-size: 1.16rem;
-  color: var(--brand-green);
+  color: var(--brand-heading);
   margin-bottom: 0.5rem;
 }
 
 .journey-card p {
-  font-size: 0.91rem;
+  font-size: 0.9rem;
   color: var(--text-sub);
   margin-bottom: 1.1rem;
   flex: 1;
@@ -561,23 +1034,25 @@ summary:focus-visible {
 .journey-cta-btn {
   width: 100%;
   min-height: 44px;
-  padding: 0.55rem 0.85rem;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--brand-green);
-  background: var(--brand-green-soft);
-  color: var(--brand-green);
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.8px solid var(--brand-emerald);
+  background: #FFFFFF;
+  color: var(--brand-heading);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   cursor: pointer;
-  transition: background-color 0.2s var(--ease-zen), color 0.2s var(--ease-zen);
+  transition: background-color 0.24s var(--ease-zen), color 0.24s var(--ease-zen);
 }
 
 .journey-cta-btn:hover {
-  background: var(--brand-green);
+  background: var(--brand-emerald);
   color: #FFFFFF;
 }
 
-/* ── PHÂN KHU 3: 3 GIÁ TRỊ CỐT LÕI, 5 CHUẨN BẾP LÀNH & TRẢI NGHIỆM ── */
+/* ==========================================================================
+   PHÂN KHU 3: GIÁ TRỊ CỐT LÕI, 5 CHUẨN BẾP LÀNH & KHUNG ẢNH CHIẾC LÁ
+   ========================================================================== */
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -594,13 +1069,20 @@ summary:focus-visible {
 }
 
 .value-icon {
-  font-size: 1.75rem;
-  margin-bottom: 0.65rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--brand-emerald-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
 }
 
 .value-card h3 {
   font-size: 1.24rem;
-  color: var(--brand-green);
+  color: var(--brand-heading);
   margin-bottom: 0.45rem;
 }
 
@@ -611,9 +1093,9 @@ summary:focus-visible {
 
 .clean-standards-panel {
   background: var(--bg-card);
-  border: 1px solid rgba(182, 137, 74, 0.45);
+  border: 1.5px solid rgba(27, 154, 8, 0.28);
   border-radius: var(--radius-lg);
-  padding: clamp(1.3rem, 2.6vw, 1.9rem);
+  padding: clamp(1.3rem, 2.6vw, 1.95rem);
   margin-bottom: 2.8rem;
   box-shadow: var(--shadow-card);
 }
@@ -625,7 +1107,7 @@ summary:focus-visible {
 
 .clean-standards-head h3 {
   font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  color: var(--brand-green);
+  color: var(--brand-heading);
 }
 
 .clean-standards-grid {
@@ -643,32 +1125,31 @@ summary:focus-visible {
 
 .clean-std-num {
   display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--accent-bronze-text);
-  background: var(--accent-bronze-soft);
-  padding: 0.12rem 0.55rem;
-  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: var(--brand-emerald);
+  padding: 0.14rem 0.6rem;
+  border-radius: var(--radius-pill);
   margin-bottom: 0.45rem;
 }
 
 .clean-std-item strong {
   display: block;
   font-size: 0.95rem;
-  color: var(--brand-green);
+  color: var(--brand-heading);
   margin-bottom: 0.3rem;
 }
 
 .clean-std-item p {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--text-sub);
   line-height: 1.5;
 }
 
 .exp-rows {
   display: grid;
-  gap: 2.5rem;
+  gap: 2.6rem;
 }
 
 .exp-row {
@@ -684,29 +1165,39 @@ summary:focus-visible {
 
 .exp-media {
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 0.85rem;
+  grid-template-columns: 1.32fr 0.68fr;
+  gap: 0.9rem;
   align-items: stretch;
+}
+
+/* Bo góc chiếc lá bất đối xứng (Học từ mục Hương Sắc Chay trang mẫu) */
+.exp-media img:first-child,
+.leaf-frame {
+  border-radius: 92px 16px 84px 16px !important;
 }
 
 .exp-media img {
   width: 100%;
   height: 100%;
-  min-height: 250px;
+  min-height: 255px;
   object-fit: cover;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  border: 2px solid #FFFFFF;
   box-shadow: var(--shadow-card);
   cursor: zoom-in;
 }
 
-/* ── PHÂN KHU 4: ĐẢO BUFFET SUỐI SEN KHÓI SƯƠNG 35+ MÓN ── */
+/* ==========================================================================
+   PHÂN KHU 4: ĐẢO BUFFET SUỐI SEN TRÊN NỀN GỖ TRẦM ĐÊM SANG TRỌNG
+   ========================================================================== */
 .buffet-hero-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-warm);
+  position: relative;
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 250, 238, 0.16);
   border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 2.8vw, 2rem);
-  box-shadow: var(--shadow-card);
+  padding: clamp(1.25rem, 2.8vw, 2.1rem);
   display: grid;
   grid-template-columns: 0.96fr 1.04fr;
   gap: clamp(1.4rem, 3vw, 2.2rem);
@@ -715,39 +1206,45 @@ summary:focus-visible {
 
 .buffet-main-photo {
   position: relative;
-  border-radius: var(--radius-md);
   overflow: hidden;
   aspect-ratio: 16 / 11;
-  border: 1px solid var(--border-warm);
+  border: 3px solid rgba(255, 250, 238, 0.85);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
   cursor: zoom-in;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .buffet-main-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s var(--ease-zen);
+  transition: transform 0.38s var(--ease-zen);
 }
 
 .buffet-main-photo:hover img {
-  transform: scale(1.03);
+  transform: scale(1.04);
 }
 
 .buffet-sub-gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
 .buffet-sub-gallery button {
-  border: 1px solid var(--border-warm);
-  border-radius: 10px;
+  border: 2px solid rgba(255, 250, 238, 0.35);
+  border-radius: 12px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
   padding: 0;
   cursor: zoom-in;
-  background: var(--bg-alt);
+  background: #1E241E;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.buffet-sub-gallery button:hover {
+  border-color: var(--brand-mint-glow);
+  transform: translateY(-2px);
 }
 
 .buffet-sub-gallery img {
@@ -757,45 +1254,46 @@ summary:focus-visible {
 }
 
 .buffet-price-banner {
-  background: linear-gradient(135deg, #1E3526 0%, #2B4B36 100%);
+  background: linear-gradient(135deg, #1FA80D 0%, #137805 100%);
   color: #FFFFFF;
-  border-radius: var(--radius-md);
-  padding: 1rem 1.2rem;
+  border: 2px groove #FFFAEE;
+  border-radius: 20px;
+  padding: 1rem 1.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.65rem;
+  box-shadow: 0 10px 26px rgba(27, 154, 8, 0.32);
 }
 
 .buffet-price-label {
   display: block;
-  font-size: 0.8rem;
-  color: rgba(248, 245, 240, 0.85);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 .buffet-price-big {
   font-family: var(--font-heading);
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  color: #F5DFB8;
+  font-size: clamp(1.4rem, 2.3vw, 1.78rem);
+  color: #FFFFFF;
 }
 
 .buffet-allweek-pill {
-  background: rgba(245, 223, 184, 0.18);
-  border: 1px solid rgba(245, 223, 184, 0.45);
-  color: #F7E5C4;
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--brand-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
 }
 
 .buffet-price-note {
   font-size: 0.88rem;
-  color: var(--text-sub);
+  color: rgba(255, 250, 238, 0.86);
   margin-bottom: 1rem;
 }
 
@@ -803,42 +1301,44 @@ summary:focus-visible {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0.7rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .buffet-station-item {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-warm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 250, 238, 0.16);
   border-radius: var(--radius-sm);
-  padding: 0.75rem 0.85rem;
+  padding: 0.78rem 0.88rem;
 }
 
 .buffet-station-item strong {
   display: block;
   font-size: 0.91rem;
-  color: var(--brand-green);
-  margin-bottom: 0.2rem;
+  color: var(--brand-mint-glow);
+  margin-bottom: 0.22rem;
 }
 
 .buffet-station-item p {
   font-size: 0.82rem;
-  color: var(--text-sub);
+  color: rgba(255, 250, 238, 0.86);
   line-height: 1.46;
 }
 
 .buffet-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
+  gap: 0.75rem;
 }
 
-/* ── PHÂN KHU 5: MÓN KÝ DANH, LỌC KHẨU VỊ & THỰC ĐƠN 39 MÓN ── */
+/* ==========================================================================
+   PHÂN KHU 5: VÒNG TRÒN CỌ XANH ĐẶC SẮC & THỰC ĐƠN 41 MÓN
+   ========================================================================== */
 .favorites-strip {
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 2.6vw, 1.85rem);
-  margin-bottom: 1.75rem;
+  padding: clamp(1.4rem, 2.8vw, 2.1rem);
+  margin-bottom: 1.85rem;
   box-shadow: var(--shadow-card);
 }
 
@@ -846,49 +1346,73 @@ summary:focus-visible {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-end;
+  gap: 0.6rem;
 }
 
 .favorites-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin-top: 1.15rem;
+  gap: 1.35rem;
+  margin-top: 1.5rem;
 }
 
+/* Đĩa tròn khung cọ vẽ xanh ngọc (Học từ mục Các Món Chay Đặc Sắc) */
 .fav-mini-card {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-warm);
+  text-align: center;
+  padding: 0.75rem 0.65rem 1rem;
   border-radius: var(--radius-md);
-  overflow: hidden;
+  background: var(--bg-paper);
+  border: 1px solid rgba(27, 154, 8, 0.18);
   display: flex;
   flex-direction: column;
+  align-items: center;
+  transition: transform 0.26s var(--ease-zen), box-shadow 0.26s var(--ease-zen);
 }
 
-.fav-mini-card img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.fav-mini-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.fav-ring-frame {
+  position: relative;
+  width: min(184px, 72%);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  padding: 7px;
+  background: conic-gradient(from 35deg, #1B9A08 0deg, #5CE268 110deg, #147805 220deg, #8BE893 310deg, #1B9A08 360deg);
+  box-shadow: 0 10px 24px rgba(27, 154, 8, 0.22);
+  margin-bottom: 0.9rem;
   cursor: pointer;
 }
 
+.fav-ring-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #FFFFFF;
+}
+
 .fav-mini-body {
-  padding: 0.9rem;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  width: 100%;
   flex: 1;
 }
 
 .fav-mini-body h4 {
-  font-size: 1.01rem;
-  margin-bottom: 0.35rem;
+  font-size: 1.04rem;
+  color: var(--brand-heading);
+  margin-bottom: 0.3rem;
 }
 
 .fav-mini-price {
-  font-weight: 700;
-  color: var(--brand-green);
-  margin-bottom: 0.65rem;
+  font-weight: 800;
+  color: var(--accent-amber-dark);
+  margin-bottom: 0.7rem;
 }
 
 .taste-filter-wrap {
@@ -896,7 +1420,7 @@ summary:focus-visible {
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-md);
   padding: 1rem 1.15rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.3rem;
 }
 
 .taste-filter-row {
@@ -910,7 +1434,7 @@ summary:focus-visible {
 .taste-filter-title {
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--brand-green);
+  color: var(--brand-heading);
 }
 
 .taste-pills {
@@ -921,32 +1445,32 @@ summary:focus-visible {
 
 .taste-pill {
   min-height: 40px;
-  padding: 0.38rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-warm);
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-warm);
   background: var(--bg-paper);
   color: var(--text-main);
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.18s var(--ease-zen), color 0.18s var(--ease-zen), border-color 0.18s var(--ease-zen);
+  transition: all 0.2s var(--ease-zen);
 }
 
 .taste-pill.active,
 .taste-pill:hover {
-  background: var(--accent-bronze);
-  border-color: var(--accent-bronze);
-  color: #1A211B;
+  background: var(--brand-emerald);
+  border-color: var(--brand-emerald);
+  color: #FFFFFF;
   font-weight: 700;
 }
 
 .pure-vegan-banner {
   font-size: 0.86rem;
-  color: var(--text-sub);
-  background: var(--accent-bronze-soft);
-  padding: 0.5rem 0.8rem;
-  border-radius: 8px;
-  border-left: 3px solid var(--accent-bronze);
+  color: var(--text-main);
+  background: var(--brand-emerald-soft);
+  padding: 0.52rem 0.85rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--brand-emerald);
 }
 
 .menu-controls {
@@ -955,7 +1479,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.55rem;
+  margin-bottom: 1.6rem;
 }
 
 .cat-tabs {
@@ -966,59 +1490,75 @@ summary:focus-visible {
 
 .cat-tab {
   min-height: 44px;
-  padding: 0.48rem 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-warm);
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-warm);
   background: var(--bg-card);
   color: var(--text-main);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
+  transition: all 0.2s var(--ease-zen);
 }
 
 .cat-tab.active,
 .cat-tab:hover {
-  background: var(--brand-green);
+  background: var(--brand-emerald);
   color: #FFF;
-  border-color: var(--brand-green);
+  border-color: var(--brand-emerald);
+  box-shadow: 0 5px 14px rgba(27, 154, 8, 0.24);
 }
 
 .cat-count {
   font-size: 0.76rem;
   padding: 0.1rem 0.46rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(34, 42, 35, 0.09);
 }
 
 .cat-tab.active .cat-count,
 .cat-tab:hover .cat-count {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.24);
   color: #FFF;
 }
 
+/* Ô tìm kiếm viên thuốc kèm nút kính lúp xanh ngọc (Học từ /thuc-don-chay/) */
 .search-wrap {
   position: relative;
-  flex: 1 1 270px;
-  max-width: 370px;
+  flex: 1 1 280px;
+  max-width: 390px;
 }
 
 .search-wrap input {
   width: 100%;
   min-height: 46px;
-  padding: 0.6rem 1rem 0.6rem 2.5rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--border-warm);
+  padding: 0.6rem 3rem 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1.8px solid var(--border-warm);
   background: var(--bg-card);
 }
 
-.search-icon {
+.search-wrap input:focus {
+  border-color: var(--brand-emerald);
+}
+
+.search-btn-badge {
   position: absolute;
-  left: 0.9rem;
+  right: 5px;
   top: 50%;
   transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-emerald);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
   pointer-events: none;
 }
 
@@ -1036,12 +1576,13 @@ summary:focus-visible {
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
-  transition: transform 0.22s var(--ease-zen), box-shadow 0.22s var(--ease-zen);
+  transition: transform 0.26s var(--ease-zen), box-shadow 0.26s var(--ease-zen), border-color 0.26s var(--ease-zen);
 }
 
 .lh-dish-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
+  border-color: rgba(27, 154, 8, 0.35);
 }
 
 .dish-img-box {
@@ -1056,23 +1597,25 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.32s var(--ease-zen);
+  transition: transform 0.36s var(--ease-zen);
 }
 
 .lh-dish-card:hover .dish-img-box img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .dish-pill {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(38, 66, 48, 0.92);
+  background: var(--brand-emerald);
   color: #FFF;
   font-size: 0.75rem;
   font-weight: 700;
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
 }
 
 .dish-info {
@@ -1085,12 +1628,12 @@ summary:focus-visible {
 .dish-suitability-tag {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--brand-green);
-  background: var(--brand-green-soft);
-  padding: 0.18rem 0.58rem;
-  border-radius: 999px;
+  color: var(--brand-heading);
+  background: var(--brand-emerald-soft);
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--radius-pill);
   margin-bottom: 0.45rem;
 }
 
@@ -1104,13 +1647,14 @@ summary:focus-visible {
 
 .dish-top-row h3 {
   font-size: 1.12rem;
+  color: var(--brand-heading);
 }
 
 .dish-price-tag {
   font-family: var(--font-heading);
-  font-size: 1.14rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--brand-green);
+  color: var(--accent-amber-dark);
   white-space: nowrap;
 }
 
@@ -1122,49 +1666,55 @@ summary:focus-visible {
 
 .dish-health-txt {
   font-size: 0.84rem;
-  color: var(--accent-bronze-text);
-  background: var(--accent-bronze-soft);
+  color: #3E543E;
+  background: #F4F9F3;
+  border-left: 3px solid var(--brand-emerald);
   padding: 0.42rem 0.65rem;
-  border-radius: 8px;
+  border-radius: 0 8px 8px 0;
   margin-bottom: 0.95rem;
 }
 
 .dish-btn-pair {
   margin-top: auto;
   display: grid;
-  grid-template-columns: 1fr 1.12fr;
+  grid-template-columns: 0.92fr 1.18fr;
   gap: 0.55rem;
 }
 
-/* ── PHÂN KHU 6: TIỆC CƯỚI CHAY & CHI TIẾT 07 GÓI MÂM CỖ ── */
+/* ==========================================================================
+   PHÂN KHU 6: TIỆC CƯỚI CHAY & CHI TIẾT 07 GÓI MÂM CỖ
+   ========================================================================== */
 .wedding-showcase {
-  background: linear-gradient(135deg, #1E3526 0%, #264230 100%);
+  background:
+    radial-gradient(circle at 90% 20%, rgba(74, 226, 87, 0.2), transparent 50%),
+    linear-gradient(135deg, #1A1715 0%, #162B19 100%);
   color: #FFFFFF;
   border-radius: var(--radius-lg);
-  padding: clamp(1.35rem, 3vw, 2.2rem);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
   margin-bottom: 2.2rem;
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 1.65rem;
   align-items: center;
+  box-shadow: var(--shadow-card);
 }
 
 .wedding-showcase h3 {
-  color: #F5DFB8;
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  color: var(--brand-mint-glow);
+  font-size: clamp(1.4rem, 2.4vw, 1.88rem);
   margin-block: 0.45rem 0.75rem;
 }
 
 .policy-list {
   list-style: none;
   display: grid;
-  gap: 0.5rem;
-  margin-block: 0.95rem 1.15rem;
+  gap: 0.52rem;
+  margin-block: 0.95rem 1.2rem;
 }
 
 .policy-list li {
   font-size: 0.92rem;
-  color: rgba(248, 245, 240, 0.93);
+  color: rgba(255, 250, 238, 0.93);
 }
 
 .feast-grid {
@@ -1183,17 +1733,18 @@ summary:focus-visible {
 .feast-chip {
   font-size: 0.79rem;
   font-weight: 600;
-  background: var(--bg-alt);
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
+  background: var(--brand-emerald-soft);
+  color: var(--brand-heading);
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
 }
 
 .feast-preview-list {
   list-style: none;
   background: var(--bg-paper);
   border: 1px solid var(--border-warm);
-  border-radius: 10px;
-  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  padding: 0.65rem 0.85rem;
   margin-bottom: 0.95rem;
   display: grid;
   gap: 0.28rem;
@@ -1204,7 +1755,9 @@ summary:focus-visible {
   color: var(--text-main);
 }
 
-/* ── PHÂN KHU 7: KHÔNG GIAN TỪNG TẦNG & VIDEO TẦNG 2 ── */
+/* ==========================================================================
+   PHÂN KHU 7: THẺ KHÔNG GIAN CHÂN XANH NGỌC (HỌC TỪ HỆ THỐNG NHÀ HÀNG)
+   ========================================================================== */
 .zones-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1214,12 +1767,12 @@ summary:focus-visible {
 
 .zone-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-md);
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--border-warm);
 }
 
 .zone-main-photo {
@@ -1233,29 +1786,36 @@ summary:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s var(--ease-zen);
+  transition: transform 0.38s var(--ease-zen);
 }
 
 .zone-main-photo:hover img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .zoom-hint {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
-  background: rgba(34, 42, 35, 0.82);
+  right: 12px;
+  bottom: 12px;
+  background: rgba(24, 28, 24, 0.86);
   color: #FFF;
   font-size: 0.76rem;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+}
+
+.leaf-frame .zoom-hint {
+  right: auto;
+  left: 16px;
+  bottom: 14px;
 }
 
 .zone-thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  padding: 6px 12px 0;
+  padding: 8px 10px;
+  background: #FFFFFF;
 }
 
 .zone-thumbs button {
@@ -1274,41 +1834,64 @@ summary:focus-visible {
   object-fit: cover;
 }
 
+/* Thân dưới thẻ không gian phủ xanh ngọc hiện đại kèm nút viên thuốc trắng */
 .zone-content {
-  padding: 1.2rem;
+  background: linear-gradient(155deg, #1E9F0B 0%, #147B06 100%);
+  color: #FFFFFF;
+  padding: 1.3rem 1.25rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .zone-cap {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: var(--accent-bronze-text);
+  color: #FFEAAD;
   margin-bottom: 0.35rem;
 }
 
 .zone-content h3 {
   font-size: 1.2rem;
+  color: #FFFFFF;
   margin-bottom: 0.5rem;
 }
 
 .zone-content p {
-  font-size: 0.93rem;
-  color: var(--text-sub);
-  margin-bottom: 1.1rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 1.15rem;
   flex: 1;
+}
+
+.btn-zone-white {
+  width: 100%;
+  min-height: 44px;
+  border-radius: var(--radius-pill);
+  border: 2px solid #FFFFFF;
+  background: #FFFFFF;
+  color: var(--brand-heading);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background-color 0.24s var(--ease-zen), color 0.24s var(--ease-zen), transform 0.24s var(--ease-zen);
+}
+
+.btn-zone-white:hover {
+  background: transparent;
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 .feature-video-box {
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-lg);
-  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  padding: clamp(1.2rem, 2.6vw, 1.85rem);
   box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 1.5rem;
+  gap: 1.6rem;
   align-items: center;
 }
 
@@ -1320,13 +1903,21 @@ summary:focus-visible {
   aspect-ratio: 16 / 9;
 }
 
+.video-rounded-xl {
+  border-radius: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
 .video-frame video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* ── PHÂN KHU 8: NGƯỜI SÁNG LẬP & CĂN BẾP ── */
+/* ==========================================================================
+   PHÂN KHU 8: NGƯỜI SÁNG LẬP & TRONG CĂN BẾP
+   ========================================================================== */
 .founder-layout {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -1358,12 +1949,13 @@ summary:focus-visible {
   font-family: var(--font-heading);
   font-style: italic;
   font-size: 1.22rem;
-  color: var(--brand-green);
+  color: var(--brand-heading);
   background: var(--bg-card);
-  border-left: 4px solid var(--accent-bronze);
-  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--brand-emerald);
+  padding: 1.05rem 1.3rem;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   margin-bottom: 1rem;
+  box-shadow: var(--shadow-card);
 }
 
 .kitchen-strip {
@@ -1388,12 +1980,14 @@ summary:focus-visible {
 }
 
 .kitchen-card figcaption {
-  padding: 0.8rem 1rem;
+  padding: 0.85rem 1rem;
   font-size: 0.9rem;
   color: var(--text-sub);
 }
 
-/* ── PHÂN KHU 9: REELS 9:16, ĐÁNH GIÁ, CẨM NANG & FAQ GIẢI ĐÁP NHANH ── */
+/* ==========================================================================
+   PHÂN KHU 9: REELS 9:16, ĐÁNH GIÁ, TIN TỨC (NÚT ĐỌC TIẾP PILL) & FAQ
+   ========================================================================== */
 .reels-track {
   display: grid;
   grid-auto-flow: column;
@@ -1408,7 +2002,7 @@ summary:focus-visible {
   scroll-snap-align: start;
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
-  border-radius: var(--radius-md);
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: var(--shadow-card);
 }
@@ -1425,14 +2019,14 @@ summary:focus-visible {
 }
 
 .reel-caption {
-  padding: 0.75rem 0.9rem;
+  padding: 0.78rem 0.95rem;
 }
 
 .reel-caption small {
   display: block;
   font-size: 0.76rem;
   font-weight: 700;
-  color: var(--accent-bronze-text);
+  color: var(--brand-heading);
 }
 
 .reel-caption strong {
@@ -1450,13 +2044,14 @@ summary:focus-visible {
 .review-card {
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
+  border-top: 3px solid var(--brand-emerald);
   border-radius: var(--radius-md);
   padding: 1.35rem;
   box-shadow: var(--shadow-card);
 }
 
 .stars-5 {
-  color: #B9801F;
+  color: #E89611;
   letter-spacing: 2px;
   margin-bottom: 0.55rem;
 }
@@ -1481,7 +2076,7 @@ summary:focus-visible {
 .seo-card img {
   width: 100%;
   height: 100%;
-  min-height: 185px;
+  min-height: 195px;
   object-fit: cover;
 }
 
@@ -1493,13 +2088,14 @@ summary:focus-visible {
 
 .seo-card-body h3 {
   font-size: 1.12rem;
+  color: #374239;
   margin-block: 0.35rem 0.5rem;
 }
 
 .seo-card-body p {
   font-size: 0.9rem;
   color: var(--text-sub);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
 .faq-list {
@@ -1521,7 +2117,7 @@ summary:focus-visible {
   list-style: none;
   padding: 1rem 1.25rem;
   font-weight: 700;
-  color: var(--brand-green);
+  color: var(--brand-heading);
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -1535,32 +2131,33 @@ summary:focus-visible {
 }
 
 .faq-toggle-icon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--accent-bronze-soft);
-  color: var(--accent-bronze-text);
+  background: var(--brand-emerald-soft);
+  color: var(--brand-heading);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
+  font-weight: 800;
   flex-shrink: 0;
 }
 
 .lh-faq-item[open] .faq-toggle-icon {
-  background: var(--brand-green);
+  background: var(--brand-emerald);
   color: #FFF;
 }
 
 .lh-faq-answer {
-  padding: 0 1.25rem 1.15rem;
+  padding: 0.85rem 1.25rem 1.15rem;
   color: var(--text-sub);
   font-size: 0.94rem;
   border-top: 1px dashed var(--border-warm);
-  padding-top: 0.85rem;
 }
 
-/* ── PHÂN KHU 10: ĐẶT BÀN 1 CHẠM, GHI CHÚ NHANH, VIETQR & BẢN ĐỒ ── */
+/* ==========================================================================
+   PHÂN KHU 10: ĐẶT BÀN 1 CHẠM, VIETQR & DẢI BĂNG KẾT NỐI XANH NGỌC
+   ========================================================================== */
 .booking-layout {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
@@ -1578,8 +2175,8 @@ summary:focus-visible {
 }
 
 .cart-sync-box {
-  background: var(--brand-green-soft);
-  border: 1px solid rgba(38, 66, 48, 0.24);
+  background: var(--brand-emerald-soft);
+  border: 1px solid rgba(27, 154, 8, 0.28);
   border-radius: var(--radius-md);
   padding: 1rem;
   margin-bottom: 1.25rem;
@@ -1592,7 +2189,7 @@ summary:focus-visible {
   gap: 0.65rem;
   background: #FFF;
   padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-top: 0.45rem;
   font-size: 0.92rem;
 }
@@ -1606,11 +2203,16 @@ summary:focus-visible {
 .btn-step-qty {
   min-width: 34px;
   min-height: 34px;
-  border-radius: 6px;
+  border-radius: 50%;
   border: 1px solid var(--border-warm);
   background: var(--bg-paper);
   font-weight: 700;
   cursor: pointer;
+}
+
+.btn-step-qty:hover {
+  background: var(--brand-emerald);
+  color: #FFF;
 }
 
 .form-2col {
@@ -1643,8 +2245,8 @@ summary:focus-visible {
 
 .note-chip {
   min-height: 36px;
-  padding: 0.28rem 0.7rem;
-  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--border-warm);
   background: var(--bg-paper);
   color: var(--text-main);
@@ -1655,19 +2257,25 @@ summary:focus-visible {
 
 .note-chip.active,
 .note-chip:hover {
-  background: var(--brand-green-soft);
-  border-color: var(--brand-green);
-  color: var(--brand-green);
+  background: var(--brand-emerald);
+  border-color: var(--brand-emerald);
+  color: #FFFFFF;
 }
 
 .f-group input,
 .f-group select,
 .f-group textarea {
   min-height: 46px;
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.95rem;
+  border-radius: 12px;
   border: 1.5px solid var(--border-warm);
   background: #FCFBF8;
+}
+
+.f-group input:focus,
+.f-group select:focus,
+.f-group textarea:focus {
+  border-color: var(--brand-emerald);
 }
 
 .f-group textarea {
@@ -1679,8 +2287,8 @@ summary:focus-visible {
   margin-top: 1.15rem;
   padding: 1rem 1.15rem;
   border-radius: var(--radius-md);
-  background: #EDF5EE;
-  border: 1.5px solid var(--brand-green);
+  background: var(--brand-emerald-soft);
+  border: 1.5px solid var(--brand-emerald);
 }
 
 .zalo-ready-box pre {
@@ -1688,7 +2296,7 @@ summary:focus-visible {
   word-break: break-word;
   background: #FFF;
   padding: 0.75rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border-warm);
   font-size: 0.88rem;
   margin-block: 0.65rem;
@@ -1708,8 +2316,8 @@ summary:focus-visible {
 
 .vietqr-mini img {
   width: 112px;
-  border-radius: 8px;
-  border: 1px solid var(--accent-bronze);
+  border-radius: 10px;
+  border: 2px solid var(--brand-emerald);
   cursor: zoom-in;
 }
 
@@ -1727,39 +2335,164 @@ summary:focus-visible {
   border: 0;
 }
 
+/* Dải băng xanh ngọc Kết Nối Cùng Liên Hoa Chay (Học từ tiền sảnh Footer trang mẫu) */
+.connect-ribbon {
+  background: linear-gradient(95deg, #1A9808 0%, #23B40F 55%, #168706 100%);
+  color: #FFFFFF;
+  padding-block: 1.85rem;
+}
+
+.connect-ribbon-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.connect-ribbon-title {
+  color: #FFFFFF;
+  font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+  margin-bottom: 0.2rem;
+}
+
+.connect-ribbon-sub {
+  font-size: 0.92rem;
+  color: rgba(255, 250, 238, 0.92);
+}
+
+.connect-social-circles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.social-groove-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px groove #FFFAEE;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s var(--ease-zen), color 0.25s var(--ease-zen), transform 0.25s var(--ease-zen);
+}
+
+.social-groove-btn:hover {
+  background: #FFFAEE;
+  color: var(--brand-heading);
+  transform: translateY(-3px) scale(1.06);
+}
+
+/* ==========================================================================
+   CHÂN TRANG NỀN KHÔNG GIAN PHỦ TỐI SANG TRỌNG + KHUNG NGƯỜI SÁNG LẬP
+   ========================================================================== */
 .site-footer {
-  background: var(--bg-footer);
+  position: relative;
+  background-color: var(--bg-footer);
+  background-image: url("../assets/images/space/space-04.webp");
+  background-size: cover;
+  background-position: center;
   color: var(--text-light);
-  padding-block: 3rem 2.2rem;
+  padding-block: 3.4rem 2.4rem;
+}
+
+.footer-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(212deg, rgba(10, 14, 11, 0.96) 72%, rgba(18, 26, 19, 0.90) 100%);
+  z-index: 0;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
 }
 
 .footer-cols {
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr 0.9fr;
-  gap: 2rem;
-  padding-bottom: 1.85rem;
-  border-bottom: 1px solid rgba(248, 245, 240, 0.14);
+  grid-template-columns: 1.15fr 1.05fr 0.85fr;
+  gap: 2.1rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(226, 123, 96, 0.22);
 }
 
 .site-footer h3,
 .site-footer h4 {
-  color: #F3D19C;
-  margin-bottom: 0.7rem;
+  color: var(--brand-mint-glow);
+  font-size: 1.2rem;
+  margin-bottom: 0.85rem;
 }
 
 .site-footer p,
 .site-footer li {
-  color: rgba(248, 245, 240, 0.86);
-  font-size: 0.93rem;
+  color: rgba(255, 250, 238, 0.88);
+  font-size: 0.92rem;
 }
 
+.footer-contact-list,
 .footer-list {
   list-style: none;
   display: grid;
+  gap: 0.5rem;
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
   gap: 0.45rem;
 }
 
-/* ── THANH LIÊN HỆ NỔI 4 NÚT (GỌI NGAY | NHẮN ZALO | ĐẶT BÀN | CHỈ ĐƯỜNG) ── */
+.fc-dot {
+  flex-shrink: 0;
+}
+
+.footer-founder-box {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 0.85rem;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(74, 226, 87, 0.28);
+  border-radius: 16px;
+  padding: 0.8rem;
+}
+
+.footer-founder-box img {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--brand-mint-glow);
+}
+
+.footer-founder-box strong {
+  display: block;
+  color: var(--brand-mint-glow);
+  font-size: 0.98rem;
+  margin-bottom: 0.2rem;
+}
+
+.footer-founder-box p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.footer-legal-bar {
+  padding-top: 1.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: rgba(255, 250, 238, 0.76);
+}
+
+/* ── THANH LIÊN HỆ NỔI KÍNH MỜ HIỆN ĐẠI 4 NÚT ── */
 .floating-bar {
   position: fixed;
   bottom: 12px;
@@ -1767,42 +2500,49 @@ summary:focus-visible {
   transform: translateX(-50%);
   z-index: 940;
   width: min(94vw, 640px);
-  background: rgba(26, 40, 30, 0.96);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(243, 209, 156, 0.3);
-  border-radius: 999px;
+  background: rgba(20, 24, 21, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(74, 226, 87, 0.38);
+  border-radius: var(--radius-pill);
   padding: 0.36rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.35rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 
 .fab-action {
   min-height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.32rem;
-  color: #F8F5F0;
+  color: #FFFAEE;
   font-size: 0.85rem;
   font-weight: 600;
   padding-inline: 0.4rem;
+  transition: background-color 0.2s ease;
+}
+
+.fab-action:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .fab-action.primary {
-  background: var(--accent-bronze);
-  color: #1A211B;
+  background: linear-gradient(135deg, #23B20F 0%, #168706 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
   font-weight: 700;
 }
 
-/* ── MODAL ĐA NĂNG (CHI TIẾT MÓN / CHI TIẾT MÂM CỖ / VIDEO / LIGHTBOX) ── */
+/* ── MODAL ĐA NĂNG ── */
 .lh-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1100;
-  background: rgba(18, 24, 19, 0.78);
+  background: rgba(14, 18, 15, 0.8);
+  backdrop-filter: blur(5px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1822,7 +2562,7 @@ summary:focus-visible {
   overflow-y: auto;
   padding: clamp(1.15rem, 2.8vw, 1.85rem);
   position: relative;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, 0.42);
 }
 
 .btn-close-modal {
@@ -1832,12 +2572,17 @@ summary:focus-visible {
   min-width: 44px;
   min-height: 44px;
   border-radius: 50%;
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   background: var(--bg-card);
   font-size: 1.15rem;
   font-weight: 700;
   cursor: pointer;
   z-index: 2;
+}
+
+.btn-close-modal:hover {
+  background: var(--brand-emerald);
+  color: #FFFFFF;
 }
 
 .modal-info-box {
@@ -1875,33 +2620,55 @@ summary:focus-visible {
 }
 
 .toast-pill {
-  background: var(--brand-green);
+  background: #172219;
   color: #FFF;
   padding: 0.8rem 1.05rem;
-  border-radius: var(--radius-sm);
-  border-left: 4px solid var(--accent-bronze);
-  box-shadow: var(--shadow-card);
+  border-radius: 14px;
+  border-left: 4px solid var(--brand-mint-glow);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
   font-size: 0.92rem;
   font-weight: 600;
 }
 
 /* ── ĐÁP ỨNG ĐA MÀN HÌNH (1440px / 768px / 390px) ── */
-@media (max-width: 1120px) {
+@media (max-width: 1150px) {
   .nav-menu {
     display: none;
     position: absolute;
     top: 100%;
     inset-inline: 0;
-    background: var(--bg-paper);
-    border-bottom: 1px solid var(--border-warm);
+    background: #1B201C;
+    border-bottom: 2px solid var(--brand-emerald);
     padding: 1rem 4vw;
     flex-direction: column;
     align-items: flex-start;
-    box-shadow: var(--shadow-card);
+    gap: 0.35rem;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
   }
 
   .nav-menu.open {
     display: flex;
+  }
+
+  .dropdown-panel {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: rgba(255, 255, 255, 0.06);
+    border-top: none;
+    border-left: 2px solid var(--brand-mint-glow);
+    border-radius: 0;
+    box-shadow: none;
+    margin-left: 0.75rem;
+    padding: 0.2rem 0;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .dropdown-link {
+    color: rgba(255, 250, 238, 0.9);
+    padding: 0.45rem 0.85rem;
   }
 
   .btn-burger {
@@ -1910,16 +2677,17 @@ summary:focus-visible {
     justify-content: center;
   }
 
-  .hotline-pill {
-    display: none;
+  .hero-split-grid {
+    grid-template-columns: 1fr;
   }
 
-  .hero-metrics-bar,
+  .orbital-stage {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
   .journey-grid,
-  .favorites-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+  .favorites-grid,
   .clean-standards-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1948,11 +2716,61 @@ summary:focus-visible {
 
 @media (max-width: 680px) {
   .brand-city,
-  .btn-header-book {
+  .btn-header-book,
+  .badge-call,
+  .badge-zalo {
     display: none;
   }
 
-  .hero-metrics-bar,
+  .brand-avatar {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .btn-font-step {
+    min-width: 32px;
+    min-height: 38px;
+    font-size: 0.78rem;
+  }
+
+  .btn-cart-pill {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.78rem;
+    min-height: 38px;
+    gap: 0.22rem;
+  }
+
+  .btn-cart-pill > span:first-child {
+    display: none;
+  }
+
+  .btn-cart-pill::before {
+    content: "🛒";
+    font-size: 0.85rem;
+  }
+
+  .btn-burger {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .hero-odometer-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .orbital-stage {
+    max-width: 320px;
+  }
+
+  .orbital-plate-cap {
+    font-size: 0.65rem;
+    padding: 0.12rem 0.46rem;
+  }
+
   .journey-grid,
   .values-grid,
   .clean-standards-grid,
@@ -1968,6 +2786,11 @@ summary:focus-visible {
   .exp-media,
   .modal-feast-checklist {
     grid-template-columns: 1fr;
+  }
+
+  .exp-media img:first-child,
+  .leaf-frame {
+    border-radius: 56px 14px 52px 14px !important;
   }
 
   .seo-card,

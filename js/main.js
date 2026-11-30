@@ -1,9 +1,9 @@
 /**
- * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN ES6 THUẦN V2 (CHẠY MƯỢT CPU)
+ * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN ES6 THUẦN V3 (CHẠY MƯỢT CPU)
  * ============================================================================
  * - Nạp trực tiếp từ window.LIENHOA_SITE_DATA (./data/site-data.js)
- * - Tối ưu ngầm 4 hành trình thực khách (Quyết đoán, Cảm xúc, Gia đình, Thực dưỡng)
- * - Đảo Buffet Suối Sen 6 quầy + Thực đơn 39 món + Lọc khẩu vị + Chi tiết 7 Mâm cỗ
+ * - Render Mâm Xoay 5 Đĩa Tròn Hero, Bộ Đếm Số Odometer, Vòng Cọ Xanh Tứ Tuyệt
+ * - Tối ưu ngầm 4 hành trình thực khách, 41 món chay + Lọc khẩu vị + 7 Mâm cỗ
  * - 4 vị trí Video (preload="none", tự ngắt video khác khi phát), Lightbox, FAQ
  * - Đặt bàn 1 chạm tự động sao chép phiếu vào bộ nhớ tạm & mở Zalo
  * ============================================================================
@@ -211,17 +211,35 @@
       .join("");
   }
 
-  /* ── Render Hero Metrics, 4 Thẻ Hành Trình Nhu Cầu & Đảo Buffet Suối Sen ── */
+  /* ── Render Hero Odometer, Mâm Xoay 5 Đĩa Tròn, 4 Hành Trình & Đảo Buffet ── */
   function renderHeroAndJourneys() {
     const metricsBar = $("#heroMetricsBar");
     if (metricsBar && Array.isArray(DATA.hero?.metrics)) {
       metricsBar.innerHTML = DATA.hero.metrics
+        .map((m) => {
+          const numTxt = m.num || m.value || "";
+          const supTxt = m.sup || "";
+          return `
+            <div class="hero-odo-item">
+              <strong class="hero-odo-num">
+                <span>${esc(numTxt)}</span>${supTxt ? `<sup>${esc(supTxt)}</sup>` : ""}
+              </strong>
+              <span class="hero-odo-lbl">${esc(m.label)}</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    const orbitalStage = $("#heroOrbitalStage");
+    if (orbitalStage && Array.isArray(DATA.hero?.orbitalDishes)) {
+      orbitalStage.innerHTML = DATA.hero.orbitalDishes
         .map(
-          (m) => `
-          <div class="hero-metric-item">
-            <strong class="hero-metric-val">${esc(m.value)}</strong>
-            <span class="hero-metric-lbl">${esc(m.label)}</span>
-          </div>
+          (od) => `
+          <button type="button" class="orbital-plate pos-${esc(od.pos)}" data-quick-view="${esc(od.dishId)}" aria-label="Xem món ${esc(od.label)}">
+            <img src="${esc(od.image)}" alt="${esc(od.label)}" width="240" height="240" ${fallbackAttr(od.fallback)}>
+            <span class="orbital-plate-cap">${esc(od.label)}</span>
+          </button>
         `
         )
         .join("");
@@ -259,7 +277,7 @@
         mainBox.setAttribute("data-lightbox-cap", bf.mainPhoto.caption);
         mainBox.innerHTML = `
           <img src="${esc(bf.mainPhoto.src)}" alt="${esc(bf.mainPhoto.caption)}" width="760" height="520" loading="lazy" ${fallbackAttr(bf.mainPhoto.fallback)}>
-          <span class="zoom-hint">🔍 Phóng to toàn cảnh Đảo Buffet</span>
+          <span class="zoom-hint">🔍 Phóng to Đảo Suối Sen</span>
         `;
       }
 
@@ -336,9 +354,12 @@
             </div>
             <div>
               <span class="eyebrow-tag">${esc(r.badge)}</span>
-              <h3 class="balance-text" style="font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:0.75rem;">${balanceVi(r.title)}</h3>
-              <p style="color:var(--text-sub);margin-bottom:1.15rem;">${esc(cleanNote(r.text))}</p>
-              <a href="#bookingSection" class="lh-btn lh-btn-outline">Đặt bàn trải nghiệm</a>
+              <h3 class="balance-text" style="font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--brand-heading);margin-bottom:0.75rem;">${balanceVi(r.title)}</h3>
+              <p style="color:var(--text-sub);margin-bottom:1.25rem;">${esc(cleanNote(r.text))}</p>
+              <a href="#bookingSection" class="lh-btn lh-btn-pill-groove">
+                <span>Đặt bàn trải nghiệm</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         `
@@ -372,8 +393,8 @@
                 <div class="zone-cap">${esc(cleanNote(z.capacity))}</div>
                 <h3 class="balance-text">${balanceVi(z.name)}</h3>
                 <p>${esc(cleanNote(z.desc))}</p>
-                <button type="button" class="lh-btn lh-btn-outline" style="width:100%;" data-choose-zone="${esc(cleanNote(z.name))}">
-                  Đặt khu vực này
+                <button type="button" class="btn-zone-white" data-choose-zone="${esc(cleanNote(z.name))}">
+                  📍 Đặt khu vực này →
                 </button>
               </div>
             </article>
@@ -383,7 +404,7 @@
     }
   }
 
-  /* ── Render Món yêu thích nhất, Bộ lọc Khẩu vị & Thực đơn 39 món ── */
+  /* ── Render Đĩa Tròn Vòng Cọ Xanh, Bộ lọc Khẩu vị & Thực đơn 41 món ── */
   function renderFavoritesAndTabs() {
     const favGrid = $("#favoritesGrid");
     if (favGrid && DATA.favoriteDishIds) {
@@ -395,12 +416,15 @@
         .map(
           (m) => `
           <article class="fav-mini-card">
-            <img src="${esc(m.image)}" alt="${esc(m.name)}" width="400" height="300" loading="lazy" ${fallbackAttr(m.imageFallback)} data-quick-view="${esc(m.id)}">
+            <div class="fav-ring-frame" data-quick-view="${esc(m.id)}">
+              <img src="${esc(m.image)}" alt="${esc(m.name)}" width="320" height="320" loading="lazy" ${fallbackAttr(m.imageFallback)}>
+            </div>
             <div class="fav-mini-body">
               <h4 class="balance-text">${balanceVi(m.name)}</h4>
               <div class="fav-mini-price">${formatMoney(m.price)}</div>
-              <button type="button" class="lh-btn lh-btn-primary" style="margin-top:auto;width:100%;padding:0.5rem 0.75rem;" data-add-cart="${esc(m.id)}">
-                + Chọn món
+              <button type="button" class="lh-btn lh-btn-primary" style="margin-top:auto;width:100%;padding:0.5rem 0.85rem;" data-add-cart="${esc(m.id)}">
+                <span>+ Chọn món</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           </article>
@@ -497,7 +521,8 @@
                 Chi tiết
               </button>
               <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.65rem;" data-add-cart="${esc(m.id)}">
-                + Chọn món
+                <span>+ Chọn món</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           </div>
@@ -521,7 +546,7 @@
         $("#extraEventVideoButtons").innerHTML = fw.extraEventVideos
           .map(
             (ev) => `
-            <button type="button" class="lh-btn lh-btn-ghost-light" data-open-video="${esc(ev.src)}" data-video-poster="${esc(ev.poster)}" data-video-title="${esc(ev.title)}">
+            <button type="button" class="lh-btn lh-btn-pill-white" data-open-video="${esc(ev.src)}" data-video-poster="${esc(ev.poster)}" data-video-title="${esc(ev.title)}">
               ▶ ${esc(ev.title)}
             </button>
           `
@@ -560,7 +585,7 @@
                     samplePreview.length
                       ? `<ul class="feast-preview-list">
                           ${samplePreview.map((d) => `<li>• ${esc(d)}</li>`).join("")}
-                          ${moreCount > 0 ? `<li style="color:var(--accent-bronze-text);font-weight:700;">+ ${moreCount} món khác trong mâm...</li>` : ""}
+                          ${moreCount > 0 ? `<li style="color:var(--brand-heading);font-weight:700;">+ ${moreCount} món khác trong mâm...</li>` : ""}
                         </ul>`
                       : ""
                   }
@@ -569,7 +594,8 @@
                       Xem thực đơn
                     </button>
                     <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.6rem;" data-select-feast="${esc(pkg.id)}">
-                      + Chọn gói cỗ
+                      <span>+ Chọn cỗ</span>
+                      <span class="btn-arrow" aria-hidden="true">→</span>
                     </button>
                   </div>
                 </div>
@@ -634,7 +660,7 @@
           <article class="review-card">
             <div class="stars-5" aria-label="${t.rating} sao">${"★".repeat(t.rating || 5)}</div>
             <p style="font-style:italic;margin-bottom:0.9rem;">“${esc(cleanNote(t.quote))}”</p>
-            <strong style="display:block;color:var(--brand-green);">${esc(t.name)}</strong>
+            <strong style="display:block;color:var(--brand-heading);">${esc(t.name)}</strong>
             <span style="font-size:0.84rem;color:var(--text-sub);">${esc(cleanNote(t.role))}</span>
           </article>
         `
@@ -642,7 +668,7 @@
         .join("");
     }
 
-    // Góc Sống Lành & Cẩm nang thực dưỡng
+    // Tin tức & Cẩm nang sống lành (Nút viên thuốc xanh lá Đọc tiếp →)
     const seoGrid = $("#seoArticlesGrid");
     if (seoGrid && Array.isArray(DATA.seoArticles)) {
       seoGrid.innerHTML = DATA.seoArticles
@@ -651,11 +677,12 @@
           <article class="seo-card">
             <img src="${esc(a.image)}" alt="${esc(a.title)}" width="400" height="300" loading="lazy" ${fallbackAttr(a.imageFallback)}>
             <div class="seo-card-body">
-              <small style="font-weight:700;color:var(--accent-bronze-text);">${esc(a.tag)} • ${esc(a.readTime)}</small>
+              <small style="font-weight:700;color:var(--brand-heading);">${esc(a.tag)} • ${esc(a.readTime)}</small>
               <h3 class="balance-text">${balanceVi(a.title)}</h3>
               <p>${esc(a.excerpt)}</p>
-              <button type="button" class="lh-btn lh-btn-outline" style="margin-top:auto;align-self:flex-start;min-height:40px;padding:0.4rem 0.9rem;" data-read-article="${esc(a.id)}">
-                Đọc bài viết →
+              <button type="button" class="lh-btn lh-btn-primary" style="margin-top:auto;align-self:flex-start;min-height:40px;padding:0.42rem 1.05rem;" data-read-article="${esc(a.id)}">
+                <span>Đọc tiếp</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
             </div>
           </article>
@@ -721,14 +748,14 @@
     $("#btnFontMinus")?.addEventListener("click", () => applyFontScale(fontIdx - 1, true));
     $("#btnFontPlus")?.addEventListener("click", () => applyFontScale(fontIdx + 1, true));
 
-    // Menu di động
+    // Menu di động & liên kết menu con
     const nav = $("#mainNavMenu");
     const burger = $("#btnBurgerToggle");
     burger?.addEventListener("click", () => {
       const open = nav?.classList.toggle("open");
       burger.setAttribute("aria-expanded", String(Boolean(open)));
     });
-    $$(".nav-item").forEach((a) =>
+    $$(".nav-item, .dropdown-link").forEach((a) =>
       a.addEventListener("click", () => {
         nav?.classList.remove("open");
         burger?.setAttribute("aria-expanded", "false");
@@ -946,13 +973,13 @@
         if (!dish) return;
         openModal(`
           <div style="display:grid;gap:0.95rem;">
-            <img src="${esc(dish.image)}" alt="${esc(dish.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;" ${fallbackAttr(dish.imageFallback)}>
+            <img src="${esc(dish.image)}" alt="${esc(dish.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;" ${fallbackAttr(dish.imageFallback)}>
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
               ${dish.badge ? `<span class="eyebrow-tag" style="margin:0;">${esc(dish.badge)}</span>` : ""}
               ${dish.suitability ? `<span class="dish-suitability-tag" style="margin:0;padding:0.32rem 0.75rem;">${esc(dish.suitability)}</span>` : ""}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
-              <h3 class="balance-text" style="font-size:1.42rem;">${balanceVi(dish.name)}</h3>
+              <h3 class="balance-text" style="font-size:1.42rem;color:var(--brand-heading);">${balanceVi(dish.name)}</h3>
               <span class="dish-price-tag" style="font-size:1.35rem;">${formatMoney(dish.price)}</span>
             </div>
             <p style="color:var(--text-sub);">${esc(cleanNote(dish.desc))}</p>
@@ -964,8 +991,9 @@
             <p class="dish-health-txt" style="margin:0;">🌿 <strong>Giá trị dưỡng sinh:</strong> ${esc(cleanNote(dish.healthNote))}</p>
             <div style="font-size:0.84rem;color:var(--text-sub);">🪷 Hỗ trợ chế biến riêng <strong>Không Ngũ Vị Tân (không hành, tỏi)</strong> khi quý khách dặn trước trong phiếu đặt bàn.</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <button type="button" class="lh-btn lh-btn-primary" style="flex:1 1 200px;" data-add-cart="${esc(dish.id)}">
-                + Chọn món vào giỏ đặt bàn
+              <button type="button" class="lh-btn lh-btn-pill-groove" style="flex:1 1 200px;" data-add-cart="${esc(dish.id)}">
+                <span>+ Chọn món vào giỏ đặt bàn</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <a href="#bookingSection" class="lh-btn lh-btn-outline" onclick="document.getElementById('btnCloseLhModal').click();">
                 Đi tới phiếu đặt bàn
@@ -983,21 +1011,21 @@
         if (!pkg) return;
         openModal(`
           <div style="display:grid;gap:0.95rem;">
-            <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:14px;" ${fallbackAttr(pkg.imageFallback)}>
+            <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;" ${fallbackAttr(pkg.imageFallback)}>
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
               <span class="feast-chip">🍲 ${esc(pkg.dishCount)}</span>
               <span class="feast-chip">👨‍👩‍👧‍👦 ${esc(pkg.guests)}</span>
               ${pkg.badge ? `<span class="dish-suitability-tag" style="margin:0;">${esc(pkg.badge)}</span>` : ""}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
-              <h3 class="balance-text" style="font-size:1.42rem;">${balanceVi(pkg.name)}</h3>
+              <h3 class="balance-text" style="font-size:1.42rem;color:var(--brand-heading);">${balanceVi(pkg.name)}</h3>
               <span class="dish-price-tag" style="font-size:1.38rem;">${formatMoney(pkg.price)}</span>
             </div>
             <p style="color:var(--text-sub);">${esc(cleanNote(pkg.desc))}</p>
             ${
               Array.isArray(pkg.sampleDishes)
                 ? `<div>
-                    <strong style="display:block;color:var(--brand-green);margin-bottom:0.5rem;">📋 Thực đơn các món tiêu biểu trong mâm:</strong>
+                    <strong style="display:block;color:var(--brand-heading);margin-bottom:0.5rem;">📋 Thực đơn các món tiêu biểu trong mâm:</strong>
                     <ul class="modal-feast-checklist">
                       ${pkg.sampleDishes.map((d) => `<li>✓ ${esc(d)}</li>`).join("")}
                     </ul>
@@ -1006,8 +1034,9 @@
             }
             <p style="font-size:0.86rem;color:var(--text-sub);">💡 Gia chủ có thể linh hoạt đổi món tương đương theo khẩu vị gia đình hoặc dặn nấu riêng Không Ngũ Vị Tân để dâng cúng Phật &amp; gia tiên trang nghiêm.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-              <button type="button" class="lh-btn lh-btn-primary" style="flex:1 1 220px;" data-select-feast="${esc(pkg.id)}" onclick="document.getElementById('btnCloseLhModal').click();">
-                + Chọn gói mâm này (${formatMoney(pkg.price)})
+              <button type="button" class="lh-btn lh-btn-pill-groove" style="flex:1 1 220px;" data-select-feast="${esc(pkg.id)}" onclick="document.getElementById('btnCloseLhModal').click();">
+                <span>+ Chọn gói mâm này (${formatMoney(pkg.price)})</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <a href="tel:0933286133" class="lh-btn lh-btn-outline">📞 Gọi tư vấn thực đơn</a>
             </div>
@@ -1067,7 +1096,7 @@
       if (lbEl) {
         openModal(`
           <figure style="text-align:center;">
-            <img src="${esc(lbEl.dataset.lightboxSrc)}" alt="${esc(lbEl.dataset.lightboxCap || "Hình ảnh Liên Hoa Chay")}" style="max-height:74vh;margin:0 auto;border-radius:12px;">
+            <img src="${esc(lbEl.dataset.lightboxSrc)}" alt="${esc(lbEl.dataset.lightboxCap || "Hình ảnh Liên Hoa Chay")}" style="max-height:74vh;margin:0 auto;border-radius:14px;">
             ${
               lbEl.dataset.lightboxCap
                 ? `<figcaption style="margin-top:0.75rem;color:var(--text-sub);font-weight:600;">${esc(lbEl.dataset.lightboxCap)}</figcaption>`
@@ -1085,12 +1114,13 @@
         openModal(`
           <article style="display:grid;gap:0.95rem;">
             <span class="eyebrow-tag" style="justify-self:start;margin:0;">${esc(art.tag)} • ${esc(art.readTime)}</span>
-            <h3 class="balance-text" style="font-size:1.45rem;">${balanceVi(art.title)}</h3>
-            <img src="${esc(art.image)}" alt="${esc(art.title)}" style="width:100%;max-height:330px;object-fit:cover;border-radius:14px;" ${fallbackAttr(art.imageFallback)}>
+            <h3 class="balance-text" style="font-size:1.45rem;color:var(--brand-heading);">${balanceVi(art.title)}</h3>
+            <img src="${esc(art.image)}" alt="${esc(art.title)}" style="width:100%;max-height:330px;object-fit:cover;border-radius:16px;" ${fallbackAttr(art.imageFallback)}>
             ${(art.content || []).map((p) => `<p style="color:var(--text-main);">${esc(p)}</p>`).join("")}
             <div style="padding-top:0.5rem;">
-              <a href="#bookingSection" class="lh-btn lh-btn-primary" onclick="document.getElementById('btnCloseLhModal').click();">
-                Đặt bàn / Đặt mâm cỗ Liên Hoa Chay
+              <a href="#bookingSection" class="lh-btn lh-btn-pill-groove" onclick="document.getElementById('btnCloseLhModal').click();">
+                <span>Đặt bàn / Đặt mâm cỗ Liên Hoa Chay</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
             </div>
           </article>

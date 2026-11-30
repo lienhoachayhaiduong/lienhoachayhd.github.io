@@ -50,28 +50,73 @@ window.LIENHOA_SITE_DATA = {
       "An Tâm Giữa Nếp Gỗ Trầm Ấm Dịu Êm,",
       "Sáng Trí Trong Từng Khoảnh Khắc Sum Vầy."
     ],
-    subtitle: "Chốn dừng chân thanh lịch tại Lô 94.7 đại lộ Trường Chinh — nơi hội tụ Đảo Buffet Suối Sen 35+ món hàng ngày 119.000đ, thực đơn ký danh dưỡng sinh ninh củ quả 8 giờ và dịch vụ Mâm cỗ – Tiệc cưới chay trọn gói.",
+    subtitle: "Chốn dừng chân thanh lịch tại Lô 94.7 đại lộ Trường Chinh — nơi hội tụ Đảo Buffet Suối Sen 35+ món hàng ngày 119.000đ, thực đơn 41+ món chay dưỡng sinh ninh củ quả 8 giờ và dịch vụ Mâm cỗ – Tiệc cưới chay trọn gói.",
     heroImage: "./assets/images/space/space-10.webp",
     heroImageFallback: "./assets/images/space/space-10.jpg",
     filmSrc: "./assets/videos/video-lien-hoa-chay.mp4",
     filmPoster: "./assets/images/posters/video-lien-hoa-chay-poster.webp",
     filmTitle: "Phim Giới Thiệu Toàn Cảnh Nhà Hàng Chay Liên Hoa Hải Dương",
+    orbitalDishes: [
+      {
+        dishId: "com-cuon-ngu-sac",
+        label: "Cơm Cuộn Ngũ Sắc",
+        image: "./assets/images/food/food-08.webp",
+        fallback: "./assets/images/food/food-08.jpg",
+        pos: "center"
+      },
+      {
+        dishId: "lau-truong-tho-dong-trung",
+        label: "Đại Mẹt Nấm Quý",
+        image: "./assets/images/food/food-16.webp",
+        fallback: "./assets/images/food/food-16.jpg",
+        pos: "top"
+      },
+      {
+        dishId: "dau-hu-non-sot-dong-co",
+        label: "Đậu Non Sốt Đông Cô",
+        image: "./assets/images/food/food-11.webp",
+        fallback: "./assets/images/food/food-11.jpg",
+        pos: "right"
+      },
+      {
+        dishId: "goi-ngo-sen",
+        label: "Gỏi Ngó Sen Tươi",
+        image: "./assets/images/food/food-17.webp",
+        fallback: "./assets/images/food/food-17.jpg",
+        pos: "bottom-right"
+      },
+      {
+        dishId: "nam-dui-ga-kho-tieu",
+        label: "Nấm Đông Cô Khía Hoa",
+        image: "./assets/images/food/food-53.webp",
+        fallback: "./assets/images/food/food-53.jpg",
+        pos: "bottom-left"
+      }
+    ],
     metrics: [
       {
-        value: "119.000đ / Người",
-        label: "Buffet Suối Sen 35+ Món Trưa & Tối"
+        num: "35",
+        sup: "+",
+        value: "35+ Món Nóng",
+        label: "Đảo Buffet Suối Sen 119.000đ"
       },
       {
-        value: "39+ Món & 7 Mâm Cỗ",
-        label: "Gọi Món Ký Danh & Cỗ Rằm 500k–1Tr"
+        num: "41",
+        sup: "+",
+        value: "41+ Thực Đơn",
+        label: "Món Ký Danh & Thực Dưỡng"
       },
       {
-        value: "Ninh Củ Quả 8 Giờ",
-        label: "Thuần Thực Vật • Không Phụ Gia Gắt Cổ"
+        num: "08",
+        sup: "giờ",
+        value: "Ninh Củ Quả 8h",
+        label: "Ngọt Thanh Không Mì Chính"
       },
       {
-        value: "Ô Tô Đỗ Tận Cửa",
-        label: "Phòng Tầng 2 Yên Tĩnh • Xuất Hóa Đơn VAT"
+        num: "07",
+        sup: "gói",
+        value: "07 Gói Mâm Cỗ",
+        label: "Cúng Rằm & Tiệc Cưới Trọn Gói"
       }
     ]
   },
@@ -719,16 +764,16 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "bi-ngo-hat-sen-bo-lo",
       category: "rice",
-      name: "Cơm Hạt Sen Hấp Nguyên Trái Bí Ngô Hoàng Kim",
-      price: 95000,
+      name: "Cơm Hoàng Kim Hạt Sen Đút Lò Trái Ớt Chuông",
+      price: 89000,
       badge: "Tuyệt phẩm bàn tiệc",
-      suitability: "Món tâm điểm Mừng thọ & Tiếp khách",
+      suitability: "Món tâm điểm Tiếp khách & Gia đình",
       tasteTags: ["vip-host", "creative-fun", "elder-kids"],
       image: "./assets/images/food/food-50.webp",
       imageFallback: "./assets/images/food/food-50.jpg",
-      ingredients: "Nguyên trái bí ngô Nhật dẻo bùi, gạo tám thơm, hạt sen Huế, nấm đông cô, đậu Hà Lan và hạt điều.",
-      desc: "Nguyên trái bí ngô vàng óng hấp chín mềm ôm trọn phần cơm hạt sen dẻo thơm bên trong — vừa đẹp như một tác phẩm nghệ thuật vừa tròn đầy ý nghĩa phúc lộc.",
-      healthNote: "Thịt bí ngô dẻo ngọt quyện hạt sen bùi giúp bổ tỳ vị, dưỡng trí não và rất dễ ăn cho cả ông bà lẫn các bé."
+      ingredients: "Trái ớt chuông vàng ngọt mọng bỏ lò, gạo tám thơm rang nghệ tươi, hạt sen Huế, nấm đông cô, đậu Hà Lan và hạt điều.",
+      desc: "Trái ớt chuông vàng óng đút lò thơm dịu ôm trọn phần cơm hạt sen hoàng kim dẻo bùi bên trong — sắc vàng rực rỡ sang trọng trên bàn tiệc chay.",
+      healthNote: "Ớt chuông vàng giàu Vitamin C gấp 3 lần cam tươi, quyện hạt sen bùi giúp dưỡng tâm, đẹp da và rất dễ tiêu hóa."
     },
     {
       id: "com-hat-sen-la-sen",
