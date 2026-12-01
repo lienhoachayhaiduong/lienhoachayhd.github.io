@@ -1182,11 +1182,51 @@
     bd.setAttribute("aria-hidden", "true");
   }
 
-  /* ── Thanh tiến trình đọc trang & Nút lên đầu trang ── */
+  /* ── Thanh tiến trình đọc trang, Header dính thu gọn, ScrollSpy báo mục đang xem & Nút lên đầu trang ── */
   function initScrollEnhancements() {
     const bar = $("#readingProgressBar");
     const topBtn = $("#btnScrollTop");
+    const header = $("#topHeader");
+    const sectionIds = [
+      "buffetShowcaseSection",
+      "menuSection",
+      "feastSection",
+      "spaceSection",
+      "wellnessSection",
+      "bookingSection"
+    ];
+    const trackedSections = sectionIds
+      .map((id) => ({ id, el: document.getElementById(id) }))
+      .filter((x) => x.el);
+    let lastActiveId = "";
     let ticking = false;
+
+    const updateActiveNav = (scrollTop) => {
+      const probe = scrollTop + 150;
+      let currentId = "";
+      for (const s of trackedSections) {
+        if (s.el.offsetTop <= probe) {
+          currentId = s.id;
+        }
+      }
+      if (currentId === lastActiveId) return;
+      lastActiveId = currentId;
+
+      $$(".nav-menu .nav-item").forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        a.classList.toggle("active", Boolean(currentId && href === `#${currentId}`));
+      });
+
+      const qNav = $("#mobileQuickNav");
+      $$("#mobileQuickNav .mqn-pill").forEach((pill) => {
+        const on = Boolean(currentId && pill.dataset.sectionLink === currentId);
+        pill.classList.toggle("active", on);
+        if (on && qNav && qNav.scrollWidth > qNav.clientWidth) {
+          const targetLeft = pill.offsetLeft - (qNav.clientWidth - pill.clientWidth) / 2;
+          qNav.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      });
+    };
 
     const update = () => {
       const doc = document.documentElement;
@@ -1194,7 +1234,9 @@
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
       const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
       if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+      if (header) header.classList.toggle("is-scrolled", scrollTop > 44);
       if (topBtn) topBtn.classList.toggle("visible", scrollTop > 520);
+      updateActiveNav(scrollTop);
       ticking = false;
     };
 

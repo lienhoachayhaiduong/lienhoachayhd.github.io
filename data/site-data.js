@@ -263,7 +263,7 @@ window.LIENHOA_SITE_DATA = {
         id: "tier-lunar-buffet",
         badge: "Đại Lễ Ngày Rằm (15/ÂL) & Mùng 1 (01/ÂL)",
         title: "Đại Tiệc Buffet Ngày Sóc Vọng",
-        meaningText: "Thanh Tịnh Thân Tâm • Trọn Lòng Hướng Thiện",
+        meaningText: "Thanh Tịnh Thân Tâm • Hướng Thiện",
         detail: "Thực đơn đại lễ nâng cấp hơn 40 món thượng phẩm đặc sắc (tăng cường Nấm hầu thủ, Thố Mix Sushi & Sashimi chay, Súp dưỡng sinh, Bánh bao nấm hương)."
       },
       {
