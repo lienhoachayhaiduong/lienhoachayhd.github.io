@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261201b">
+  <link rel="stylesheet" href="./css/style.css?v=20261201c">
 
   <!-- Dữ liệu có cấu trúc JSON-LD Restaurant & FAQPage -->
   <script type="application/ld+json">
@@ -784,20 +784,37 @@
               <button type="button" class="lh-btn lh-btn-outline" id="btnCopyAddr">Chép địa chỉ</button>
             </div>
 
-            <!-- Thẻ VietQR ACB chính chủ Gieo duyên thiện nguyện & Đặt cỗ -->
+            <!-- Cụm 02 Mã QR Chính Chủ Liên Hoa Chay: Danh Thiếp Zalo & VietQR ACB (To rõ, quét ngay) -->
             <div class="vietqr-smart-card" id="vietqrSmartCard">
-              <div class="vietqr-mode-tabs">
-                <strong style="color:var(--brand-heading);font-size:0.95rem;">🏦 Tài Khoản Chính Chủ Nhà Hàng</strong>
-                <span class="per-person-badge">Công Ty TNHH Liên Hoa Sinh Thái</span>
+              <div class="vietqr-mode-tabs" style="margin-bottom:0.8rem;">
+                <strong style="color:var(--brand-heading);font-size:0.98rem;">📲 Mã QR Chính Chủ Liên Hoa Chay (Chạm Để Phóng To)</strong>
+                <span class="per-person-badge">Zalo &amp; VietQR ACB</span>
               </div>
-              <div class="vietqr-mini" style="margin-top:0.65rem;">
-                <img id="dynamicVietQrImg" src="./assets/images/qr-acb-lienhoa.jpg" alt="Mã VietQR Ngân hàng ACB Công ty TNHH Liên Hoa Sinh Thái" width="124" height="124" loading="lazy" data-lightbox-src="./assets/images/qr-acb-lienhoa.jpg" data-lightbox-cap="VietQR ACB: 8611338668 — CONG TY TNHH LIEN HOA SINH THAI">
-                <div style="font-size:0.86rem;">
-                  <div>Ngân hàng: <strong>ACB – PGD Thành Đông</strong></div>
-                  <div>Số TK: <strong>8611338668</strong> <button type="button" id="btnCopyStk" style="border:1px solid var(--border-warm);background:#FFF;border-radius:999px;padding:2px 9px;font-size:0.76rem;font-weight:700;cursor:pointer;margin-left:4px;">Chép</button></div>
-                  <div>Chủ TK: <strong>CONG TY TNHH LIEN HOA SINH THAI</strong></div>
-                  <div id="dynamicQrStatusText" style="color:var(--brand-heading);font-weight:600;margin-top:4px;">Dành cho quý khách cần chuyển khoản đặt lễ hoặc gieo duyên thiện nguyện tùy tâm</div>
-                </div>
+
+              <div class="qr-dual-grid">
+                <figure class="qr-dual-card">
+                  <div class="qr-card-head qr-head-zalo">💬 Danh Thiếp Zalo Đặt Bàn</div>
+                  <div class="qr-img-stage" data-lightbox-src="./assets/images/qr-zalo-lienhoa.jpg?v=20261201c" data-lightbox-cap="Danh thiếp Zalo Chính Thức — Liên Hoa Chay (0933.286.133)">
+                    <img src="./assets/images/qr-zalo-lienhoa.jpg?v=20261201c" alt="Mã QR Danh thiếp Zalo Nhà hàng Chay Liên Hoa Hải Dương" width="984" height="1200" loading="lazy">
+                  </div>
+                  <figcaption class="qr-card-meta">
+                    <strong>Liên Hoa Chay (Ms. Thạo)</strong>
+                    <span>Hotline / Zalo: <a href="tel:0933286133" style="color:var(--brand-heading);font-weight:700;">0933.286.133</a></span>
+                    <a href="https://zalo.me/0933286133" target="_blank" rel="noopener noreferrer" class="qr-mini-action">Mở Zalo ngay →</a>
+                  </figcaption>
+                </figure>
+
+                <figure class="qr-dual-card">
+                  <div class="qr-card-head qr-head-acb">🏦 VietQR ACB • Napas 247</div>
+                  <div class="qr-img-stage" data-lightbox-src="./assets/images/qr-acb-lienhoa.jpg?v=20261201c" data-lightbox-cap="VietQR ACB: 8611338668 — CONG TY TNHH LIEN HOA SINH THAI (ACB PGD Thành Đông)">
+                    <img id="dynamicVietQrImg" src="./assets/images/qr-acb-lienhoa.jpg?v=20261201c" alt="Mã VietQR Ngân hàng ACB 8611338668 Công ty TNHH Liên Hoa Sinh Thái" width="802" height="1280" loading="lazy">
+                  </div>
+                  <figcaption class="qr-card-meta">
+                    <strong>CONG TY TNHH LIEN HOA SINH THAI</strong>
+                    <span>ACB – PGD Thành Đông • STK: <strong>8611338668</strong></span>
+                    <button type="button" id="btnCopyStk" class="qr-mini-action">Chép STK 8611338668</button>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </div>
@@ -946,7 +963,7 @@
         </button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
           <button type="button" class="lh-btn lh-btn-outline" id="btnDrawerJumpVietQr" style="width:100%;font-size:0.82rem;padding:0.45rem 0.6rem;">
-            🏦 QR Thiện Chí
+            📲 QR Zalo &amp; ACB
           </button>
           <button type="button" class="lh-btn lh-btn-outline" id="btnDrawerPrintQuote" style="width:100%;font-size:0.82rem;padding:0.45rem 0.6rem;">
             🖨️ In thiệp thực đơn
@@ -967,7 +984,7 @@
   <!-- Thông báo nổi -->
   <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 
-  <script src="./data/site-data.js?v=20261201b" defer></script>
-  <script src="./js/main.js?v=20261201b" defer></script>
+  <script src="./data/site-data.js?v=20261201c" defer></script>
+  <script src="./js/main.js?v=20261201c" defer></script>
 </body>
 </html>
