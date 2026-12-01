@@ -2242,13 +2242,14 @@ summary:focus-visible {
    ========================================================================== */
 .booking-layout {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: clamp(1.5rem, 3.5vw, 2.4rem);
   align-items: start;
 }
 
 .booking-panel,
 .map-panel {
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-warm);
   border-radius: var(--radius-lg);
@@ -2304,9 +2305,17 @@ summary:focus-visible {
 }
 
 .f-group {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+
+.f-group input,
+.f-group select,
+.f-group textarea {
+  width: 100%;
+  max-width: 100%;
 }
 
 .f-group.full {
