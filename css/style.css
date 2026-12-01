@@ -3054,14 +3054,29 @@ summary:focus-visible {
   border-radius: var(--radius-pill);
 }
 
-.dish-price-tag.in-buffet-label {
+.dish-price-tag.in-buffet-label,
+.meaning-pill-tag {
   font-family: var(--font-body);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
   color: var(--brand-heading);
   background: var(--brand-emerald-soft);
-  padding: 0.22rem 0.62rem;
+  border: 1px solid rgba(27, 154, 8, 0.28);
+  padding: 0.22rem 0.65rem;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fav-mini-price {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand-heading);
+  background: var(--brand-emerald-soft);
+  border: 1px solid rgba(27, 154, 8, 0.24);
+  padding: 0.2rem 0.72rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 0.75rem;
 }
 
 .menu-expand-wrap {
@@ -3271,4 +3286,114 @@ summary:focus-visible {
   .feast-modal-media-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* 8. Thanh tiến trình đọc trang, Widget Thông Điệp An Lành & Nút Lên Đầu Trang (>9.5/10 Polish) */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  z-index: 1300;
+  background: linear-gradient(90deg, #4AE257 0%, #FFD984 55%, #1B9A08 100%);
+  box-shadow: 0 0 10px rgba(74, 226, 87, 0.55);
+  transition: width 0.08s linear;
+}
+
+.zen-blessing-pill {
+  margin-top: 1.15rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 217, 132, 0.36);
+  border-left: 4px solid var(--accent-gold-bright);
+  border-radius: 16px;
+  padding: 0.85rem 1.05rem;
+  max-width: 60ch;
+}
+
+.zb-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-bottom: 0.38rem;
+}
+
+.zb-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-gold-bright);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.zb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.zb-btn {
+  border: 1px solid rgba(255, 250, 238, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFAEE;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-zen);
+}
+
+.zb-btn:hover {
+  background: #FFFFFF;
+  color: var(--brand-heading);
+}
+
+.zb-btn-attach {
+  border-color: rgba(74, 226, 87, 0.65);
+  color: #B4FFB9;
+}
+
+.zb-quote {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1rem;
+  color: #FFFAEE;
+  line-height: 1.5;
+  transition: opacity 0.24s ease;
+}
+
+.btn-scroll-top {
+  position: fixed;
+  right: 16px;
+  bottom: 76px;
+  z-index: 935;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(27, 154, 8, 0.92);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.24s var(--ease-zen), transform 0.24s var(--ease-zen), background-color 0.2s ease;
+}
+
+.btn-scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.btn-scroll-top:hover {
+  background: var(--brand-emerald-dark);
+  transform: translateY(-2px);
 }

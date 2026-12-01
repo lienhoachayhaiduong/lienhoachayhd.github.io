@@ -1,12 +1,13 @@
 /**
- * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN ĐỆ NHẤT BUFFET V4
+ * NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG — BỘ ĐIỀU KHIỂN TINH TUYỂN NHÂN VĂN V5
  * ============================================================================
- * - Thuật toán Lịch Âm Việt Nam (GMT+7) tự động đếm ngược tới Rằm & Mùng 1
- * - Chuyển ngữ tức thì 1 chạm: Tiếng Việt (VN) • Tiếng Trung (中文) • Tiếng Anh (EN)
- * - Đảo Buffet Suối Sen 119.000đ tâm điểm số 1 + Chọn nhanh gói 2/4/6/10 vé
- * - Thu gọn thông minh 41 món (9 món tiêu biểu trên di động + Nút bung trọn bộ)
- * - Ngăn kéo Giỏ đặt bàn nổi (Slide-over Cart Drawer) + Mã VietQR ACB động
- * - Đặt bàn 3 kênh chống rớt khách lớn tuổi (Zalo + Tin nhắn SMS điền sẵn + Webhook)
+ * - Không hiển thị giá tiền: Tôn vinh trọn vẹn Thông Điệp Ý Nghĩa & Giá Trị Dưỡng Sinh
+ * - Thuật toán Lịch Âm Việt Nam (GMT+7) tự động nhắc ngày Rằm / Mùng 1 & nhận diện lịch theo ngày
+ * - Widget "Gieo Duyên An Lành" rút câu chúc ngẫu nhiên & gửi kèm khi giữ bàn
+ * - Chuyển ngữ sâu 1 chạm: Tiếng Việt (VN) • Tiếng Trung (中文) • Tiếng Anh (EN)
+ * - Thu gọn thông minh 44 tuyệt phẩm (9 món tiêu biểu ban đầu + Nút bung trọn bộ)
+ * - Ngăn kéo Khay Thực Đơn Chọn Trước + Thiệp In Thực Đơn A4/PDF + Thẻ Đưa Tài Xế 3 ngữ
+ * - Giữ bàn 3 kênh chống rớt đơn (Zalo + Tin nhắn SMS điền sẵn + Webhook)
  * ============================================================================
  */
 
@@ -37,8 +38,8 @@
     return cleaned.replace(/\s+(\S+)$/, "&nbsp;$1");
   };
 
-  const formatMoney = (n, labelFallback = "Có trên Đảo Buffet") =>
-    typeof n === "number" && n > 0 ? n.toLocaleString("vi-VN") + "đ" : labelFallback;
+  const formatMeaning = (item, fallback = "Thưởng chay hoan hỷ") =>
+    cleanNote(item?.meaningTag || item?.meaningText || item?.badge || fallback);
 
   const stripDiacritics = (s = "") =>
     String(s)
@@ -206,10 +207,8 @@
         mode: "lunar-buffet",
         dowLabel,
         lunar,
-        adultPrice: 169000,
-        childPrice: 85000,
         ticketId: "buffet-ram-mung-1",
-        summaryHtml: `🌕 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Đại lễ ${occ}):</strong> Phục vụ <strong>Đại Tiệc Buffet 40+ món</strong> • Người lớn <strong>169.000đ</strong> • Trẻ em (1m–1,3m) <strong>85.000đ</strong> • Dưới 1m <strong>Miễn phí</strong> (Trưa từ 11h00 &amp; Tối từ 18h00).`
+        summaryHtml: `🌕 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Đại lễ ${occ}):</strong> Ngày hội <strong>Đại Tiệc Đảo Buffet Suối Sen 40+ món thượng phẩm</strong> — Thanh tịnh thân tâm, trọn lòng hướng thiện (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
       };
     }
 
@@ -218,10 +217,8 @@
         mode: "regular-buffet",
         dowLabel,
         lunar,
-        adultPrice: 129000,
-        childPrice: 65000,
         ticketId: "buffet-hang-ngay",
-        summaryHtml: `🪷 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Ngày Buffet Suối Sen):</strong> Phục vụ <strong>Buffet 35+ món</strong> • Người lớn <strong>129.000đ</strong> • Trẻ em (1m–1,3m) <strong>65.000đ</strong> • Dưới 1m <strong>Miễn phí</strong> (Trưa từ 11h00 &amp; Tối từ 18h00).`
+        summaryHtml: `🪷 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Ngày Hội Đảo Suối Sen):</strong> Phục vụ <strong>Đảo Buffet Chay 35+ món tươi nóng &amp; Quầy Chè 9 vị</strong> — Gieo duyên an lành cùng gia đình (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
       };
     }
 
@@ -229,10 +226,8 @@
       mode: "alacarte",
       dowLabel,
       lunar,
-      adultPrice: 129000,
-      childPrice: 65000,
-      ticketId: "buffet-hang-ngay",
-      summaryHtml: `🍲 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch):</strong> Phục vụ <strong>Menu Gọi Món Nóng, Lẩu Chay Ninh 8 Giờ (từ 229k) &amp; Đặt Mâm Cỗ / Tiệc Đoàn</strong>. <em>(Đảo Buffet mở vào Thứ 4, Thứ 7, Chủ Nhật: 129k &amp; Rằm/Mùng 1: 169k)</em>.`
+      ticketId: "buffet-doan-hoi-nghi",
+      summaryHtml: `🍲 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Ngày Bàn Cơm Thư Thái):</strong> Phục vụ <strong>Thực đơn Gọi món nóng tại bàn, Lẩu chay ninh củ quả 8 giờ &amp; Đặt mâm cỗ / tiệc đoàn</strong> <em>(Đảo Buffet mở hội vào Thứ 4, Thứ 7, Chủ Nhật &amp; Rằm, Mùng 1)</em>.`
     };
   }
 
@@ -247,12 +242,12 @@
       let msg = "";
       if (info.mode === "lunar-buffet") {
         const occasion = lunar.day === 1 ? "Mùng 1 đầu tháng" : "Ngày Rằm tháng " + lunar.month;
-        msg = `🌕 <strong>Hôm nay ${occasion} Âm lịch!</strong> Đại Tiệc Buffet 40+ món: Người lớn <strong>169.000đ</strong> • Trẻ em (1m–1,3m) <strong>85.000đ</strong> • Dưới 1m <strong>Miễn phí</strong>!`;
+        msg = `🌕 <strong>Hôm nay đại lễ ${occasion} Âm lịch!</strong> Đảo Buffet Suối Sen hân hoan đón khách với 40+ món chay thanh tịnh — Chúc quý khách một ngày thật nhiều bình an!`;
       } else if (info.mode === "regular-buffet") {
-        msg = `🪷 <strong>Hôm nay ${info.dowLabel} (${lunar.day}/${lunar.month} ÂL) có Đảo Buffet 35+ món!</strong> Người lớn <strong>129.000đ</strong> • Trẻ em (1m–1,3m) <strong>65.000đ</strong> • Dưới 1m <strong>Miễn phí</strong>.`;
+        msg = `🪷 <strong>Hôm nay ${info.dowLabel} (${lunar.day}/${lunar.month} ÂL) mở hội Đảo Buffet Suối Sen 35+ món!</strong> “Đi nhẹ – Nói khẽ – Cười duyên • Ăn bao nhiêu – Lấy bấy nhiêu”.`;
       } else if (lunar.day < 15) {
         const left = 15 - lunar.day;
-        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${left} ngày tới Rằm): Phục vụ <strong>Gọi món, Lẩu chay &amp; Đặt cỗ</strong> • Buffet mở <strong>T4, T7, CN (129k)</strong> &amp; <strong>Rằm/M1 (169k)</strong>.`;
+        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${left} ngày tới Rằm tháng ${lunar.month}): Thưởng thức <strong>Lẩu củ quả 8 giờ &amp; Đặt sớm Mâm cỗ cúng Rằm</strong> giao nóng đúng giờ.`;
       } else {
         let daysToNextM1 = 1;
         for (let step = 1; step <= 16; step++) {
@@ -263,11 +258,11 @@
             break;
           }
         }
-        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${daysToNextM1} ngày tới Mùng 1): Phục vụ <strong>Gọi món, Lẩu chay &amp; Đặt cỗ</strong> • Buffet mở <strong>T4, T7, CN (129k)</strong> &amp; <strong>Rằm/M1 (169k)</strong>.`;
+        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${daysToNextM1} ngày tới Mùng 1): Phục vụ <strong>Gọi món, Lẩu chay &amp; Đặt cỗ</strong> • Đảo Buffet đón khách mỗi <strong>T4, T7, CN &amp; Rằm/M1</strong>.`;
       }
       el.innerHTML = msg;
     } catch {
-      /* Giữ nguyên dòng mặc định nếu thiết bị lỗi ngày giờ */
+      /* Giữ nguyên dòng mặc định */
     }
   }
 
@@ -283,9 +278,9 @@
     noticeEl.classList.toggle("is-lunar-feast", info.mode === "lunar-buffet");
   }
 
-  /* ── Trạng thái cỡ chữ A-/A+, Ngôn ngữ, Giỏ món & Mở rộng thực đơn ── */
+  /* ── Trạng thái cỡ chữ A-/A+, Ngôn ngữ, Khay thực đơn, Lời chúc & Mở rộng ── */
   const FONT_KEY = "lh_pro_font_idx";
-  const CART_KEY = "lh_pro_cart_v1";
+  const CART_KEY = "lh_pro_cart_v2";
   const LANG_KEY = "lh_pro_lang_v1";
   const SCALES = [0.94, 1, 1.12, 1.22];
   const COLLAPSED_MENU_LIMIT = 9;
@@ -317,7 +312,19 @@
   let activeTaste = "all";
   let searchQuery = "";
   let isMenuExpanded = false;
-  let qrMode = "deposit30"; // "deposit30" | "full100"
+  let blessingIdx = 0;
+
+  function renderZenBlessing(step = 0) {
+    const list = DATA.zenBlessings || [];
+    const el = $("#zenBlessingText");
+    if (!el || list.length === 0) return;
+    blessingIdx = (blessingIdx + step + list.length) % list.length;
+    el.style.opacity = "0";
+    setTimeout(() => {
+      el.textContent = list[blessingIdx];
+      el.style.opacity = "1";
+    }, step === 0 ? 0 : 120);
+  }
 
   function applyFontScale(idx, notifyUser = false) {
     fontIdx = Math.max(0, Math.min(SCALES.length - 1, idx));
@@ -354,12 +361,12 @@
       }
     });
     if (notify) {
-      const names = { vi: "Tiếng Việt", zh: "中文（素食自助菜单）", en: "English" };
+      const names = { vi: "Tiếng Việt", zh: "中文（素食静心菜单）", en: "English" };
       toast(`Ngôn ngữ: ${names[lang] || lang}`);
     }
   }
 
-  /* ── Quản lý Giỏ món đồng bộ: Form Đặt bàn + Ngăn kéo nổi + Mã VietQR ACB động ── */
+  /* ── Quản lý Khay Thực Đơn Chọn Trước (Không dùng giá tiền, hiển thị Thông Điệp Ý Nghĩa) ── */
   function getAllOrderable() {
     const dishes = DATA.menu || [];
     const feasts = (DATA.feastAndWedding?.packages || []).map((p) => ({
@@ -372,7 +379,7 @@
   function getCartEntries() {
     const map = new Map(getAllOrderable().map((x) => [x.id, x]));
     return Object.entries(cart)
-      .filter(([id, qty]) => qty > 0 && map.has(id) && map.get(id).price > 0)
+      .filter(([id, qty]) => qty > 0 && map.has(id))
       .map(([id, qty]) => ({ item: map.get(id), qty }));
   }
 
@@ -383,52 +390,14 @@
       /* ignore */
     }
     renderCartSync();
-    updateDynamicVietQr();
-  }
-
-  function addBuffetTickets(qty = 1, openDrawer = false, ticketId = "buffet-hang-ngay") {
-    cart[ticketId] = (cart[ticketId] || 0) + qty;
-    saveCart();
-    const found = getAllOrderable().find((x) => x.id === ticketId);
-    const label = found ? `${found.name} (${formatMoney(found.price)}/vé)` : "vé Buffet Suối Sen";
-    toast(`Đã thêm ${qty} ${label} vào giỏ!`);
-    if (openDrawer) openCartDrawer();
   }
 
   function addToCart(id, scrollBooking = false) {
     const found = getAllOrderable().find((x) => x.id === id);
     if (!found) return;
-
-    // Nếu khách bấm chọn một món thuộc quầy Buffet (price = 0) -> tự thêm vé Buffet phù hợp & ghi chú món yêu thích!
-    if (!found.price || found.price <= 0) {
-      let targetTicket = "buffet-hang-ngay";
-      const dateInput = $("#bookDate");
-      if (dateInput?.value) {
-        const parts = dateInput.value.split("-").map((x) => parseInt(x, 10));
-        if (parts.length === 3 && !parts.some(Number.isNaN)) {
-          const info = getScheduleForDate(new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0));
-          targetTicket = info.ticketId;
-        }
-      }
-      if (!cart[targetTicket]) {
-        cart[targetTicket] = 2;
-      }
-      const noteEl = $("#bookNote");
-      if (noteEl && !noteEl.value.includes(found.name)) {
-        const cur = noteEl.value.trim();
-        noteEl.value = cur ? `${cur}; Quan tâm món: ${found.name}` : `Quan tâm món: ${found.name}`;
-      }
-      saveCart();
-      toast(`Món "${found.name}" có trên Đảo Buffet — Đã chuẩn bị vé Buffet trong giỏ!`);
-      if (scrollBooking) {
-        $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-      return;
-    }
-
     cart[id] = (cart[id] || 0) + 1;
     saveCart();
-    toast(`Đã thêm "${found.name}" vào giỏ đặt bàn!`);
+    toast(`Đã thêm "${found.name}" (${formatMeaning(found)}) vào Khay thực đơn!`);
     if (scrollBooking) {
       $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -448,7 +417,7 @@
         <div class="cart-item-line">
           <div>
             <strong>${esc(item.name)}</strong>
-            <div style="font-size:0.8rem;color:var(--text-sub);">${formatMoney(item.price)} × ${qty} = ${formatMoney(item.price * qty)}</div>
+            <div style="font-size:0.8rem;color:var(--brand-heading);font-weight:600;">🪷 ${esc(formatMeaning(item))} • Số lượng chọn: ${qty}</div>
           </div>
           <div class="qty-stepper">
             <button type="button" class="btn-step-qty" data-step-id="${esc(item.id)}" data-delta="-1" aria-label="Giảm ${esc(item.name)}">−</button>
@@ -461,20 +430,13 @@
       .join("");
   }
 
-  function estimateGuestHeadcount() {
-    const gVal = $("#bookGuests")?.value || "";
-    const m = gVal.match(/(\d+)/);
-    return m ? Math.max(1, parseInt(m[1], 10)) : 4;
-  }
-
   function renderCartSync() {
     const entries = getCartEntries();
     const count = entries.reduce((s, e) => s + e.qty, 0);
-    const total = entries.reduce((s, e) => s + e.item.price * e.qty, 0);
 
     if ($("#headerCartCount")) $("#headerCartCount").textContent = String(count);
     if ($("#bookingCartCount")) $("#bookingCartCount").textContent = String(count);
-    if ($("#cartDrawerTotalValue")) $("#cartDrawerTotalValue").textContent = formatMoney(total, "0đ");
+    if ($("#cartDrawerTotalValue")) $("#cartDrawerTotalValue").textContent = `${count} mục (${entries.length} món)`;
 
     const listEl = $("#bookingCartItems");
     const drawerEl = $("#cartDrawerItems");
@@ -484,12 +446,12 @@
     const drawerPerPersonEl = $("#drawerPerPersonText");
 
     if (entries.length === 0) {
-      const emptyHtml = `<p style="font-size:0.9rem;color:var(--text-sub);margin-top:0.4rem;">Chưa chọn trước vé/món (Quý khách có thể điền thông tin giữ bàn ngay hoặc bấm <em>“+ Vé NL 129k”</em>).</p>`;
+      const emptyHtml = `<p style="font-size:0.9rem;color:var(--text-sub);margin-top:0.4rem;">Chưa chọn trước món nào (Quý khách có thể điền thông tin giữ bàn ngay hoặc chạm <em>“+ Chọn món”</em> trong thực đơn).</p>`;
       if (listEl) listEl.innerHTML = emptyHtml;
       if (drawerEl) {
         drawerEl.innerHTML = `<div style="text-align:center;padding:2rem 0.75rem;color:var(--text-sub);">
           <div style="font-size:2rem;margin-bottom:0.4rem;">🪷</div>
-          <p>Giỏ đang trống. Bấm <strong>“+ NL 129k”</strong> hoặc <strong>“+ Trẻ em 65k”</strong> ở trên để chọn nhanh vé Buffet Suối Sen!</p>
+          <p>Khay thực đơn đang trống. Bấm chọn suất Buffet hoặc món yêu thích để nhà hàng chuẩn bị chu đáo nhất cho đoàn mình!</p>
         </div>`;
       }
       if (totalRow) totalRow.hidden = true;
@@ -499,53 +461,16 @@
       return;
     }
 
-    const headcount = estimateGuestHeadcount();
-    const avgPerPerson = Math.round(total / Math.max(1, headcount));
-    const perPersonTxt = `≈ ${formatMoney(avgPerPerson)} / người (${headcount} khách)`;
-    if (perPersonEl) perPersonEl.textContent = perPersonTxt;
-    if (drawerPerPersonEl) drawerPerPersonEl.textContent = perPersonTxt;
+    const badgeTxt = `${entries.length} món / ${count} phần đã chọn`;
+    if (perPersonEl) perPersonEl.textContent = badgeTxt;
+    if (drawerPerPersonEl) drawerPerPersonEl.textContent = "🪷 Bếp Liên Hoa chuẩn bị tươi mới & giữ bàn chu toàn";
 
     if (clearBtn) clearBtn.hidden = false;
-    if (totalRow) {
-      totalRow.hidden = false;
-      if ($("#bookingCartTotalValue")) $("#bookingCartTotalValue").textContent = formatMoney(total, "0đ");
-    }
+    if (totalRow) totalRow.hidden = false;
 
     const html = buildCartLineHtml(entries);
     if (listEl) listEl.innerHTML = html;
     if (drawerEl) drawerEl.innerHTML = html;
-  }
-
-  /* ── Tự động sinh mã VietQR ACB điền sẵn số tiền cọc / thanh toán ── */
-  function updateDynamicVietQr() {
-    const imgEl = $("#dynamicVietQrImg");
-    const statusEl = $("#dynamicQrStatusText");
-    if (!imgEl || !statusEl) return;
-
-    const entries = getCartEntries();
-    const total = entries.reduce((s, e) => s + e.item.price * e.qty, 0);
-    if (total <= 0) {
-      imgEl.src = DATA.brand.payment.qrImage;
-      statusEl.textContent = "Quét mã chuyển khoản nhanh (Hỗ trợ hóa đơn VAT)";
-      return;
-    }
-
-    const amount = qrMode === "deposit30" ? Math.round((total * 0.3) / 1000) * 1000 : total;
-    const rawPhone = ($("#bookPhone")?.value || "").replace(/\D/g, "");
-    const rawName = stripDiacritics($("#bookName")?.value || "Khach")
-      .replace(/[^a-z0-9 ]/gi, "")
-      .trim()
-      .slice(0, 14);
-    const memo = `LIENHOA ${rawPhone || rawName}`.trim();
-    const accName = encodeURIComponent(DATA.brand.payment.accountHolder);
-    const dynamicUrl = `https://img.vietqr.io/image/ACB-${DATA.brand.payment.accountNumber}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${accName}`;
-
-    imgEl.src = dynamicUrl;
-    imgEl.setAttribute("data-lightbox-src", dynamicUrl);
-    statusEl.textContent =
-      qrMode === "deposit30"
-        ? `Mã QR đã điền sẵn cọc 30%: ${formatMoney(amount)}`
-        : `Mã QR đã điền sẵn 100%: ${formatMoney(amount)}`;
   }
 
   function openCartDrawer() {
@@ -562,7 +487,7 @@
     bd.setAttribute("aria-hidden", "true");
   }
 
-  /* ── Render Hero, Dải món di động, 4 Hành Trình & Đảo Buffet 3 Hạng Vé ── */
+  /* ── Render Hero, Dải món di động, 4 Hành Trình & Đảo Buffet ── */
   function renderHeroAndJourneys() {
     const metricsBar = $("#heroMetricsBar");
     if (metricsBar && Array.isArray(DATA.hero?.metrics)) {
@@ -590,8 +515,8 @@
           ${top4.map((d) => `<img src="${esc(d.image)}" alt="${esc(d.label)}" width="46" height="46" ${fallbackAttr(d.fallback)}>`).join("")}
         </div>
         <div class="hma-info">
-          <strong>129.000đ (T4, T7, CN) • Trẻ em 65k</strong>
-          <span>Rằm &amp; Mùng 1: 169k • Bé dưới 1m Miễn phí</span>
+          <strong>Đảo Buffet Suối Sen 35+ Món Tươi Nóng</strong>
+          <span>Thứ 4, 7, CN &amp; Rằm, Mùng 1 • Đi nhẹ – Nói khẽ – Cười duyên</span>
         </div>
       `;
     }
@@ -633,10 +558,17 @@
 
     const bf = DATA.buffetShowcase;
     if (bf) {
-      if ($("#buffetPriceAdult")) $("#buffetPriceAdult").textContent = bf.priceAdult;
-      if ($("#buffetPriceNote")) $("#buffetPriceNote").textContent = bf.priceNote;
+      if ($("#buffetSpiritBannerTitle") && bf.spiritBannerTitle) {
+        $("#buffetSpiritBannerTitle").textContent = bf.spiritBannerTitle;
+      }
+      if ($("#buffetSpiritBannerPill") && bf.spiritBannerPill) {
+        $("#buffetSpiritBannerPill").textContent = bf.spiritBannerPill;
+      }
+      if ($("#buffetSpiritNote") && bf.spiritNote) {
+        $("#buffetSpiritNote").textContent = bf.spiritNote;
+      }
       if ($("#buffetRotationNote") && bf.rotationNote) {
-        $("#buffetRotationNote").innerHTML = `🔄 <strong>Lịch đổi món tươi mỗi ngày:</strong> ${esc(bf.rotationNote)}`;
+        $("#buffetRotationNote").innerHTML = `🪷 <strong>Tâm huyết bếp Liên Hoa:</strong> ${esc(bf.rotationNote)}`;
       }
 
       const tiersGrid = $("#buffetTicketTiersGrid");
@@ -647,7 +579,7 @@
             <article class="buffet-tier-card">
               <span class="buffet-tier-badge">${esc(t.badge)}</span>
               <h3 class="balance-text">${balanceVi(t.title)}</h3>
-              <strong class="buffet-tier-price">${esc(t.priceText)}</strong>
+              <strong class="buffet-tier-price">✨ ${esc(t.meaningText || t.priceText || "Ăn An Lành – Sống Hạnh Phúc")}</strong>
               <p>${esc(t.detail)}</p>
             </article>
           `
@@ -741,7 +673,7 @@
               <h3 class="balance-text" style="font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--brand-heading);margin-bottom:0.75rem;">${balanceVi(r.title)}</h3>
               <p style="color:var(--text-sub);margin-bottom:1.25rem;">${esc(cleanNote(r.text))}</p>
               <a href="#buffetShowcaseSection" class="lh-btn lh-btn-pill-groove">
-                <span>Trải nghiệm Đảo Buffet 129k</span>
+                <span>Khám phá Đảo Buffet Suối Sen</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -778,7 +710,7 @@
                 <h3 class="balance-text">${balanceVi(z.name)}</h3>
                 <p>${esc(cleanNote(z.desc))}</p>
                 <button type="button" class="btn-zone-white" data-choose-zone="${esc(cleanNote(z.name))}">
-                  📍 Đặt khu vực này →
+                  📍 Giữ bàn khu vực này →
                 </button>
               </div>
             </article>
@@ -788,7 +720,7 @@
     }
   }
 
-  /* ── Render Đĩa Tròn Vòng Cọ Xanh, Bộ lọc Khẩu vị & Thực đơn 41 món (Thu gọn thông minh) ── */
+  /* ── Render Tứ Tuyệt Vòng Cọ Xanh, Bộ lọc Khẩu vị & Thực đơn 44 món ── */
   function renderFavoritesAndTabs() {
     const favGrid = $("#favoritesGrid");
     if (favGrid && DATA.favoriteDishIds) {
@@ -798,7 +730,7 @@
 
       favGrid.innerHTML = favItems
         .map((m) => {
-          const pTxt = m.price > 0 ? formatMoney(m.price) : m.priceLabel || "Có trên Đảo Buffet";
+          const msgTxt = formatMeaning(m);
           return `
             <article class="fav-mini-card">
               <div class="fav-ring-frame" data-quick-view="${esc(m.id)}">
@@ -806,9 +738,9 @@
               </div>
               <div class="fav-mini-body">
                 <h4 class="balance-text">${balanceVi(m.name)}</h4>
-                <div class="fav-mini-price">${esc(pTxt)}</div>
+                <div class="fav-mini-price">✨ ${esc(msgTxt)}</div>
                 <button type="button" class="lh-btn lh-btn-primary" style="margin-top:auto;width:100%;padding:0.5rem 0.85rem;" data-add-cart="${esc(m.id)}">
-                  <span>${m.price > 0 ? "+ Chọn món" : "+ Đặt Buffet"}</span>
+                  <span>+ Chọn vào khay</span>
                   <span class="btn-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
@@ -873,7 +805,7 @@
       if (activeCat !== "all" && m.category !== activeCat) return false;
       if (activeTaste !== "all" && !(m.tasteTags || []).includes(activeTaste)) return false;
       if (!qRaw) return true;
-      const fullText = `${m.name} ${m.desc} ${m.ingredients || ""} ${m.healthNote} ${m.suitability || ""} ${m.badge || ""}`;
+      const fullText = `${m.name} ${m.meaningTag || ""} ${m.desc} ${m.ingredients || ""} ${m.healthNote} ${m.suitability || ""} ${m.badge || ""}`;
       return (
         fullText.toLowerCase().includes(qRaw) ||
         stripDiacritics(fullText).includes(qNorm)
@@ -888,7 +820,6 @@
     }
     if (empty) empty.hidden = true;
 
-    // Thu gọn thông minh khi đang xem "Tất cả món" và không lọc/tìm kiếm
     const canCollapse = activeCat === "all" && activeTaste === "all" && !qRaw && fullFiltered.length > COLLAPSED_MENU_LIMIT;
     const visibleList = canCollapse && !isMenuExpanded ? fullFiltered.slice(0, COLLAPSED_MENU_LIMIT) : fullFiltered;
 
@@ -898,7 +829,7 @@
         const hiddenCnt = fullFiltered.length - COLLAPSED_MENU_LIMIT;
         expandTxt.textContent = isMenuExpanded
           ? "Thu gọn danh sách thực đơn ↑"
-          : `Xem trọn bộ ${fullFiltered.length} món trên Đảo Buffet & Thực đơn (+${hiddenCnt} món) ↓`;
+          : `Xem trọn bộ ${fullFiltered.length} tuyệt phẩm (+${hiddenCnt} món) ↓`;
       } else {
         expandWrap.hidden = true;
       }
@@ -906,12 +837,9 @@
 
     grid.innerHTML = visibleList
       .map((m) => {
-        const hasPrice = m.price > 0;
         const isTicket = m.category === "buffet";
-        const priceDisplay = hasPrice
-          ? `<span class="dish-price-tag">${formatMoney(m.price)}</span>`
-          : `<span class="dish-price-tag in-buffet-label">${esc(m.priceLabel || "Có trên Đảo Buffet")}</span>`;
-        const btnLabel = hasPrice ? (isTicket ? "+ Chọn vé" : "+ Chọn món") : "+ Đặt Buffet";
+        const msgTxt = formatMeaning(m);
+        const btnLabel = isTicket ? "+ Chọn trải nghiệm" : "+ Chọn món";
         return `
           <article class="lh-dish-card">
             <div class="dish-img-box" data-quick-view="${esc(m.id)}">
@@ -923,7 +851,7 @@
               ${m.suitability ? `<span class="dish-suitability-tag">${esc(m.suitability)}</span>` : ""}
               <div class="dish-top-row">
                 <h3 class="balance-text">${balanceVi(m.name)}</h3>
-                ${priceDisplay}
+                <span class="meaning-pill-tag">✨ ${esc(msgTxt)}</span>
               </div>
               <p class="dish-desc-txt">${esc(cleanNote(m.desc))}</p>
               <p class="dish-health-txt">🌿 ${esc(cleanNote(m.healthNote))}</p>
@@ -943,7 +871,7 @@
       .join("");
   }
 
-  /* ── Render Tiệc cưới & 7 Mâm cỗ chi tiết, Căn bếp, Reels, Cẩm nang & FAQ ── */
+  /* ── Render Tiệc cưới & 8 Mâm cỗ chi tiết, Căn bếp, Reels, Cẩm nang & FAQ ── */
   function renderFeastsFounderAndWellness() {
     const fw = DATA.feastAndWedding;
     if (fw) {
@@ -989,7 +917,7 @@
                   </div>
                   <div class="dish-top-row">
                     <h3 class="balance-text">${balanceVi(pkg.name)}</h3>
-                    <span class="dish-price-tag">${formatMoney(pkg.price)}</span>
+                    <span class="meaning-pill-tag">✨ ${esc(formatMeaning(pkg))}</span>
                   </div>
                   <p class="dish-desc-txt">${esc(cleanNote(pkg.desc))}</p>
                   ${
@@ -1005,7 +933,7 @@
                       Xem thực đơn
                     </button>
                     <button type="button" class="lh-btn lh-btn-primary" style="padding-inline:0.6rem;" data-select-feast="${esc(pkg.id)}">
-                      <span>+ Chọn cỗ</span>
+                      <span>+ Chọn mâm cỗ</span>
                       <span class="btn-arrow" aria-hidden="true">→</span>
                     </button>
                   </div>
@@ -1141,17 +1069,14 @@
     `);
   }
 
-  function printQuoteAndMenu() {
+  function printBlessedMenuCard() {
     const entries = getCartEntries();
-    const total = entries.reduce((s, e) => s + e.item.price * e.qty, 0);
-    const vat8 = Math.round(total * 0.08);
-    const totalWithVat = total + vat8;
-    const headcount = estimateGuestHeadcount();
-    const name = $("#bookName")?.value.trim() || "Quý khách / Quý cơ quan";
+    const blessing = (DATA.zenBlessings || [])[blessingIdx] || "“Ăn An Lành – Sống Hạnh Phúc.”";
+    const name = $("#bookName")?.value.trim() || "Quý khách & Gia đình";
     const phone = $("#bookPhone")?.value.trim() || "";
     const d = $("#bookDate")?.value || "";
     const t = $("#bookTime")?.value || "11:30";
-    const guests = $("#bookGuests")?.value || `${headcount} khách`;
+    const guests = $("#bookGuests")?.value || "Gia đình sum vầy";
     const zone = $("#bookZone")?.value || "Sảnh Tầng 1 / Phòng Trà Tầng 2";
 
     const rowsHtml =
@@ -1160,85 +1085,81 @@
             .map(
               ({ item, qty }, idx) => `
               <tr>
-                <td style="padding:8px;border:1px solid #ccc;text-align:center;">${idx + 1}</td>
-                <td style="padding:8px;border:1px solid #ccc;">
-                  <strong>${esc(item.name)}</strong>
+                <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">${idx + 1}</td>
+                <td style="padding:9px;border:1px solid #cce2c9;">
+                  <strong style="color:#145A1B;">${esc(item.name)}</strong>
+                  ${
+                    item.healthNote
+                      ? `<div style="font-size:12px;color:#3d533f;margin-top:3px;">🌿 ${esc(item.healthNote)}</div>`
+                      : ""
+                  }
                   ${
                     Array.isArray(item.sampleDishes)
                       ? `<div style="font-size:12px;color:#444;margin-top:4px;">${item.sampleDishes.map(esc).join(" • ")}</div>`
                       : ""
                   }
                 </td>
-                <td style="padding:8px;border:1px solid #ccc;text-align:center;">${qty}</td>
-                <td style="padding:8px;border:1px solid #ccc;text-align:right;">${formatMoney(item.price)}</td>
-                <td style="padding:8px;border:1px solid #ccc;text-align:right;"><strong>${formatMoney(item.price * qty)}</strong></td>
+                <td style="padding:9px;border:1px solid #cce2c9;text-align:center;font-weight:bold;">${qty}</td>
+                <td style="padding:9px;border:1px solid #cce2c9;color:#145A1B;font-weight:600;">✨ ${esc(formatMeaning(item))}</td>
               </tr>`
             )
             .join("")
         : `
           <tr>
-            <td style="padding:8px;border:1px solid #ccc;text-align:center;">1</td>
-            <td style="padding:8px;border:1px solid #ccc;">Vé Buffet Thứ 4, Thứ 7 &amp; Chủ Nhật (Người lớn / Trẻ em 1m–1,3m)</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:center;">—</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:right;">129.000đ / 65.000đ</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:right;">Theo số khách thực tế</td>
+            <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">1</td>
+            <td style="padding:9px;border:1px solid #cce2c9;"><strong>Đảo Buffet Suối Sen Khói Sương (35–40+ Món Chay Tươi Nóng)</strong><br><span style="font-size:12px;color:#444;">Phục vụ Thứ 4, Thứ 7, Chủ Nhật &amp; Đại lễ Ngày Rằm, Mùng 1 Âm lịch</span></td>
+            <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">—</td>
+            <td style="padding:9px;border:1px solid #cce2c9;color:#145A1B;font-weight:600;">✨ Ăn Bao Nhiêu – Lấy Bấy Nhiêu</td>
           </tr>
           <tr>
-            <td style="padding:8px;border:1px solid #ccc;text-align:center;">2</td>
-            <td style="padding:8px;border:1px solid #ccc;">Vé Đại Tiệc Buffet Ngày Rằm &amp; Mùng 1 (Người lớn / Trẻ em 1m–1,3m)</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:center;">—</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:right;">169.000đ / 85.000đ</td>
-            <td style="padding:8px;border:1px solid #ccc;text-align:right;">Trẻ dưới 1m Miễn phí</td>
+            <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">2</td>
+            <td style="padding:9px;border:1px solid #cce2c9;"><strong>08 Thực Đơn Mâm Cỗ Chay Gia Tiên &amp; Lẩu Củ Quả Ninh 8 Giờ</strong><br><span style="font-size:12px;color:#444;">Hỗ trợ nấu riêng Không Ngũ Vị Tân theo tâm nguyện</span></td>
+            <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">—</td>
+            <td style="padding:9px;border:1px solid #cce2c9;color:#145A1B;font-weight:600;">✨ Trọn Vẹn Hiếu Kính</td>
           </tr>`;
 
     const win = window.open("", "_blank", "width=880,height=720");
     if (!win) {
-      toast("Vui lòng cho phép mở cửa sổ để in báo giá / thực đơn.");
+      toast("Vui lòng cho phép mở cửa sổ để in Thiệp Thực Đơn.");
       return;
     }
     win.document.write(`<!DOCTYPE html>
-      <html lang="vi"><head><meta charset="UTF-8"><title>Báo Giá & Thực Đơn — Nhà Hàng Chay Liên Hoa Hải Dương</title></head>
-      <body style="font-family:Arial,sans-serif;padding:28px;color:#182019;line-height:1.5;max-width:820px;margin:0 auto;">
+      <html lang="vi"><head><meta charset="UTF-8"><title>Thiệp Thực Đơn Chay — Nhà Hàng Chay Liên Hoa Hải Dương</title></head>
+      <body style="font-family:Arial,sans-serif;padding:28px;color:#182019;line-height:1.55;max-width:820px;margin:0 auto;border:3px double #1B9A08;border-radius:14px;">
         <div style="border-bottom:2px solid #1B9A08;padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;">
           <div>
-            <h2 style="margin:0;color:#145A1B;">NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG</h2>
-            <div style="font-size:13px;">CÔNG TY TNHH LIÊN HOA SINH THÁI • Lô 94.7 Đường Trường Chinh, P. Tứ Minh, TP. Hải Dương</div>
-            <div style="font-size:13px;">Hotline / Zalo: <strong>0933.286.133</strong> (Ms. Thạo) – 090.418.4986 • Web: https://lienhoachayhaiduong.vn</div>
+            <h2 style="margin:0;color:#145A1B;">🪷 NHÀ HÀNG CHAY LIÊN HOA HẢI DƯƠNG</h2>
+            <div style="font-size:13px;">Ăn An Lành – Sống Hạnh Phúc • Lô 94.7 Đường Trường Chinh, P. Tứ Minh, TP. Hải Dương</div>
+            <div style="font-size:13px;">Hotline / Zalo: <strong>0933.286.133</strong> (Ms. Thạo) – 090.418.4986 • https://lienhoachayhaiduong.vn</div>
           </div>
-          <button onclick="window.print()" style="background:#1B9A08;color:#fff;border:none;padding:8px 16px;border-radius:99px;font-weight:bold;cursor:pointer;">🖨️ In / Lưu PDF</button>
+          <button onclick="window.print()" style="background:#1B9A08;color:#fff;border:none;padding:8px 16px;border-radius:99px;font-weight:bold;cursor:pointer;">🖨️ In / Lưu Thiệp</button>
         </div>
-        <h3 style="margin:0 0 10px;color:#145A1B;">PHIẾU TẠM TÍNH ĐẶT BÀN / MÂM CỖ &amp; BÁO GIÁ ĐOÀN</h3>
-        <div style="background:#F7FAF5;padding:12px;border-radius:8px;border:1px solid #CFE5CA;font-size:13.5px;margin-bottom:16px;">
-          <div><strong>Khách hàng / Đơn vị:</strong> ${esc(name)} ${phone ? `(${esc(phone)})` : ""}</div>
-          <div><strong>Thời gian dự kiến:</strong> ${esc(t)} ngày ${esc(d)} • <strong>Quy mô:</strong> ${esc(guests)} • <strong>Khu vực:</strong> ${esc(zone)}</div>
+        <h3 style="margin:0 0 8px;color:#145A1B;">THIỆP THỰC ĐƠN THƯỞNG CHAY &amp; THÔNG ĐIỆP AN LÀNH</h3>
+        <div style="background:#FCF9F2;border-left:4px solid #D4941C;padding:10px 14px;font-style:italic;color:#145A1B;margin-bottom:14px;">
+          ${esc(blessing)}
+        </div>
+        <div style="background:#F3F9F2;padding:12px;border-radius:8px;border:1px solid #CFE5CA;font-size:13.5px;margin-bottom:16px;">
+          <div><strong>Quý khách / Gia chủ:</strong> ${esc(name)} ${phone ? `(${esc(phone)})` : ""}</div>
+          <div><strong>Thời gian dự kiến:</strong> ${esc(t)} ngày ${esc(d)} • <strong>Quy mô:</strong> ${esc(guests)} • <strong>Không gian:</strong> ${esc(zone)}</div>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px;">
           <thead>
-            <tr style="background:#EAF6E6;color:#145A1B;">
-              <th style="padding:8px;border:1px solid #ccc;">STT</th>
-              <th style="padding:8px;border:1px solid #ccc;text-align:left;">Hạng mục Vé Buffet / Món ăn / Gói Mâm cỗ</th>
-              <th style="padding:8px;border:1px solid #ccc;">SL</th>
-              <th style="padding:8px;border:1px solid #ccc;text-align:right;">Đơn giá</th>
-              <th style="padding:8px;border:1px solid #ccc;text-align:right;">Thành tiền</th>
+            <tr style="background:#E7F6E5;color:#145A1B;">
+              <th style="padding:9px;border:1px solid #cce2c9;">STT</th>
+              <th style="padding:9px;border:1px solid #cce2c9;text-align:left;">Món ăn / Thực đơn đã chọn</th>
+              <th style="padding:9px;border:1px solid #cce2c9;">SL</th>
+              <th style="padding:9px;border:1px solid #cce2c9;text-align:left;">Thông điệp ý nghĩa</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
-        ${
-          total > 0
-            ? `<div style="text-align:right;font-size:14px;margin-bottom:16px;">
-                <div>Tổng cộng trước thuế: <strong>${formatMoney(total)}</strong> (Bình quân ≈ ${formatMoney(Math.round(total / Math.max(1, headcount)))}/khách)</div>
-                <div>Thuế GTGT (VAT 8% khi lấy hóa đơn công ty): <strong>${formatMoney(vat8)}</strong></div>
-                <div style="font-size:16px;color:#145A1B;margin-top:4px;">Tổng cộng gồm VAT 8%: <strong>${formatMoney(totalWithVat)}</strong></div>
-              </div>`
-            : ""
-        }
-        <div style="font-size:12.5px;color:#444;border-top:1px dashed #bbb;padding-top:10px;">
-          <strong>Thông tin chuyển khoản đặt cọc chính chủ:</strong> Ngân hàng Á Châu (ACB) – PGD Thành Đông • STK: <strong>8611338668</strong> • Chủ TK: <strong>CONG TY TNHH LIEN HOA SINH THAI</strong>.
+        <div style="font-size:12.5px;color:#3E543E;border-top:1px dashed #9fc59b;padding-top:10px;">
+          🌿 <strong>Cam kết bếp Liên Hoa:</strong> 100% nguyên liệu thực vật tươi sạch mỗi sớm, nước dùng củ quả ninh chậm 8 tiếng, không mì chính công nghiệp. Hân hạnh được đón tiếp!
         </div>
       </body></html>`);
     win.document.close();
   }
+
   /* ── Hộp thoại Modal đa năng ── */
   function openModal(html) {
     const bd = $("#lhModalBackdrop");
@@ -1261,6 +1182,39 @@
     bd.setAttribute("aria-hidden", "true");
   }
 
+  /* ── Thanh tiến trình đọc trang & Nút lên đầu trang ── */
+  function initScrollEnhancements() {
+    const bar = $("#readingProgressBar");
+    const topBtn = $("#btnScrollTop");
+    let ticking = false;
+
+    const update = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+      if (topBtn) topBtn.classList.toggle("visible", scrollTop > 520);
+      ticking = false;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(update);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    topBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    update();
+  }
+
   /* ── Kết nối sự kiện toàn trang ── */
   function bindAllEvents() {
     const dateInput = $("#bookDate");
@@ -1274,14 +1228,28 @@
     }
     updateDateScheduleNotice();
     dateInput?.addEventListener("change", updateDateScheduleNotice);
-    $("#bookGuests")?.addEventListener("change", renderCartSync);
 
-    // Thẻ đưa tài xế & In báo giá thực đơn
+    // Widget Thông Điệp An Lành Hôm Nay
+    $("#btnShuffleBlessing")?.addEventListener("click", () => {
+      renderZenBlessing(1);
+    });
+    $("#btnAttachBlessing")?.addEventListener("click", () => {
+      const quote = (DATA.zenBlessings || [])[blessingIdx] || "";
+      const noteEl = $("#bookNote");
+      if (noteEl && quote && !noteEl.value.includes(quote)) {
+        const cur = noteEl.value.trim();
+        noteEl.value = cur ? `${cur}\nLời chúc kèm thiệp: ${quote}` : `Lời chúc kèm thiệp: ${quote}`;
+      }
+      toast("Đã đính kèm lời chúc an lành vào phiếu giữ bàn!");
+      $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Thẻ đưa tài xế & In Thiệp Thực Đơn
     $("#btnShowDriverCard")?.addEventListener("click", openDriverCardModal);
-    $("#btnPrintCartQuote")?.addEventListener("click", printQuoteAndMenu);
-    $("#btnDrawerPrintQuote")?.addEventListener("click", printQuoteAndMenu);
+    $("#btnPrintCartQuote")?.addEventListener("click", printBlessedMenuCard);
+    $("#btnDrawerPrintQuote")?.addEventListener("click", printBlessedMenuCard);
 
-    // Chuyển đổi ngôn ngữ VI / 中文 / EN
+    // Chuyển đổi ngôn ngữ VN / 中文 / EN
     $$("[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => applyLanguage(btn.dataset.lang || "vi", true));
     });
@@ -1304,7 +1272,7 @@
       })
     );
 
-    // Nút Giỏ món trên Header -> Mở Ngăn Kéo Giỏ Đặt Bàn Nổi (Slide-over Drawer)
+    // Ngăn Kéo Khay Thực Đơn Chọn Trước (Slide-over Drawer)
     $("#btnOpenCartJump")?.addEventListener("click", openCartDrawer);
     $("#btnCloseCartDrawer")?.addEventListener("click", closeCartDrawer);
     $("#cartDrawerBackdrop")?.addEventListener("click", (e) => {
@@ -1320,29 +1288,17 @@
       $("#vietqrSmartCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    // Đặt nhanh vé Buffet từ Hero & Khu Đảo Buffet
+    // Đặt nhanh từ Hero & Khu Đảo Buffet
     $("#btnHeroQuickBuffet")?.addEventListener("click", () => {
-      if (!cart["buffet-hang-ngay"]) addBuffetTickets(2, false);
+      if (!cart["buffet-hang-ngay"]) addToCart("buffet-hang-ngay", false);
       $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     $("#btnBookBuffetQuick")?.addEventListener("click", () => {
-      addBuffetTickets(1, false);
-      $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      addToCart("buffet-hang-ngay", true);
     });
 
-    // Chuyển chế độ VietQR (Cọc 30% vs Đủ 100%) & cập nhật theo SĐT/Tên
-    $$("[data-qr-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        qrMode = btn.dataset.qrMode || "deposit30";
-        $$("[data-qr-mode]").forEach((b) => b.classList.toggle("active", b === btn));
-        updateDynamicVietQr();
-      });
-    });
-    $("#bookPhone")?.addEventListener("change", updateDynamicVietQr);
-    $("#bookName")?.addEventListener("change", updateDynamicVietQr);
-
-    // Nút Thu gọn / Bung mở toàn bộ 41 món
+    // Nút Thu gọn / Bung mở toàn bộ 44 món
     $("#btnToggleFullMenu")?.addEventListener("click", () => {
       isMenuExpanded = !isMenuExpanded;
       renderMenuGrid();
@@ -1351,7 +1307,7 @@
       }
     });
 
-    // Hộp chiếu phim Hero (Vị trí Video 1)
+    // Hộp chiếu phim Hero
     $("#btnPlayHeroFilm")?.addEventListener("click", () => {
       const h = DATA.hero;
       openModal(`
@@ -1401,7 +1357,7 @@
       renderMenuGrid();
     });
 
-    // Thẻ ghi chú nhanh 1 chạm trong biểu mẫu đặt bàn
+    // Thẻ ghi chú nhanh 1 chạm
     $$("[data-note-append]").forEach((chip) => {
       chip.addEventListener("click", () => {
         const noteEl = $("#bookNote");
@@ -1416,11 +1372,11 @@
       });
     });
 
-    // Làm trống giỏ món
+    // Làm trống khay
     $("#btnClearAllCart")?.addEventListener("click", () => {
       cart = {};
       saveCart();
-      toast("Đã làm trống giỏ chọn món.");
+      toast("Đã làm trống khay thực đơn.");
     });
 
     // Sao chép địa chỉ & STK ngân hàng
@@ -1438,49 +1394,46 @@
       openModal(`
         <div style="text-align:center;">
           <span class="eyebrow-tag">Danh Thiếp Zalo Chính Thức</span>
-          <h3 class="balance-text" style="margin-bottom:0.85rem;">Quét Mã QR Zalo Đặt Bàn Liên Hoa&nbsp;Chay</h3>
+          <h3 class="balance-text" style="margin-bottom:0.85rem;">Quét Mã QR Zalo Giữ Bàn Liên Hoa&nbsp;Chay</h3>
           <img src="${esc(DATA.brand.contact.qrZalo)}" alt="Mã QR Zalo Liên Hoa Chay Hải Dương" style="max-width:260px;margin:0 auto 1rem;border-radius:12px;border:1px solid var(--border-warm);">
-          <p style="color:var(--text-sub);">Mở khung chat Zalo với <strong>Ms. Thạo (0933.286.133)</strong> rồi bấm <strong>Dán (Paste)</strong> để gửi phiếu đặt bàn.</p>
+          <p style="color:var(--text-sub);">Mở khung chat Zalo với <strong>Ms. Thạo (0933.286.133)</strong> rồi bấm <strong>Dán (Paste)</strong> để gửi phiếu giữ bàn.</p>
         </div>
       `);
     });
 
-    // Gửi biểu mẫu Đặt bàn 3 Kênh Chống Rớt Đơn (Zalo + SMS tự điền + Webhook ngầm)
+    // Gửi biểu mẫu Giữ bàn 3 Kênh Chống Rớt Đơn (Không hiển thị giá)
     $("#smartBookingForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("#bookName")?.value.trim() || "Quý khách";
       const phone = $("#bookPhone")?.value.trim() || "";
       const d = $("#bookDate")?.value || "";
       const t = $("#bookTime")?.value || "";
-      const guests = $("#bookGuests")?.value || "4 người ăn Buffet";
+      const guests = $("#bookGuests")?.value || "4 người (Gia đình sum vầy)";
       const zone = $("#bookZone")?.value || "";
       const note = $("#bookNote")?.value.trim() || "";
 
       const entries = getCartEntries();
-      const total = entries.reduce((s, x) => s + x.item.price * x.qty, 0);
       const cartBlock =
         entries.length > 0
           ? [
-              "📋 Vé Buffet / Món / Mâm cỗ:",
-              ...entries.map((x) => `  - ${x.item.name} × ${x.qty} (${formatMoney(x.item.price * x.qty)})`),
-              `💰 Tổng tạm tính (chưa gồm VAT 8%): ${formatMoney(total)}`
+              "📋 Khay thực đơn / Mâm cỗ quan tâm:",
+              ...entries.map((x) => `  - ${x.item.name} × ${x.qty} (${formatMeaning(x.item)})`)
             ].join("\n")
-          : "📋 Hình thức: Đặt giữ bàn trước — Nhờ nhà hàng tư vấn theo lịch Buffet (129k / 169k) hoặc Gọi món.";
+          : "📋 Hình thức: Thưởng chay Đảo Suối Sen / Nhờ nhà hàng tư vấn món phù hợp tại quán.";
 
       const msg = [
-        "🪷 ĐẶT BÀN / VÉ BUFFET — LIÊN HOA CHAY HẢI DƯƠNG",
-        `• Khách hàng: ${name} (${phone})`,
+        "🪷 GIỮ BÀN THƯỞNG CHAY — LIÊN HOA CHAY HẢI DƯƠNG",
+        `• Quý khách: ${name} (${phone})`,
         `• Thời gian: ${t} ngày ${d}`,
-        `• Số khách: ${guests}`,
-        zone ? `• Khu vực: ${zone}` : "",
-        note ? `• Ghi chú: ${note}` : "",
+        `• Quy mô đoàn: ${guests}`,
+        zone ? `• Không gian: ${zone}` : "",
+        note ? `• Lời dặn bếp: ${note}` : "",
         cartBlock
       ]
         .filter(Boolean)
         .join("\n");
 
       await copySafe(msg);
-      updateDynamicVietQr();
 
       if ($("#compiledBookingText")) $("#compiledBookingText").textContent = msg;
       if ($("#btnSmsDirectSend")) {
@@ -1493,17 +1446,16 @@
       }
       if ($("#bookingSuccessPanel")) $("#bookingSuccessPanel").hidden = false;
 
-      // Nếu chủ quán đã gắn link Webhook Google Trang Tính -> đẩy đơn tự động ngầm 100%
       if (DATA.bookingWebhookUrl && DATA.bookingWebhookUrl.startsWith("https://")) {
         fetch(DATA.bookingWebhookUrl, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, phone, date: d, time: t, guests, zone, note, total, msg })
+          body: JSON.stringify({ name, phone, date: d, time: t, guests, zone, note, msg })
         }).catch(() => {});
       }
 
-      toast("Đã chép phiếu đặt bàn! Bấm Dán trong Zalo hoặc gửi SMS tự điền.");
+      toast("Đã chép phiếu giữ bàn! Bấm Dán trong Zalo hoặc gửi SMS tự điền.");
       try {
         window.open(DATA.brand.contact.zaloUrl, "_blank", "noopener,noreferrer");
       } catch {
@@ -1538,25 +1490,10 @@
 
     // Ủy quyền click toàn trang
     document.addEventListener("click", (e) => {
-      // Chọn nhanh gói vé Buffet Người lớn / Trẻ em / Rằm-Mùng 1
-      const bfPackBtn = e.target.closest("[data-add-buffet-qty]");
-      if (bfPackBtn) {
-        const q = parseInt(bfPackBtn.dataset.addBuffetQty, 10) || 1;
-        addBuffetTickets(q, false, "buffet-hang-ngay");
-        return;
-      }
-
-      const bfChildBtn = e.target.closest("[data-add-buffet-child]");
-      if (bfChildBtn) {
-        const q = parseInt(bfChildBtn.dataset.addBuffetChild, 10) || 1;
-        addBuffetTickets(q, false, "buffet-tre-em");
-        return;
-      }
-
-      const bfRamBtn = e.target.closest("[data-add-buffet-ram]");
-      if (bfRamBtn) {
-        const q = parseInt(bfRamBtn.dataset.addBuffetRam, 10) || 1;
-        addBuffetTickets(q, false, "buffet-ram-mung-1");
+      // Chọn nhanh suất Buffet / Tiếp khách từ nút quick-pack
+      const quickItemBtn = e.target.closest("[data-add-item]");
+      if (quickItemBtn) {
+        addToCart(quickItemBtn.dataset.addItem, false);
         return;
       }
 
@@ -1590,12 +1527,12 @@
         return;
       }
 
-      // 2. Chi tiết món ăn & Nguyên liệu dưỡng sinh (Quick View)
+      // 2. Chi tiết món ăn & Thông điệp dưỡng sinh (Quick View)
       const qvBtn = e.target.closest("[data-quick-view]");
       if (qvBtn) {
         const dish = (DATA.menu || []).find((m) => m.id === qvBtn.dataset.quickView);
         if (!dish) return;
-        const pTxt = dish.price > 0 ? formatMoney(dish.price) : dish.priceLabel || "Có trên Đảo Buffet";
+        const msgTxt = formatMeaning(dish);
         openModal(`
           <div style="display:grid;gap:0.95rem;">
             <img src="${esc(dish.image)}" alt="${esc(dish.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;" ${fallbackAttr(dish.imageFallback)}>
@@ -1605,7 +1542,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
               <h3 class="balance-text" style="font-size:1.42rem;color:var(--brand-heading);">${balanceVi(dish.name)}</h3>
-              <span class="dish-price-tag ${dish.price > 0 ? "" : "in-buffet-label"}" style="font-size:${dish.price > 0 ? "1.35rem" : "0.9rem"};">${esc(pTxt)}</span>
+              <span class="meaning-pill-tag" style="font-size:0.9rem;padding:0.3rem 0.85rem;">✨ ${esc(msgTxt)}</span>
             </div>
             <p style="color:var(--text-sub);">${esc(cleanNote(dish.desc))}</p>
             ${
@@ -1614,14 +1551,14 @@
                 : ""
             }
             <p class="dish-health-txt" style="margin:0;">🌿 <strong>Giá trị dưỡng sinh:</strong> ${esc(cleanNote(dish.healthNote))}</p>
-            <div style="font-size:0.84rem;color:var(--text-sub);">🪷 Hỗ trợ chế biến riêng <strong>Không Ngũ Vị Tân (không hành, tỏi)</strong> khi quý khách dặn trước trong phiếu đặt bàn.</div>
+            <div style="font-size:0.84rem;color:var(--text-sub);">🪷 Hỗ trợ chế biến riêng <strong>Không Ngũ Vị Tân (không hành, tỏi)</strong> khi quý khách dặn trước trong phiếu giữ bàn.</div>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
               <button type="button" class="lh-btn lh-btn-pill-groove" style="flex:1 1 200px;" data-add-cart="${esc(dish.id)}">
-                <span>${dish.price > 0 ? "+ Chọn vào giỏ đặt bàn" : "+ Đặt vé Buffet ngay"}</span>
+                <span>+ Chọn vào khay thực đơn</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <a href="#bookingSection" class="lh-btn lh-btn-outline" onclick="document.getElementById('btnCloseLhModal').click();">
-                Đi tới phiếu đặt bàn
+                Đi tới phiếu giữ bàn
               </a>
             </div>
           </div>
@@ -1629,27 +1566,14 @@
         return;
       }
 
-      // 3. Chi tiết thực đơn từng gói Mâm cỗ (500k -> 1.100k — Kèm ảnh chụp Mâm thật & Bảng thực đơn gốc)
+      // 3. Chi tiết thực đơn từng gói Mâm cỗ (Ảnh chụp mâm thật + Danh sách món + Thông điệp ý nghĩa)
       const fdBtn = e.target.closest("[data-feast-detail]");
       if (fdBtn) {
         const pkg = (DATA.feastAndWedding?.packages || []).find((p) => p.id === fdBtn.dataset.feastDetail);
         if (!pkg) return;
-        const mediaHtml = pkg.boardImage
-          ? `<div class="feast-modal-media-grid">
-              <figure data-lightbox-src="${esc(pkg.imageFallback || pkg.image)}" data-lightbox-cap="${esc(pkg.name)} — Ảnh chụp mâm cỗ thực tế">
-                <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" ${fallbackAttr(pkg.imageFallback)}>
-                <figcaption>📸 Ảnh chụp mâm cỗ thực tế (chạm phóng to)</figcaption>
-              </figure>
-              <figure data-lightbox-src="${esc(pkg.boardImageFallback || pkg.boardImage)}" data-lightbox-cap="${esc(pkg.name)} — Bảng thực đơn gốc Liên Hoa Chay">
-                <img src="${esc(pkg.boardImage)}" alt="Bảng thực đơn ${esc(pkg.name)}" ${fallbackAttr(pkg.boardImageFallback)}>
-                <figcaption>📜 Bảng thực đơn gốc của nhà hàng (chạm phóng to)</figcaption>
-              </figure>
-            </div>`
-          : `<img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;" ${fallbackAttr(pkg.imageFallback)}>`;
-
         openModal(`
           <div style="display:grid;gap:0.95rem;">
-            ${mediaHtml}
+            <img src="${esc(pkg.image)}" alt="${esc(pkg.name)}" style="width:100%;max-height:360px;object-fit:cover;border-radius:16px;" ${fallbackAttr(pkg.imageFallback)}>
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
               <span class="feast-chip">🍲 ${esc(pkg.dishCount)}</span>
               <span class="feast-chip">👨‍👩‍👧‍👦 ${esc(pkg.guests)}</span>
@@ -1657,7 +1581,7 @@
             </div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
               <h3 class="balance-text" style="font-size:1.42rem;color:var(--brand-heading);">${balanceVi(pkg.name)}</h3>
-              <span class="dish-price-tag" style="font-size:1.38rem;">${formatMoney(pkg.price)}</span>
+              <span class="meaning-pill-tag" style="font-size:0.92rem;padding:0.3rem 0.85rem;">✨ ${esc(formatMeaning(pkg))}</span>
             </div>
             <p style="color:var(--text-sub);">${esc(cleanNote(pkg.desc))}</p>
             ${
@@ -1670,10 +1594,10 @@
                   </div>`
                 : ""
             }
-            <p style="font-size:0.86rem;color:var(--text-sub);">💡 Gia chủ được chọn món kho/mặn (Nấm kho tiêu xanh / Sườn chua ngọt / Bò kho + bánh bao), món canh (Canh măng / Canh chua / Canh chuối đậu) và dặn nấu riêng Không Ngũ Vị Tân.</p>
+            <p style="font-size:0.86rem;color:var(--text-sub);">💡 Gia chủ được linh hoạt chọn món kho/mặn (Nấm kho tiêu xanh / Sườn chua ngọt / Bò kho + bánh bao), món canh (Canh măng / Canh chua / Canh chuối đậu) và dặn nấu riêng Không Ngũ Vị Tân.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
               <button type="button" class="lh-btn lh-btn-pill-groove" style="flex:1 1 220px;" data-select-feast="${esc(pkg.id)}" onclick="document.getElementById('btnCloseLhModal').click();">
-                <span>+ Chọn gói mâm này (${formatMoney(pkg.price)})</span>
+                <span>+ Chọn thực đơn mâm cỗ này</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </button>
               <a href="tel:0933286133" class="lh-btn lh-btn-outline">📞 Gọi tư vấn thực đơn</a>
@@ -1757,7 +1681,7 @@
             ${(art.content || []).map((p) => `<p style="color:var(--text-main);">${esc(p)}</p>`).join("")}
             <div style="padding-top:0.5rem;">
               <a href="#bookingSection" class="lh-btn lh-btn-pill-groove" onclick="document.getElementById('btnCloseLhModal').click();">
-                <span>Đặt vé Buffet / Mâm cỗ Liên Hoa Chay</span>
+                <span>Giữ bàn thưởng chay / Đặt mâm cỗ Liên Hoa</span>
                 <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
             </div>
@@ -1771,11 +1695,12 @@
   applyFontScale(fontIdx, false);
   renderLunarRibbon();
   renderHeroAndJourneys();
+  renderZenBlessing(0);
   renderValuesAndSpaces();
   renderFavoritesAndTabs();
   renderFeastsFounderAndWellness();
   renderCartSync();
-  updateDynamicVietQr();
   if (currentLang !== "vi") applyLanguage(currentLang, false);
   bindAllEvents();
+  initScrollEnhancements();
 })();
