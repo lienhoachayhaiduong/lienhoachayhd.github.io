@@ -312,7 +312,176 @@
   let activeTaste = "all";
   let searchQuery = "";
   let isMenuExpanded = false;
+  let menuViewMode = "cards"; // "cards" | "editorial"
   let blessingIdx = 0;
+  let galleryList = [];
+  let galleryIdx = -1;
+
+  /* ── Trạng thái Đón Khách Trực Tiếp theo giờ Việt Nam (GMT+7) ── */
+  function renderLiveOpenStatus() {
+    const badge = $("#liveOpenBadge");
+    const txtEl = $("#liveOpenText");
+    if (!badge || !txtEl) return;
+    try {
+      const now = new Date();
+      const vnMs = now.getTime() + (now.getTimezoneOffset() + 420) * 60000;
+      const vn = new Date(vnMs);
+      const mins = vn.getHours() * 60 + vn.getMinutes();
+      const isLunch = mins >= 11 * 60 && mins <= 13 * 60 + 30;
+      const isDinner = mins >= 18 * 60 && mins <= 20 * 60 + 30;
+
+      if (isLunch || isDinner) {
+        badge.classList.add("is-open");
+        txtEl.textContent = isLunch
+          ? "Đang mở cửa ca Trưa (tới 13:30)"
+          : "Đang mở cửa ca Tối (tới 20:30)";
+      } else {
+        badge.classList.remove("is-open");
+        if (mins < 11 * 60) {
+          txtEl.textContent = "Bếp đang ninh củ quả • Mở cửa 11:00";
+        } else if (mins < 18 * 60) {
+          txtEl.textContent = "Đón ca Tối lúc 18:00 • Giữ bàn 24/7";
+        } else {
+          txtEl.textContent = "Nhận giữ bàn 24/7 • Mở cửa 11:00 mai";
+        }
+      }
+    } catch {
+      /* Giữ nguyên nhãn mặc định */
+    }
+  }
+
+  /* ── Bộ Tính Dấu Ấn Xanh Đất Mẹ (Poore & Nemecek 2018 / rpared/vfootprint) ── */
+  function initGreenImpactCalculator() {
+    const slider = $("#greenMealsRange");
+    const countEl = $("#greenMealsCount");
+    const waterEl = $("#impactWaterVal");
+    const co2El = $("#impactCo2Val");
+    const landEl = $("#impactLandVal");
+    const msgEl = $("#impactMessageText");
+    if (!slider || !waterEl || !co2El || !landEl) return;
+
+    const updateImpact = (meals) => {
+      const n = Math.max(1, Math.min(500, parseInt(meals, 10) || 4));
+      slider.value = String(Math.min(200, n));
+      if (countEl) countEl.textContent = String(n);
+      const water = Math.round(n * 1350);
+      const co2 = (n * 2.5).toFixed(1).replace(".", ",");
+      const land = (n * 1.0).toFixed(1).replace(".", ",");
+      waterEl.textContent = `${water.toLocaleString("vi-VN")} lít`;
+      co2El.textContent = `${co2} kg CO₂`;
+      landEl.textContent = `${land} m²`;
+
+      if (msgEl) {
+        if (n >= 80) {
+          msgEl.textContent = `🪷 Một đại tiệc ${n} suất thuần chay tại Liên Hoa lan tỏa thiện tâm sâu rộng — tiết kiệm hơn ${water.toLocaleString("vi-VN")} lít nước ngọt và cắt giảm ${co2} kg CO₂ cho Đất Mẹ.`;
+        } else if (n >= 20) {
+          msgEl.textContent = `🪷 Duy trì ${n} bữa ăn chay thanh tịnh giúp thân tâm nhẹ nhõm và bảo tồn trọn vẹn ${land} m² không gian xanh tự nhiên.`;
+        } else {
+          msgEl.textContent = `🪷 Chỉ với ${n} bữa chay an lành cùng người thân, bạn đã gửi lời tri ân thiết thực tới Đất Mẹ và nuôi dưỡng sức khỏe bền lâu.`;
+        }
+      }
+
+      $$("[data-impact-meals]").forEach((btn) => {
+        btn.classList.toggle("active", parseInt(btn.dataset.impactMeals, 10) === n);
+      });
+    };
+
+    slider.addEventListener("input", (e) => updateImpact(e.target.value));
+    $$("[data-impact-meals]").forEach((btn) => {
+      btn.addEventListener("click", () => updateImpact(btn.dataset.impactMeals));
+    });
+    updateImpact(4);
+  }
+
+  /* ── Tải tệp Lịch Hẹn .ICS chuẩn RFC 5545 (Apple / Google / Outlook Calendar) ── */
+  function downloadBookingIcs() {
+    const dStr = $("#bookDate")?.value || new Date().toISOString().slice(0, 10);
+    const tStr = $("#bookTime")?.value || "11:30";
+    const guests = $("#bookGuests")?.value || "Gia đình sum vầy";
+    const zone = $("#bookZone")?.value || "Nhà hàng Chay Liên Hoa Hải Dương";
+    const [yy, mm, dd] = dStr.split("-").map((x) => parseInt(x, 10));
+    const [hh, mi] = tStr.split(":").map((x) => parseInt(x, 10));
+    const pad = (v) => String(v).padStart(2, "0");
+
+    const startLocal = `${yy}${pad(mm)}${pad(dd)}T${pad(hh)}${pad(mi)}00`;
+    const endHour = Math.min(23, hh + 2);
+    const endLocal = `${yy}${pad(mm)}${pad(dd)}T${pad(endHour)}${pad(mi)}00`;
+    const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+
+    const entries = getCartEntries();
+    const menuLine =
+      entries.length > 0
+        ? `Thuc don chon truoc: ${entries.map((e) => `${e.item.name} x${e.qty}`).join("; ")}`
+        : "Thuong chay tai Dao Buffet Suoi Sen / Goi mon tai quan";
+
+    const icsLines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Lien Hoa Chay Hai Duong//Mindful Dining//VI",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      `UID:lienhoachay-${Date.now()}@lienhoachayhaiduong.vn`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART;TZID=Asia/Ho_Chi_Minh:${startLocal}`,
+      `DTEND;TZID=Asia/Ho_Chi_Minh:${endLocal}`,
+      "SUMMARY:Thưởng Chay Tại Nhà Hàng Chay Liên Hoa Hải Dương",
+      "LOCATION:Lô 94.7 Đường Trường Chinh (Đối diện Hoàng Quốc Việt), P. Tứ Minh, TP. Hải Dương",
+      `DESCRIPTION:Quy mô: ${guests} | Không gian: ${zone} | Hotline Ms. Thạo: 0933.286.133 | ${menuLine}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `lich-hen-lien-hoa-chay-${dStr}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Đã tải tệp Lịch hẹn (.ics) — Chạm để thêm vào Lịch điện thoại!");
+  }
+
+  /* ── Hộp Phóng To Triển Lãm Ảnh Đa Chiều (Lightbox Gallery Prev / Next) ── */
+  function openGalleryLightbox(src, caption = "") {
+    const seen = new Set();
+    galleryList = [];
+    $$("[data-lightbox-src]").forEach((el) => {
+      const s = el.dataset.lightboxSrc;
+      if (s && !seen.has(s)) {
+        seen.add(s);
+        galleryList.push({ src: s, cap: el.dataset.lightboxCap || "Hình ảnh Nhà hàng Chay Liên Hoa Hải Dương" });
+      }
+    });
+    galleryIdx = galleryList.findIndex((x) => x.src === src);
+    if (galleryIdx < 0) {
+      galleryList.unshift({ src, cap: caption || "Hình ảnh Liên Hoa Chay" });
+      galleryIdx = 0;
+    }
+    renderGalleryLightboxSlide();
+  }
+
+  function renderGalleryLightboxSlide() {
+    const item = galleryList[galleryIdx];
+    if (!item) return;
+    const total = galleryList.length;
+    openModal(`
+      <figure style="text-align:center;">
+        <img src="${esc(item.src)}" alt="${esc(item.cap)}" style="max-height:70vh;margin:0 auto;border-radius:14px;">
+        ${item.cap ? `<figcaption style="margin-top:0.75rem;color:var(--text-sub);font-weight:600;">${esc(item.cap)}</figcaption>` : ""}
+        ${
+          total > 1
+            ? `<div class="lightbox-nav-bar">
+                <button type="button" class="lightbox-nav-btn" data-lb-step="-1">‹ Ảnh trước</button>
+                <span class="lightbox-counter">Ảnh ${galleryIdx + 1} / ${total}</span>
+                <button type="button" class="lightbox-nav-btn" data-lb-step="1">Ảnh sau ›</button>
+              </div>`
+            : ""
+        }
+      </figure>
+    `);
+  }
 
   function renderZenBlessing(step = 0) {
     const list = DATA.zenBlessings || [];
@@ -820,8 +989,15 @@
     }
     if (empty) empty.hidden = true;
 
-    const canCollapse = activeCat === "all" && activeTaste === "all" && !qRaw && fullFiltered.length > COLLAPSED_MENU_LIMIT;
+    const canCollapse =
+      menuViewMode === "cards" &&
+      activeCat === "all" &&
+      activeTaste === "all" &&
+      !qRaw &&
+      fullFiltered.length > COLLAPSED_MENU_LIMIT;
     const visibleList = canCollapse && !isMenuExpanded ? fullFiltered.slice(0, COLLAPSED_MENU_LIMIT) : fullFiltered;
+
+    grid.classList.toggle("is-editorial", menuViewMode === "editorial");
 
     if (expandWrap && expandTxt) {
       if (canCollapse) {
@@ -833,6 +1009,32 @@
       } else {
         expandWrap.hidden = true;
       }
+    }
+
+    if (menuViewMode === "editorial") {
+      grid.innerHTML = visibleList
+        .map((m) => {
+          const msgTxt = formatMeaning(m);
+          return `
+            <article class="lh-editorial-item">
+              <div class="ed-top-line">
+                <span class="ed-dish-name" data-quick-view="${esc(m.id)}">${esc(m.name)}</span>
+                <span class="ed-leader" aria-hidden="true"></span>
+                <span class="ed-meaning">✨ ${esc(msgTxt)}</span>
+              </div>
+              <p class="ed-desc">${esc(cleanNote(m.desc))}</p>
+              <div class="ed-foot-row">
+                <span class="ed-meta">🌿 ${esc(m.suitability || m.badge || "Thuần thực vật tươi sạch")}</span>
+                <div class="ed-actions">
+                  <button type="button" class="ed-mini-btn" data-quick-view="${esc(m.id)}">Chi tiết</button>
+                  <button type="button" class="ed-mini-btn ed-primary" data-add-cart="${esc(m.id)}">+ Chọn</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+      return;
     }
 
     grid.innerHTML = visibleList
@@ -1286,10 +1488,21 @@
       $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Thẻ đưa tài xế & In Thiệp Thực Đơn
+    // Thẻ đưa tài xế, Tải lịch hẹn .ICS & In Thiệp Thực Đơn
     $("#btnShowDriverCard")?.addEventListener("click", openDriverCardModal);
+    $("#btnDownloadIcs")?.addEventListener("click", downloadBookingIcs);
     $("#btnPrintCartQuote")?.addEventListener("click", printBlessedMenuCard);
     $("#btnDrawerPrintQuote")?.addEventListener("click", printBlessedMenuCard);
+
+    // Chuyển chế độ Xem Thẻ Ảnh vs Thực Đơn Giấy Fine-Dining
+    $$("#menuViewToggle [data-view-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        menuViewMode = btn.dataset.viewMode || "cards";
+        $$("#menuViewToggle [data-view-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        renderMenuGrid();
+        toast(menuViewMode === "editorial" ? "Đã chuyển sang chế độ Thực đơn giấy Fine-Dining!" : "Đã chuyển sang chế độ Thẻ ảnh trực quan!");
+      });
+    });
 
     // Chuyển đổi ngôn ngữ VN / 中文 / EN
     $$("[data-lang]").forEach((btn) => {
@@ -1518,7 +1731,7 @@
       true
     );
 
-    // Đóng Modal & Drawer bằng phím Escape
+    // Đóng Modal & Drawer bằng phím Escape + chuyển ảnh Lightbox bằng phím mũi tên
     $("#btnCloseLhModal")?.addEventListener("click", closeModal);
     $("#lhModalBackdrop")?.addEventListener("click", (e) => {
       if (e.target.id === "lhModalBackdrop") closeModal();
@@ -1527,6 +1740,15 @@
       if (e.key === "Escape") {
         closeModal();
         closeCartDrawer();
+        galleryIdx = -1;
+      } else if (galleryIdx >= 0 && !$("#lhModalBackdrop")?.hidden) {
+        if (e.key === "ArrowLeft") {
+          galleryIdx = (galleryIdx - 1 + galleryList.length) % galleryList.length;
+          renderGalleryLightboxSlide();
+        } else if (e.key === "ArrowRight") {
+          galleryIdx = (galleryIdx + 1) % galleryList.length;
+          renderGalleryLightboxSlide();
+        }
       }
     });
 
@@ -1696,18 +1918,17 @@
         return;
       }
 
+      const lbStepBtn = e.target.closest("[data-lb-step]");
+      if (lbStepBtn && galleryList.length > 0) {
+        const step = parseInt(lbStepBtn.dataset.lbStep, 10) || 1;
+        galleryIdx = (galleryIdx + step + galleryList.length) % galleryList.length;
+        renderGalleryLightboxSlide();
+        return;
+      }
+
       const lbEl = e.target.closest("[data-lightbox-src]");
       if (lbEl) {
-        openModal(`
-          <figure style="text-align:center;">
-            <img src="${esc(lbEl.dataset.lightboxSrc)}" alt="${esc(lbEl.dataset.lightboxCap || "Hình ảnh Liên Hoa Chay")}" style="max-height:74vh;margin:0 auto;border-radius:14px;">
-            ${
-              lbEl.dataset.lightboxCap
-                ? `<figcaption style="margin-top:0.75rem;color:var(--text-sub);font-weight:600;">${esc(lbEl.dataset.lightboxCap)}</figcaption>`
-                : ""
-            }
-          </figure>
-        `);
+        openGalleryLightbox(lbEl.dataset.lightboxSrc, lbEl.dataset.lightboxCap || "Hình ảnh Liên Hoa Chay");
         return;
       }
 
@@ -1735,6 +1956,7 @@
 
   /* ── Khởi chạy ── */
   applyFontScale(fontIdx, false);
+  renderLiveOpenStatus();
   renderLunarRibbon();
   renderHeroAndJourneys();
   renderZenBlessing(0);
@@ -1742,6 +1964,7 @@
   renderFavoritesAndTabs();
   renderFeastsFounderAndWellness();
   renderCartSync();
+  initGreenImpactCalculator();
   if (currentLang !== "vi") applyLanguage(currentLang, false);
   bindAllEvents();
   initScrollEnhancements();

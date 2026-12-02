@@ -1,0 +1,23 @@
+{
+  "name": "Nhà Hàng Chay Liên Hoa Hải Dương",
+  "short_name": "Liên Hoa Chay",
+  "description": "Ăn An Lành – Sống Hạnh Phúc • Đảo Buffet Suối Sen 35+ món tươi nóng & 08 Thực đơn Mâm Cỗ Chay tại TP. Hải Dương.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FCF9F2",
+  "theme_color": "#1B9A08",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./assets/images/logo.webp",
+      "sizes": "320x320",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/images/logo.jpg",
+      "sizes": "320x320",
+      "type": "image/jpeg"
+    }
+  ]
+}

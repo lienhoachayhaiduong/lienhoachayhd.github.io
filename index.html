@@ -19,13 +19,15 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/webp" href="./assets/images/logo.webp">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1B9A08">
 
   <!-- Phông chữ tiếng Việt chuẩn UTF-8: Playfair Display & Be Vietnam Pro -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261201d">
+  <link rel="stylesheet" href="./css/style.css?v=20261202a">
 
   <!-- Dữ liệu có cấu trúc JSON-LD Restaurant & FAQPage -->
   <script type="application/ld+json">
@@ -93,16 +95,23 @@
   </script>
 </head>
 <body>
+  <a href="#heroSection" class="skip-to-content">Bỏ qua điều hướng tới nội dung chính</a>
   <!-- Thanh tiến trình đọc trang mượt mà mép trên -->
   <div class="reading-progress-bar" id="readingProgressBar" aria-hidden="true"></div>
 
   <!-- ================================================================
-       THANH LỊCH ÂM TỰ ĐỘNG NHẮC NGÀY RẰM / MÙNG 1 & ĐA NGÔN NGỮ (VN • 中文 • EN)
+       THANH LỊCH ÂM TỰ ĐỘNG, TRẠNG THÁI MỞ CỬA TRỰC TIẾP & ĐA NGÔN NGỮ (VN • 中文 • EN)
        ================================================================ -->
   <div class="lunar-top-ribbon" id="lunarTopRibbon">
     <div class="container lunar-ribbon-row">
-      <div class="lunar-live-text" id="lunarLiveText">
-        🪷 Ăn An Lành – Sống Hạnh Phúc • Đảo Buffet Suối Sen Thứ 4, 7, CN &amp; Rằm, Mùng 1 • Trưa 11:00–13:30 &amp; Tối 18:00–20:30
+      <div class="lunar-live-wrap">
+        <span class="live-status-pill" id="liveOpenBadge" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveOpenText">Đón khách 11:00 &amp; 18:00</span>
+        </span>
+        <div class="lunar-live-text" id="lunarLiveText">
+          🪷 Ăn An Lành – Sống Hạnh Phúc • Đảo Buffet Suối Sen Thứ 4, 7, CN &amp; Rằm, Mùng 1
+        </div>
       </div>
 
       <div class="lang-switcher" role="group" aria-label="Chọn ngôn ngữ hiển thị">
@@ -436,13 +445,20 @@
           </div>
         </div>
 
-        <!-- Thanh lọc danh mục có đếm số lượng món + Tìm kiếm có dấu/không dấu -->
+        <!-- Thanh lọc danh mục có đếm số lượng món + Chế độ xem Thực đơn Fine-Dining + Tìm kiếm có dấu/không dấu -->
         <div class="menu-controls">
           <div class="cat-tabs" id="menuCatTabs" role="tablist" aria-label="Nhóm món ăn"></div>
 
-          <div class="search-wrap">
-            <input type="search" id="menuSearchInput" placeholder="Tìm món, nguyên liệu (nấm hầu thủ, phở cuốn, sushi, lẩu nấm...)" aria-label="Tìm kiếm món chay">
-            <span class="search-btn-badge" aria-hidden="true">🔍</span>
+          <div class="menu-tools-right">
+            <div class="view-mode-switch" id="menuViewToggle" role="group" aria-label="Chế độ xem thực đơn">
+              <button type="button" class="vms-btn active" data-view-mode="cards" title="Xem dạng thẻ ảnh trực quan">🖼️ Thẻ ảnh</button>
+              <button type="button" class="vms-btn" data-view-mode="editorial" title="Xem dạng thực đơn giấy Fine-Dining trang nhã">📜 Thực đơn giấy</button>
+            </div>
+
+            <div class="search-wrap">
+              <input type="search" id="menuSearchInput" placeholder="Tìm món, nguyên liệu (nấm hầu thủ, phở cuốn, sushi, lẩu nấm...)" aria-label="Tìm kiếm món chay">
+              <span class="search-btn-badge" aria-hidden="true">🔍</span>
+            </div>
           </div>
         </div>
 
@@ -485,6 +501,47 @@
             <h3 class="balance-text">Năm Nguyên Tắc Bất Di Bất Dịch Tại Gian Bếp Liên&nbsp;Hoa</h3>
           </div>
           <div class="clean-standards-grid" id="cleanStandardsGrid"></div>
+        </div>
+
+        <!-- Bảng Tính Dấu Ấn Xanh Đất Mẹ (Chuẩn Michelin Green Star • Poore & Nemecek) -->
+        <div class="green-impact-panel" id="greenImpactPanel">
+          <div class="gip-head">
+            <span class="eyebrow-tag eyebrow-dark">🌍 Tinh Thần Ẩm Thực Bền Vững • Chuẩn Xanh Quốc Tế</span>
+            <h3 class="balance-text">Mỗi Bữa Chay Tại Liên Hoa Góp Phần Chữa Lành Đất&nbsp;Mẹ</h3>
+            <p>Kéo thanh trượt hoặc chọn nhanh quy mô bữa ăn thuần chay để thấy nguồn nước ngọt, bầu không khí sạch và đất rừng tự nhiên được gìn giữ cùng gia đình bạn.</p>
+          </div>
+
+          <div class="gip-controls">
+            <div class="gip-presets" role="group" aria-label="Chọn nhanh quy mô bữa chay">
+              <button type="button" class="gip-preset-btn active" data-impact-meals="4">Gia đình 4 người (4 bữa)</button>
+              <button type="button" class="gip-preset-btn" data-impact-meals="10">Mâm cỗ 10 khách</button>
+              <button type="button" class="gip-preset-btn" data-impact-meals="24">1 năm ăn Rằm &amp; Mùng 1 (24 bữa)</button>
+              <button type="button" class="gip-preset-btn" data-impact-meals="100">Đại tiệc / Tiệc cưới 100 khách</button>
+            </div>
+            <div class="gip-slider-row">
+              <label for="greenMealsRange">Quy mô: <strong id="greenMealsCount">4</strong> bữa ăn thuần chay</label>
+              <input type="range" id="greenMealsRange" min="1" max="200" value="4" aria-label="Số bữa ăn thuần chay">
+            </div>
+          </div>
+
+          <div class="gip-metrics-grid">
+            <div class="gip-metric-card">
+              <span class="gip-icon" aria-hidden="true">💧</span>
+              <strong id="impactWaterVal">5.400 lít</strong>
+              <span>Nước ngọt sạch được tiết kiệm</span>
+            </div>
+            <div class="gip-metric-card">
+              <span class="gip-icon" aria-hidden="true">🌿</span>
+              <strong id="impactCo2Val">10,0 kg CO₂</strong>
+              <span>Khí nhà kính được cắt giảm</span>
+            </div>
+            <div class="gip-metric-card">
+              <span class="gip-icon" aria-hidden="true">🌳</span>
+              <strong id="impactLandVal">4,0 m²</strong>
+              <span>Đất rừng &amp; thiên nhiên được bảo tồn</span>
+            </div>
+          </div>
+          <p class="gip-blessing" id="impactMessageText">🪷 Một bữa cơm chay ấm cúng của gia đình 4 người đã lan tỏa năng lượng hiền hòa và giữ gìn sự sống xanh cho thế hệ tương lai.</p>
         </div>
 
         <div class="exp-rows" id="experienceRowsContainer"></div>
@@ -753,6 +810,7 @@
                 <a href="sms:0933286133" class="lh-btn lh-btn-primary" id="btnSmsDirectSend">
                   <span>📩 Cách 2: Gửi Tin Nhắn SMS (Tự điền sẵn)</span>
                 </a>
+                <button type="button" class="lh-btn lh-btn-outline" id="btnDownloadIcs" title="Lưu lịch hẹn vào Apple Calendar / Google Calendar">📅 Lưu vào Lịch (.ics)</button>
                 <button type="button" class="lh-btn lh-btn-amber" id="btnShowZaloQr">Mã QR Zalo</button>
               </div>
             </div>
@@ -984,7 +1042,7 @@
   <!-- Thông báo nổi -->
   <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 
-  <script src="./data/site-data.js?v=20261201c" defer></script>
-  <script src="./js/main.js?v=20261201c" defer></script>
+  <script src="./data/site-data.js?v=20261202a" defer></script>
+  <script src="./js/main.js?v=20261202a" defer></script>
 </body>
 </html>
