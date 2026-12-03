@@ -27,7 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./css/style.css?v=20261202a">
+  <link rel="stylesheet" href="./css/style.css?v=20261203a">
+  <link rel="stylesheet" href="./css/sales-upgrade.css?v=20261203a">
 
   <!-- Dữ liệu có cấu trúc JSON-LD Restaurant & FAQPage -->
   <script type="application/ld+json">
@@ -704,7 +705,32 @@
 
         <div class="booking-layout">
           <div class="booking-panel">
-            <h3 class="balance-text" style="font-size:1.38rem;margin-bottom:0.95rem;">Phiếu Giữ Bàn &amp; Thực Đơn Yêu Thích Liên Hoa&nbsp;Chay</h3>
+            <h3 class="balance-text" style="font-size:1.38rem;margin-bottom:0.75rem;">Phiếu Giữ Bàn &amp; Chốt Đơn 4 Kênh Liên Hoa&nbsp;Chay</h3>
+
+            <!-- Dải Tri Ân Đặt Sớm tinh tế -->
+            <div class="early-bird-ribbon" id="earlyBirdRibbon">
+              <span id="earlyBirdRibbonText">🎁 Tri ân đặt sớm: Đặt cỗ/tiệc trước 24h hoặc từ 03 mâm — Hoan hỷ tặng thêm Ấm Trà Hoa Cúc Kim Cương.</span>
+            </div>
+
+            <!-- 4 Tab Chốt Đơn Chuyên Biệt Cho 4 Nguồn Doanh Thu -->
+            <div class="sales-funnel-tabs" id="salesFunnelTabs" role="tablist" aria-label="Chọn nhu cầu đặt bàn hoặc đặt cỗ">
+              <button type="button" role="tab" aria-selected="true" class="funnel-tab-btn active" data-funnel="buffet">
+                <span class="ft-ico" aria-hidden="true">🪷</span>
+                <span>Giữ bàn Buffet</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="funnel-tab-btn" data-funnel="feast">
+                <span class="ft-ico" aria-hidden="true">🏮</span>
+                <span>Mâm Cỗ Cúng</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="funnel-tab-btn" data-funnel="event">
+                <span class="ft-ico" aria-hidden="true">💍</span>
+                <span>Tiệc Cưới / Đoàn</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="funnel-tab-btn" data-funnel="delivery">
+                <span class="ft-ico" aria-hidden="true">🛵</span>
+                <span>Giao Tận Nhà</span>
+              </button>
+            </div>
 
             <!-- Khay thực đơn chọn trước đồng bộ trực tiếp (Không hiển thị giá, tôn vinh thông điệp) -->
             <div class="cart-sync-box">
@@ -732,6 +758,100 @@
             </div>
 
             <form id="smartBookingForm">
+              <!-- Bẫy chống bot Honeypot ẩn với người dùng thật -->
+              <input type="text" id="websiteHpTrap" name="website_hp" class="hp-field-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <!-- Khối trường mở rộng thông minh theo từng Tab doanh thu -->
+              <div class="funnel-extra-box" data-funnel-panel="buffet">
+                <span class="funnel-extra-title">🪷 Chi tiết giữ bàn Đảo Buffet Suối Sen</span>
+                <div class="form-2col">
+                  <div class="f-group">
+                    <label for="fnBuffetShift">Ca dùng bữa</label>
+                    <select id="fnBuffetShift">
+                      <option value="Ca Trưa (11:00 – 13:30)">Ca Trưa (11:00 – 13:30)</option>
+                      <option value="Ca Tối (18:00 – 20:30)">Ca Tối (18:00 – 20:30)</option>
+                    </select>
+                  </div>
+                  <div class="f-group">
+                    <label for="fnBuffetKids">Trẻ em đi cùng</label>
+                    <select id="fnBuffetKids">
+                      <option value="Không có trẻ em">Không có trẻ em</option>
+                      <option value="Có bé dưới 1m (Miễn phí)">Có bé dưới 1m (Miễn phí)</option>
+                      <option value="Có 1–2 bé cao 1m – 1,3m">Có 1–2 bé cao 1m – 1,3m</option>
+                      <option value="Có từ 3 bé trở lên">Có từ 3 bé trở lên</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="funnel-extra-box" data-funnel-panel="feast" hidden>
+                <span class="funnel-extra-title">🏮 Tùy chọn vị món cho Mâm Cỗ Cúng (Rằm / Mùng 1 / Giỗ)</span>
+                <div class="form-2col">
+                  <div class="f-group">
+                    <label for="fnFeastKho">Chọn món kho / mặn chính</label>
+                    <select id="fnFeastKho">
+                      <option value="Nấm kho tiêu xanh nồi đất">Nấm kho tiêu xanh nồi đất</option>
+                      <option value="Bò kho chay + bánh bao">Bò kho chay + bánh bao</option>
+                      <option value="Sườn non chay chua ngọt">Sườn non chay chua ngọt</option>
+                    </select>
+                  </div>
+                  <div class="f-group">
+                    <label for="fnFeastCanh">Chọn món canh truyền thống</label>
+                    <select id="fnFeastCanh">
+                      <option value="Canh chuối đậu om nghệ">Canh chuối đậu om nghệ</option>
+                      <option value="Canh măng nấm cổ truyền">Canh măng nấm cổ truyền</option>
+                      <option value="Canh chua thanh mát">Canh chua thanh mát</option>
+                    </select>
+                  </div>
+                  <div class="f-group full">
+                    <label for="fnFeastAddress">Địa chỉ giao mâm cỗ nóng (bỏ trống nếu đến lấy tại quán)</label>
+                    <input type="text" id="fnFeastAddress" placeholder="Ví dụ: Số nhà..., Đường..., TP. Hải Dương">
+                  </div>
+                </div>
+              </div>
+
+              <div class="funnel-extra-box" data-funnel-panel="event" hidden>
+                <span class="funnel-extra-title">💍 Thông tin Tiệc Cưới Chay / Mừng Thọ / Đoàn Công Ty</span>
+                <div class="form-2col">
+                  <div class="f-group">
+                    <label for="fnEventType">Loại hình sự kiện</label>
+                    <select id="fnEventType">
+                      <option value="Tiệc Cưới Chay / Lễ Hằng Thuận">Tiệc Cưới Chay / Lễ Hằng Thuận</option>
+                      <option value="Đại Lễ Mừng Thọ Ông Bà">Đại Lễ Mừng Thọ Ông Bà</option>
+                      <option value="Tiệc Đoàn Công Ty / Tiếp Đối Tác">Tiệc Đoàn Công Ty / Tiếp Đối Tác</option>
+                      <option value="Họp Mặt Đạo Tràng Phật Tử">Họp Mặt Đạo Tràng Phật Tử</option>
+                    </select>
+                  </div>
+                  <div class="f-group">
+                    <label for="fnEventTables">Quy mô bàn / mâm dự kiến</label>
+                    <input type="text" id="fnEventTables" placeholder="Ví dụ: 5 mâm (30 khách) hoặc 15 bàn">
+                  </div>
+                  <div class="f-group full">
+                    <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;">
+                      <input type="checkbox" id="fnEventTrial" style="min-height:20px;width:20px;accent-color:var(--brand-emerald);">
+                      <span>Đăng ký lịch dùng thử mâm trước ngày tổ chức &amp; cần hóa đơn công ty</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="funnel-extra-box" data-funnel-panel="delivery" hidden>
+                <span class="funnel-extra-title">🛵 Giao Món Chay Nóng / Lẩu Tận Nhà Tại TP. Hải Dương</span>
+                <div class="form-2col">
+                  <div class="f-group full">
+                    <label for="fnDeliveryAddress">Địa chỉ giao tận nơi *</label>
+                    <input type="text" id="fnDeliveryAddress" placeholder="Số nhà, tên đường, phường tại TP. Hải Dương">
+                  </div>
+                  <div class="f-group full">
+                    <label for="fnDeliverySlot">Khung giờ nhận nóng</label>
+                    <select id="fnDeliverySlot">
+                      <option value="Giao nóng trong 45 – 60 phút">Giao nóng trong 45 – 60 phút</option>
+                      <option value="Giao đúng giờ đã chọn bên dưới">Giao đúng giờ đã chọn bên dưới</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               <div class="form-2col">
                 <div class="f-group">
                   <label for="bookName" data-i18n="lblBookName">Họ và tên quý khách *</label>
@@ -797,11 +917,14 @@
               </div>
             </form>
 
-            <!-- Hộp kết quả 3 kênh chống rớt đơn: Zalo + SMS điền sẵn + Mã QR Zalo -->
+            <!-- Hộp kết quả 3 kênh chống rớt đơn: Mã đơn riêng + Zalo + SMS điền sẵn + Lịch .ics -->
             <div class="zalo-ready-box" id="bookingSuccessPanel" hidden>
-              <strong style="color:var(--brand-heading);display:block;font-size:1rem;">
-                ✅ Phiếu giữ bàn đã sẵn sàng! Quý khách chọn 1 trong 2 cách gửi cực nhanh bên dưới:
-              </strong>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.45rem;">
+                <strong style="color:var(--brand-heading);font-size:1rem;">
+                  ✅ Phiếu giữ bàn đã sẵn sàng!
+                </strong>
+                <span>Mã đơn: <span class="order-code-badge" id="generatedOrderCode">LH-NEW</span></span>
+              </div>
               <pre id="compiledBookingText"></pre>
               <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
                 <a href="https://zalo.me/0933286133" target="_blank" rel="noopener noreferrer" class="lh-btn lh-btn-pill-groove" id="btnZaloPasteNow">
@@ -813,6 +936,12 @@
                 <button type="button" class="lh-btn lh-btn-outline" id="btnDownloadIcs" title="Lưu lịch hẹn vào Apple Calendar / Google Calendar">📅 Lưu vào Lịch (.ics)</button>
                 <button type="button" class="lh-btn lh-btn-amber" id="btnShowZaloQr">Mã QR Zalo</button>
               </div>
+            </div>
+
+            <!-- Lịch sử Mã Đơn vừa tạo trên thiết bị này -->
+            <div class="recent-orders-box" id="recentOrdersBox" hidden>
+              <strong style="color:var(--brand-heading);">🕒 Mã đơn quý khách vừa tạo gần đây:</strong>
+              <div id="recentOrdersList"></div>
             </div>
           </div>
 
@@ -1039,10 +1168,33 @@
     </div>
   </div>
 
+  <!-- Trợ Lý Bán Hàng AI Lai 2 Tầng (0đ Tầng 1 + Proxy Ẩn Tầng 2) -->
+  <button type="button" class="ai-concierge-trigger" id="aiConciergeTrigger" aria-label="Mở Trợ lý tư vấn Liên Hoa Chay 24/7">
+    <span class="ai-trigger-dot" aria-hidden="true"></span>
+    <span>🪷 Trợ lý Liên Hoa</span>
+  </button>
+
+  <section class="ai-concierge-panel" id="aiConciergePanel" hidden aria-hidden="true" role="dialog" aria-label="Trợ lý tư vấn Liên Hoa Chay">
+    <div class="ai-panel-head">
+      <div>
+        <strong>🪷 Trợ Lý Liên Hoa Chay 24/7</strong>
+        <small>Tư vấn giá Buffet, 08 Mâm cỗ &amp; giữ bàn tức&nbsp;thì</small>
+      </div>
+      <button type="button" class="ai-close-btn" id="btnCloseAiPanel" aria-label="Đóng khung trợ lý">✕</button>
+    </div>
+    <div class="ai-messages-box" id="aiMessagesBox" aria-live="polite"></div>
+    <div class="ai-quick-chips" id="aiQuickChips" aria-label="Câu hỏi thường gặp 1 chạm"></div>
+    <form class="ai-input-form" id="aiChatForm">
+      <input type="text" id="aiChatInput" maxlength="300" placeholder="Hỏi giá Buffet, mâm cỗ, bàn Tầng 2..." aria-label="Nhập câu hỏi cho Trợ lý Liên Hoa">
+      <button type="submit">Gửi</button>
+    </form>
+  </section>
+
   <!-- Thông báo nổi -->
   <div class="toast-zone" id="toastZone" aria-live="polite"></div>
 
-  <script src="./data/site-data.js?v=20261202a" defer></script>
-  <script src="./js/main.js?v=20261202a" defer></script>
+  <script src="./data/site-data.js?v=20261203a" defer></script>
+  <script src="./js/main.js?v=20261203a" defer></script>
+  <script src="./js/sales-engine.js?v=20261203a" defer></script>
 </body>
 </html>

@@ -1656,9 +1656,14 @@
       `);
     });
 
-    // Gửi biểu mẫu Giữ bàn 3 Kênh Chống Rớt Đơn (Không hiển thị giá)
+    // Gửi biểu mẫu Giữ bàn 4 Kênh Doanh Thu (Mã đơn LH-... + Honeypot + GAS Sheets/Telegram + Zalo + SMS)
     $("#smartBookingForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const sales = window.LPN_SALES_ENGINE;
+      if (sales && sales.isHoneypotTripped()) {
+        return;
+      }
+
       const name = $("#bookName")?.value.trim() || "Quý khách";
       const phone = $("#bookPhone")?.value.trim() || "";
       const d = $("#bookDate")?.value || "";
@@ -1666,22 +1671,24 @@
       const guests = $("#bookGuests")?.value || "4 người (Gia đình sum vầy)";
       const zone = $("#bookZone")?.value || "";
       const note = $("#bookNote")?.value.trim() || "";
+      const meta = sales ? sales.buildOrderMeta() : { code: "LH-NEW", channelLabel: "Giữ bàn", extraText: "", address: "" };
 
       const entries = getCartEntries();
+      const itemsSummary = entries
+        .map((x) => `  - ${x.item.name} × ${x.qty} (${formatMeaning(x.item)})`)
+        .join("\n");
       const cartBlock =
         entries.length > 0
-          ? [
-              "📋 Khay thực đơn / Mâm cỗ quan tâm:",
-              ...entries.map((x) => `  - ${x.item.name} × ${x.qty} (${formatMeaning(x.item)})`)
-            ].join("\n")
+          ? `📋 Khay thực đơn / Mâm cỗ quan tâm:\n${itemsSummary}`
           : "📋 Hình thức: Thưởng chay Đảo Suối Sen / Nhờ nhà hàng tư vấn món phù hợp tại quán.";
 
       const msg = [
-        "🪷 GIỮ BÀN THƯỞNG CHAY — LIÊN HOA CHAY HẢI DƯƠNG",
+        `🪷 ĐƠN ${meta.code} — ${meta.channelLabel.toUpperCase()} — LIÊN HOA CHAY HẢI DƯƠNG`,
         `• Quý khách: ${name} (${phone})`,
         `• Thời gian: ${t} ngày ${d}`,
         `• Quy mô đoàn: ${guests}`,
         zone ? `• Không gian: ${zone}` : "",
+        meta.extraText ? `• Chi tiết kênh đặt: ${meta.extraText}` : "",
         note ? `• Lời dặn bếp: ${note}` : "",
         cartBlock
       ]
@@ -1701,7 +1708,23 @@
       }
       if ($("#bookingSuccessPanel")) $("#bookingSuccessPanel").hidden = false;
 
-      if (DATA.bookingWebhookUrl && DATA.bookingWebhookUrl.startsWith("https://")) {
+      if (sales) {
+        sales.onOrderCreated({
+          orderCode: meta.code,
+          channelId: meta.channelId,
+          channelLabel: meta.channelLabel,
+          name,
+          phone,
+          date: d,
+          time: t,
+          guests,
+          zone,
+          zoneOrAddress: meta.address || zone,
+          note: [meta.extraText, note].filter(Boolean).join(" | "),
+          itemsSummary,
+          msg
+        });
+      } else if (DATA.bookingWebhookUrl && DATA.bookingWebhookUrl.startsWith("https://")) {
         fetch(DATA.bookingWebhookUrl, {
           method: "POST",
           mode: "no-cors",
@@ -1710,7 +1733,7 @@
         }).catch(() => {});
       }
 
-      toast("Đã chép phiếu giữ bàn! Bấm Dán trong Zalo hoặc gửi SMS tự điền.");
+      toast(`Đã tạo mã đơn ${meta.code}! Bấm Dán trong Zalo hoặc gửi SMS tự điền.`);
       try {
         window.open(DATA.brand.contact.zaloUrl, "_blank", "noopener,noreferrer");
       } catch {

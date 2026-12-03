@@ -1481,6 +1481,126 @@ window.LIENHOA_SITE_DATA = {
 
   bookingWebhookUrl: "",
 
+  // CẤU HÌNH CHỐT ĐƠN TỰ HÀNH 24/7 (Chỉnh nhanh trong 1 phút)
+  salesConfig: {
+    priceMode: "meaning-only", // "meaning-only" (thanh cao, AI báo giá khi khách hỏi) | "full" (hiện bảng giá & VietQR tự điền số tiền)
+    proxyEndpoint: "", // Dán URL Google Apps Script Web App (scripts/gas_ai_and_order_proxy.gs) hoặc /api/chat
+    earlyBirdRibbon: "🎁 Tri ân đặt sớm: Đặt cỗ/tiệc trước 24h hoặc từ 03 mâm — Hoan hỷ tặng thêm Ấm Trà Hoa Cúc Kim Cương.",
+    maxAiTurnsPerSession: 12,
+    maxAiQuestionChars: 300
+  },
+
+  // BỘ TRI THỨC BÁN HÀNG THẬT 100% TỪ KHO D:\Lienhoa (Nạp cho Trợ lý AI Lai 2 Tầng)
+  aiKnowledge: {
+    welcome: "Xin chào quý khách 🪷 Em là Trợ lý Chăm sóc Thực khách của Nhà Hàng Chay Liên Hoa Hải Dương. Quý khách cần xem bảng giá Buffet / Mâm cỗ thật, tư vấn chọn bàn hay đặt giao món tận nhà, cứ chạm nút bên dưới hoặc nhắn cho em nhé!",
+    quickQuestions: [
+      { id: "q-price-buffet", label: "💰 Bảng giá & Lịch Buffet" },
+      { id: "q-feast-8", label: "🏮 08 gói Mâm Cỗ Rằm" },
+      { id: "q-family", label: "👨‍👩‍👧‍👦 Bàn Gia đình & Bé" },
+      { id: "q-event", label: "💍 Tiệc cưới / VAT công ty" },
+      { id: "q-delivery", label: "🛵 Giao món tận nơi" },
+      { id: "q-pure", label: "🌿 Không Ngũ Vị Tân" }
+    ],
+    intents: [
+      {
+        id: "q-price-buffet",
+        keywords: ["gia", "bao nhieu", "ve", "buffet", "tre em", "lich", "thu may", "ram", "mung 1"],
+        reply: [
+          "Dạ, bảng giá & lịch Đảo Buffet Suối Sen niêm yết tại quầy (đã gồm Quầy Chè 9 vị & Trà thảo mộc, chưa gồm VAT 8%) ạ:",
+          "• Thứ 4, Thứ 7 & Chủ Nhật (35+ món): Người lớn 129.000đ | Trẻ em (1m – dưới 1,3m) 65.000đ.",
+          "• Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL) (40+ món đại tiệc): Người lớn 169.000đ | Trẻ em (1m – dưới 1,3m) 85.000đ.",
+          "• Trẻ dưới 1m đi kèm người lớn: Miễn phí 100%.",
+          "• Thứ 2, 3, 5, 6 (trừ ngày trùng Rằm/Mùng 1): Phục vụ Gọi món nóng & Lẩu củ quả 8 giờ (Lẩu Nấm 249k, Lẩu Thái 229k). Giờ đón khách: Trưa 11:00–13:30 & Tối 18:00–20:30."
+        ].join("\n"),
+        preset: {
+          label: "✨ Giữ bàn Đảo Buffet ngay",
+          funnel: "buffet",
+          itemId: "buffet-hang-ngay",
+          zoneKeyword: "Tầng 1",
+          note: "Nhờ nhà hàng giữ bàn Đảo Buffet Suối Sen."
+        }
+      },
+      {
+        id: "q-feast-8",
+        keywords: ["mam co", "set co", "cung", "gio", "vu lan", "500", "600", "700", "800", "1000", "1100"],
+        reply: [
+          "Dạ, Liên Hoa có trọn bộ 08 gói Mâm Cỗ Chay nấu mới trong ngày (từ 07 đến 11 món thật):",
+          "• 500k (An Lạc – 7 món) • 550k (Thanh Tịnh – 8 món) • 600k (Viên Mãn – 9 món) • 650k (Cúng Rằm Truyền Thống – 9 món).",
+          "• 700k (Đoàn Viên – 10 món) • 750k (Phú Quý có Nấm Hầu Thủ – 10 món) • 800k (Hưng Thịnh có Sushi – 10 món) • 1.000k–1.100k (Đại Yến Tiệc có Thố đồng Mix Sushi & Nấm Hầu Thủ – 11 món).",
+          "🎁 Đặt trước 24h hoặc từ 03 mâm được hoan hỷ tặng thêm Ấm Trà Hoa Cúc Kim Cương tri ân ạ!"
+        ].join("\n"),
+        preset: {
+          label: "🏮 Mở phiếu Đặt Mâm Cỗ Cúng",
+          funnel: "feast",
+          itemId: "set-650",
+          zoneKeyword: "Giao mâm cỗ",
+          note: "Tư vấn đặt Mâm Cỗ Chay Cúng Rằm Truyền Thống."
+        }
+      },
+      {
+        id: "q-family",
+        keywords: ["gia dinh", "ong ba", "nguoi gia", "cao tuoi", "be", "tre nho", "ghe em be"],
+        reply: [
+          "Dạ rất phù hợp luôn ạ! Với đại gia đình có ông bà và trẻ nhỏ, em gợi ý ngồi Sảnh gỗ Tầng 1 phẳng rộng ngay sát Đảo Buffet (không phải leo cầu thang, có sẵn ghế em bé).",
+          "Ông bà dùng Súp kem bí đỏ, Tàu hũ Liên Hoa mềm mịn & Chè dưỡng nhan; các bé mê tít Bánh bao nấm hương tạo hình, Bắp ram chiên cốm & Pizza chay đút lò (bé dưới 1m miễn phí)."
+        ].join("\n"),
+        preset: {
+          label: "💛 Áp dụng bàn Gia đình Tầng 1",
+          funnel: "buffet",
+          itemId: "buffet-tre-em",
+          zoneKeyword: "Tầng 1",
+          note: "Gia đình có ông bà lớn tuổi và trẻ nhỏ, cần bàn Tầng 1 gần Đảo Buffet & chuẩn bị ghế em bé."
+        }
+      },
+      {
+        id: "q-event",
+        keywords: ["tiec cuoi", "hang thuan", "mung tho", "doan", "cong ty", "vat", "hoa don", "doi tac", "tiep khach", "tang 2"],
+        reply: [
+          "Dạ, Nhà hàng nhận đặt Tiệc cưới chay, Lễ hằng thuận, Mừng thọ và Tiếp khách doanh nghiệp từ 10 đến 150+ khách.",
+          "• Tầng 2 có phòng bàn trà vòm trăng riêng tư tiếp đối tác rất lịch sự; đỗ ô tô 4–45 chỗ miễn phí ngay mặt đường Trường Chinh.",
+          "• Hỗ trợ đặt dùng thử mâm trước sự kiện và xuất đầy đủ hóa đơn đỏ (VAT 8%) của Công ty TNHH Liên Hoa Sinh Thái."
+        ].join("\n"),
+        preset: {
+          label: "💍 Mở phiếu Đặt Tiệc / Tiếp Khách",
+          funnel: "event",
+          itemId: "buffet-doan-hoi-nghi",
+          zoneKeyword: "Tầng 2",
+          note: "Đặt bàn tiếp khách / tiệc đoàn, cần tư vấn thực đơn và hóa đơn VAT công ty."
+        }
+      },
+      {
+        id: "q-delivery",
+        keywords: ["giao", "ship", "mang ve", "tan nha", "dat mon", "lau"],
+        reply: [
+          "Dạ có ạ! Nhà hàng nhận nấu nóng và giao tận cửa nội thành TP. Hải Dương tất cả các ngày trong tuần (Lẩu Nấm 249k, Lẩu Thái 229k, món lẻ từ 35k–85k và 08 gói Mâm Cỗ trọn gói).",
+          "Đặt món lẻ / 1–2 mâm ngày thường báo trước 45 phút – 3 giờ; đặt cỗ Rằm/Mùng 1 báo trước 24 giờ để bếp giao nóng đúng giờ lễ ạ."
+        ].join("\n"),
+        preset: {
+          label: "🛵 Mở phiếu Giao Món Tận Nhà",
+          funnel: "delivery",
+          itemId: "lau-nam-lien-hoa",
+          zoneKeyword: "Giao mâm cỗ",
+          note: "Đặt món nóng / lẩu chay giao tận nhà tại TP. Hải Dương."
+        }
+      },
+      {
+        id: "q-pure",
+        keywords: ["ngu vi tan", "hanh toi", "chay truong", "phat tu", "kieng", "mi chinh", "dia chi", "o dau", "do xe"],
+        reply: [
+          "Dạ, bếp Liên Hoa cam kết 100% không mì chính công nghiệp (ninh củ quả 8 giờ) và sẵn sàng nấu riêng KHÔNG NGŨ VỊ TÂN (không hành, tỏi, hẹ, kiệu, nén) cho quý Phật tử ăn chay trường khi dặn trước.",
+          "📍 Địa chỉ: Lô 94.7 Đường Trường Chinh (Đối diện Hoàng Quốc Việt), P. Tứ Minh, TP. Hải Dương (đỗ ô tô thoải mái). Hotline/Zalo Ms. Thạo: 0933.286.133."
+        ].join("\n"),
+        preset: {
+          label: "🌿 Áp dụng ghi chú Không Ngũ Vị Tân",
+          funnel: "buffet",
+          itemId: "",
+          zoneKeyword: "Tầng 1",
+          note: "Ăn chay trường — nhờ bếp chuẩn bị món Không Ngũ Vị Tân (không hành, tỏi)."
+        }
+      }
+    ]
+  },
+
   // Từ điển chuyển ngữ sâu toàn diện Việt – Trung – Anh (0 hiển thị giá — trọn vẹn thông điệp văn hóa)
   i18n: {
     vi: {
