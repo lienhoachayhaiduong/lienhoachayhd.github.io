@@ -3,9 +3,13 @@
  * ============================================================================
  * Phiên bản Tinh Tuyển Nhân Văn (Không hiển thị giá — Tôn vinh Giá Trị & Thông Điệp Ý Nghĩa):
  * - Mỗi món ăn, suất Đảo Buffet và Mâm Cỗ Chay mang một thông điệp dưỡng sinh – an lạc riêng.
- * - Lịch phục vụ chuẩn xác từ thực tế nhà hàng:
- *   + Đảo Buffet Suối Sen (35+ món nóng & Quầy Chè 9 vị): Thứ 4, Thứ 7, Chủ Nhật & Đại lễ Rằm, Mùng 1.
- *   + Thực đơn Gọi món nóng, Lẩu chay ninh củ quả 8 giờ & Đặt mâm cỗ / tiệc đoàn: Phục vụ xuyên suốt tuần.
+ * - Lịch phục vụ & Bảng giá Đảo Buffet Suối Sen chuẩn xác từ cô chủ:
+ *   + Đảo Buffet Suối Sen (35+ món nóng & Quầy Chè 9 vị) mở HẰNG NGÀY trong tuần:
+ *     • Thứ 2 Xanh: 99.000đ / khách
+ *     • Thứ 5 Vui Vẻ (Giảm 20%): 103.000đ / khách (giá gốc 129.000đ)
+ *     • Các ngày trong tuần (T3, T4, T6, T7, Chủ Nhật): 129.000đ / khách
+ *     • Đại lễ Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL) (40+ món thượng phẩm): 159.000đ / khách
+ *   + Thực đơn Gọi món nóng, Lẩu chay ninh củ quả 8 giờ & Đặt 08 mâm cỗ / tiệc đoàn: Phục vụ song song xuyên suốt tuần.
  *   + Giờ đón khách: Buổi trưa 11:00 – 13:30 & Buổi tối 18:00 – 20:30.
  * ============================================================================
  */
@@ -147,9 +151,9 @@ window.LIENHOA_SITE_DATA = {
     {
       id: "journey-buffet",
       icon: "🪷",
-      tag: "Thứ 4, 7, CN • Đại Lễ Rằm & Mùng 1",
+      tag: "Mở Hằng Ngày • Thứ 2 Xanh 99k • T5 -20%",
       title: "Hẹn Hò Thân Tình Bên Đảo Buffet Suối Sen",
-      desc: "Dạo bước quanh đảo suối sen làn sương mát lành với hơn 35–40+ món chay tươi nóng: Phở cuốn, Nem thính, Bắp ram chiên cốm, Nấm rang muối, Bánh bao nấm hương cùng Quầy Chè 9 vị & Trà thảo mộc tự chọn.",
+      desc: "Mở hội hằng ngày với 4 mức ưu đãi: Thứ 2 Xanh 99k, Thứ 5 Vui Vẻ -20% còn 103k, ngày thường 129k & Rằm/Mùng 1 đại tiệc 40+ món 159k — trọn vẹn 06 quầy chay tươi nóng cùng Quầy Chè 9 vị.",
       ctaText: "Khám phá Đảo Buffet Suối Sen",
       actionType: "scroll-target",
       targetSelector: "#buffetShowcaseSection"
@@ -243,35 +247,67 @@ window.LIENHOA_SITE_DATA = {
     }
   ],
 
-  // Phân khu điểm nhấn số 1: Đảo Buffet Suối Sen (Tôn vinh văn hóa thưởng chay thay cho bảng giá)
+  // Phân khu điểm nhấn số 1: Đảo Buffet Suối Sen (Bảng giá 4 mức Buffet chính thức từ cô chủ)
   buffetShowcase: {
-    eyebrow: "Tinh Hoa Đảo Buffet Suối Sen • Trưa 11:00–13:30 & Tối 18:00–20:30",
+    eyebrow: "Bảng Giá Đảo Buffet Suối Sen Hằng Ngày • Trưa 11:00–13:30 & Tối 18:00–20:30",
     title: "Đảo Buffet Suối Sen Khói Sương — Đại Tiệc 35+ Món Chay Tươi Nóng",
-    spiritBannerTitle: "Ăn Bao Nhiêu – Lấy Bấy Nhiêu • Thưởng Chay Hoan Hỷ",
-    spiritBannerPill: "Đi Nhẹ – Nói Khẽ – Cười Duyên",
-    spiritNote: "Mở hội Đảo Buffet vào Thứ 4, Thứ 7, Chủ Nhật hàng tuần & Đại lễ Ngày Rằm, Mùng 1 Âm lịch • Thứ 2, 3, 5, 6 phục vụ Thực đơn Gọi món nóng, Lẩu chay ninh 8 giờ & Đặt mâm cỗ • Trân quý đón chào cả ông bà cao tuổi và các bé nhỏ đi cùng gia đình.",
+    spiritBannerTitle: "Thứ 2 Xanh 99k • Thứ 5 Giảm 20% (103k) • Hằng Ngày 129k • Rằm & Mùng 1: 159k",
+    spiritBannerPill: "Ăn Bao Nhiêu – Lấy Bấy Nhiêu",
+    spiritNote: "Đảo Buffet Suối Sen mở hội TẤT CẢ CÁC NGÀY TRONG TUẦN (Trưa 11:00–13:30 & Tối 18:00–20:30) — Đã gồm Quầy Chè 9 vị & Trà thảo mộc • Đồng thời phục vụ Gọi món nóng, Lẩu củ quả ninh 8 giờ & 08 Mâm cỗ cúng • Bé dưới 1m đi kèm miễn phí 100%.",
     lead: "Tâm điểm của Liên Hoa Chay là đảo suối sen uốn lượn tỏa làn sương thanh mát ngay sảnh Tầng 1 cùng hệ thống nồi giữ nhiệt & quầy Chè 9 vị tự chọn, nơi thực khách thong thả thưởng thức hơn 35–40+ món chay tươi nóng.",
     ticketTiers: [
       {
+        id: "tier-green-monday",
+        themeClass: "tier-green-monday",
+        badge: "🌿 Thứ 2 Hàng Tuần",
+        discountTag: "Thứ 2 Xanh",
+        title: "Thứ 2 Xanh — Ăn Chay An Lành",
+        priceAmount: "99.000đ",
+        priceUnit: "/ khách",
+        meaningText: "Khởi đầu tuần mới thanh nhẹ • Gieo duyên sống xanh",
+        detail: "Ưu đãi đặc biệt mỗi Thứ 2 hàng tuần — trọn vẹn Đảo Buffet Suối Sen 35+ món tươi nóng, bún/phở củ quả ninh 8 giờ, Quầy Chè 9 vị & Trà thảo mộc.",
+        ctaLabel: "+ Giữ bàn Thứ 2 Xanh (99k)",
+        itemId: "buffet-thu-2-xanh"
+      },
+      {
+        id: "tier-happy-thursday",
+        themeClass: "tier-happy-thursday",
+        badge: "🎉 Thứ 5 Hàng Tuần",
+        discountTag: "GIẢM 20%",
+        title: "Thứ 5 Vui Vẻ — Ưu Đãi 20%",
+        priceAmount: "103.000đ",
+        oldPrice: "129.000đ",
+        priceUnit: "/ khách",
+        meaningText: "Hẹn hò đồng nghiệp • Sum vầy gia đình giữa tuần",
+        detail: "Giảm ngay 20% giá vé Buffet hàng tuần vào mỗi Thứ 5 (từ 129k chỉ còn 103k/khách) — thưởng thức không giới hạn 06 quầy chay tươi nóng.",
+        ctaLabel: "+ Giữ bàn Thứ 5 (-20%)",
+        itemId: "buffet-thu-5-vui-ve"
+      },
+      {
         id: "tier-regular-buffet",
-        badge: "Thứ 4 • Thứ 7 • Chủ Nhật hàng tuần",
-        title: "Ngày Hội Đảo Suối Sen Hàng Tuần",
-        meaningText: "Gieo Duyên An Lành • Sum Vầy Gia Đình",
-        detail: "Thưởng thức trọn vẹn hơn 35 món chay tươi nóng tại 06 quầy ẩm thực, bún/phở chan nước củ quả ninh 8 giờ, quầy chè 9 vị & trà thảo mộc ấm áp."
+        themeClass: "tier-weekday-buffet",
+        badge: "🪷 T3 • T4 • T6 • T7 • Chủ Nhật",
+        discountTag: "Mở Hằng Ngày",
+        title: "Buffet Các Ngày Trong Tuần",
+        priceAmount: "129.000đ",
+        priceUnit: "/ khách",
+        meaningText: "Gieo duyên an lành • Trọn vị 35+ món tươi nóng",
+        detail: "Mở hội Đảo Buffet Suối Sen khói sương đều đặn các ngày trong tuần với hơn 35 món chay nấu mới theo ca, Quầy Chè 9 vị & Trà thảo mộc ấm áp.",
+        ctaLabel: "+ Giữ bàn Buffet 129k",
+        itemId: "buffet-hang-ngay"
       },
       {
         id: "tier-lunar-buffet",
-        badge: "Đại Lễ Ngày Rằm (15/ÂL) & Mùng 1 (01/ÂL)",
-        title: "Đại Tiệc Buffet Ngày Sóc Vọng",
-        meaningText: "Thanh Tịnh Thân Tâm • Hướng Thiện",
-        detail: "Thực đơn đại lễ nâng cấp hơn 40 món thượng phẩm đặc sắc (tăng cường Nấm hầu thủ, Thố Mix Sushi & Sashimi chay, Súp dưỡng sinh, Bánh bao nấm hương)."
-      },
-      {
-        id: "tier-alacarte-weekdays",
-        badge: "Thứ 2 • Thứ 3 • Thứ 5 • Thứ 6",
-        title: "Bàn Cơm Thư Thái, Lẩu 8 Giờ & Tiệc Đoàn",
-        meaningText: "Tĩnh Tại Thưởng Vị • Tiếp Khách Chu Toàn",
-        detail: "Không gian yên bình phục vụ các món chế biến nóng tại bàn, Lẩu nấm củ quả ninh chậm 8 giờ, đặt mâm cỗ gia tiên và đón tiếp đoàn khách riêng tư."
+        themeClass: "tier-lunar-feast",
+        badge: "🌕 Ngày 01 & 15 Âm Lịch",
+        discountTag: "Đại Lễ Sóc Vọng",
+        title: "Đại Tiệc Rằm & Mùng 1",
+        priceAmount: "159.000đ",
+        priceUnit: "/ khách",
+        meaningText: "Thanh tịnh thân tâm • Nâng cấp 40+ món thượng phẩm",
+        detail: "Thực đơn đại lễ ngày Rằm & Mùng 1 nâng cấp hơn 40 món đặc sắc (Nấm hầu thủ, Thố Mix Sushi & Sashimi chay, Súp dưỡng sinh, Bánh bao nấm hương).",
+        ctaLabel: "+ Giữ bàn Rằm / Mùng 1",
+        itemId: "buffet-ram-mung-1"
       }
     ],
     rotationNote: "Mỗi món chay trên Đảo Suối Sen đều được bếp trưởng chăm chút luân phiên theo mùa nông sản tươi, để thực khách ghé thăm tuần nào cũng cảm nhận được hương vị thanh mới và tấm lòng hiếu khách.",
@@ -405,29 +441,59 @@ window.LIENHOA_SITE_DATA = {
     { id: "drink", name: "Trà thiền & Quầy chè 9 vị" }
   ],
 
-  // THỰC ĐƠN ĐẦY ĐỦ 44 TUYỆT PHẨM (Thay toàn bộ số tiền bằng Thông Điệp Ý Nghĩa "meaningTag")
+  // THỰC ĐƠN ĐẦY ĐỦ 46 TUYỆT PHẨM & SUẤT BUFFET
   menu: [
-    // --- 1. TRẢI NGHIỆM ĐẢO BUFFET SUỐI SEN (4 lựa chọn giữ chỗ ý nghĩa) ---
+    // --- 1. TRẢI NGHIỆM ĐẢO BUFFET SUỐI SEN (Các gói giữ chỗ chính thức) ---
+    {
+      id: "buffet-thu-2-xanh",
+      category: "buffet",
+      name: "Suất Buffet Thứ 2 Xanh — 99.000đ / Khách (35+ Món)",
+      meaningTag: "Thứ 2 Xanh • 99k",
+      inBuffet: true,
+      badge: "Ưu đãi Thứ 2 Xanh",
+      suitability: "Mỗi Thứ 2 hàng tuần (Trưa & Tối)",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
+      image: "./assets/images/buffet/buffet-34.webp",
+      imageFallback: "./assets/images/buffet/buffet-34.jpg",
+      ingredients: "Trọn vẹn 35+ món chay tươi nóng trên Đảo Suối Sen: Gỏi cuốn sắc màu, Phở cuốn, Nem thính, Bắp ram chiên cốm, Bánh bao nấm hương, Nấm kho tiêu xanh, Sườn chua ngọt, Canh măng/Canh chuối đậu cùng Quầy Chè 9 vị & Trà thảo mộc.",
+      desc: "Chương trình Thứ 2 Xanh (Green Monday) giúp quý khách khởi đầu tuần mới nhẹ nhàng, thanh lọc thân tâm với mức tri ân 99.000đ / khách.",
+      healthNote: "Ăn chay mỗi đầu tuần giúp giảm tải tiêu hóa, bổ sung chất xơ và năng lượng tươi mới suốt cả tuần."
+    },
+    {
+      id: "buffet-thu-5-vui-ve",
+      category: "buffet",
+      name: "Suất Buffet Thứ 5 Vui Vẻ Giảm 20% — 103.000đ / Khách",
+      meaningTag: "Thứ 5 Vui Vẻ • 103k",
+      inBuffet: true,
+      badge: "Giảm 20% mỗi Thứ 5",
+      suitability: "Mỗi Thứ 5 hàng tuần (giá gốc 129k)",
+      tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
+      image: "./assets/images/buffet/buffet-40.webp",
+      imageFallback: "./assets/images/buffet/buffet-40.jpg",
+      ingredients: "Thưởng thức không giới hạn 35+ món nóng & lạnh tại 06 quầy Buffet Suối Sen cùng bún/phở ninh 8 giờ, Quầy Chè 9 vị & Trà thảo mộc.",
+      desc: "Ngày hội Thứ 5 Vui Vẻ giảm ngay 20% giá vé Buffet (từ 129.000đ chỉ còn 103.000đ / khách) — hẹn hò đồng nghiệp và sum họp gia đình giữa tuần thật trọn vẹn.",
+      healthNote: "Cân bằng dinh dưỡng thuần thực vật giàu vitamin và khoáng chất giữa tuần làm việc bận rộn."
+    },
     {
       id: "buffet-hang-ngay",
       category: "buffet",
-      name: "Suất Thưởng Chay Đảo Buffet — Thứ 4, Thứ 7 & Chủ Nhật (35+ Món)",
-      meaningTag: "Thưởng chay hoan hỷ",
+      name: "Suất Thưởng Chay Đảo Buffet Các Ngày Trong Tuần — 129.000đ / Khách (35+ Món)",
+      meaningTag: "Buffet hằng ngày • 129k",
       inBuffet: true,
       badge: "Tâm điểm yêu thích",
-      suitability: "Thứ 4, Thứ 7 & Chủ Nhật (Trưa & Tối)",
+      suitability: "Các ngày trong tuần (Trưa & Tối)",
       tasteTags: ["vip-host", "creative-fun", "elder-kids", "clean-zen"],
       image: "./assets/images/buffet/buffet-01.webp",
       imageFallback: "./assets/images/buffet/buffet-01.jpg",
       ingredients: "Thưởng thức không giới hạn 35+ món nóng & lạnh trên Đảo Suối Sen: Gỏi cuốn sắc màu, Phở cuốn, Nem thính, Bắp ram chiên cốm, Bánh bao nấm hương, Nấm kho tiêu xanh, Sườn chua ngọt, Bò kho, Canh măng/Canh chuối đậu cùng Quầy Chè 9 vị & Trà thảo mộc.",
-      desc: "Hành trình ẩm thực an lành giữa làn sương sen thanh mát mỗi Thứ 4, Thứ 7 & Chủ Nhật hàng tuần — nơi mọi thành viên gia đình tự do thưởng thức theo tinh thần “Ăn bao nhiêu – Lấy bấy nhiêu”.",
+      desc: "Hành trình ẩm thực an lành giữa làn sương sen thanh mát các ngày trong tuần (129.000đ / khách) — nơi mọi thành viên gia đình tự do thưởng thức theo tinh thần “Ăn bao nhiêu – Lấy bấy nhiêu”.",
       healthNote: "Cân bằng trọn vẹn 4 nhóm dưỡng chất thực vật từ rau xanh, củ quả, các loại hạt và nấm tươi trong ngày."
     },
     {
       id: "buffet-tre-em",
       category: "buffet",
       name: "Suất Buffet Gieo Mầm Xanh Cho Bé Đi Cùng Gia Đình",
-      meaningTag: "Ươm mầm thiện lành",
+      meaningTag: "Bé < 1m miễn phí",
       inBuffet: true,
       badge: "Dành tặng tuổi thơ",
       suitability: "Thân thiện cho trẻ nhỏ • Có ghế em bé",
@@ -435,14 +501,14 @@ window.LIENHOA_SITE_DATA = {
       image: "./assets/images/buffet/buffet-89.webp",
       imageFallback: "./assets/images/buffet/buffet-89.jpg",
       ingredients: "Đầy đủ các món các bé mê tít trên Đảo Buffet: Bánh bao nấm hương hấp xốp mềm, Bắp ram chiên cốm giòn ngọt, Sushi cơm cuộn ngũ sắc, Pizza chay đút lò, Súp kem bí đỏ, Chè cốm hạt sen & Thạch hoa đậu biếc.",
-      desc: "Nuôi dưỡng tình yêu thiên nhiên và thói quen ăn rau củ lành mạnh cho trẻ thơ trong không khí sum vầy ấm áp bên ông bà, cha mẹ (các bé nhỏ dưới 1m đi kèm được nhà hàng hoan hỷ đón miễn phí).",
+      desc: "Nuôi dưỡng tình yêu thiên nhiên và thói quen ăn rau củ lành mạnh cho trẻ thơ trong không khí sum vầy ấm áp bên ông bà, cha mẹ (các bé nhỏ dưới 1m đi kèm được nhà hàng hoan hỷ đón miễn phí 100%).",
       healthNote: "Thực phẩm hấp và chiên ráo dầu từ rau củ tự nhiên, không phẩm màu công nghiệp, êm dịu cho hệ tiêu hóa của trẻ."
     },
     {
       id: "buffet-ram-mung-1",
       category: "buffet",
-      name: "Đại Tiệc Buffet Ngày Rằm & Mùng 1 Âm Lịch (40+ Món)",
-      meaningTag: "Thanh tịnh Sóc Vọng",
+      name: "Đại Tiệc Buffet Ngày Rằm & Mùng 1 Âm Lịch — 159.000đ / Khách (40+ Món)",
+      meaningTag: "Đại tiệc Sóc Vọng • 159k",
       inBuffet: true,
       badge: "Đại lễ đầu & giữa tháng",
       suitability: "Ngày 01 & 15 Âm lịch hàng tháng",
@@ -450,7 +516,7 @@ window.LIENHOA_SITE_DATA = {
       image: "./assets/images/buffet/buffet-92.webp",
       imageFallback: "./assets/images/buffet/buffet-92.jpg",
       ingredients: "Thực đơn đại tiệc 40+ món đặc biệt ngày Sóc Vọng: tăng cường Nấm hầu thủ xào sả ớt / sốt tiêu đen, Thố Mix Sushi & Sashimi chay, Súp nấm đông trùng tuyết nhĩ, Giò bò chay, Bánh bao nấm hương cùng trọn bộ Quầy Chè 9 món.",
-      desc: "Mỗi dịp Mùng 1 khởi đầu tháng mới và Ngày Rằm trăng tròn viên mãn, Đảo Suối Sen mở hội 40+ món chay tinh tuyển để quý khách cùng người thân gieo duyên lành, tĩnh tâm hướng thiện.",
+      desc: "Mỗi dịp Mùng 1 khởi đầu tháng mới và Ngày Rằm trăng tròn viên mãn, Đảo Suối Sen mở hội 40+ món chay tinh tuyển (159.000đ / khách) để quý khách cùng người thân gieo duyên lành, tĩnh tâm hướng thiện.",
       healthNote: "Các món nấm quý như nấm hầu thủ và đông trùng hạ thảo giúp bồi bổ nguyên khí, thanh lọc thân tâm ngày lễ chay."
     },
     {
@@ -1388,7 +1454,7 @@ window.LIENHOA_SITE_DATA = {
     {
       name: "Gia đình chị Mai Lan",
       role: "Khách thân thiết cuối tuần & Đặt cỗ Rằm tại Hải Dương",
-      quote: "Thứ 4 và cuối tuần đưa ông bà cùng hai bé ra thưởng thức Đảo Buffet Suối Sen, cả nhà ai cũng vui. Các bé mê tít Bánh bao nấm hương với Bắp ram chiên cốm, ông bà thì ưng súp bí đỏ và quầy chè 9 vị thanh ngọt.",
+      quote: "Cuối tuần đưa ông bà cùng hai bé ra thưởng thức Đảo Buffet Suối Sen, cả nhà ai cũng vui. Đặc biệt Thứ 2 Xanh chỉ 99k và Thứ 5 được giảm 20% nữa nên nhóm đồng nghiệp mình tuần nào cũng hẹn nhau qua Liên Hoa.",
       rating: 5
     }
   ],
@@ -1404,8 +1470,8 @@ window.LIENHOA_SITE_DATA = {
       imageFallback: "./assets/images/space/space-07.jpg",
       content: [
         "Khi đi dùng bữa cùng đại gia đình ba thế hệ tại Hải Dương, một nhà hàng lý tưởng cần dung hòa được cả ba yếu tố: món ăn mềm ấm thanh lành cho ông bà, hương vị phong phú sinh động cho các bạn trẻ & trẻ nhỏ, cùng lối đi tầng 1 bằng phẳng và chỗ đỗ xe thuận tiện.",
-        "Tọa lạc tại Lô 94.7 đường Trường Chinh (phường Tứ Minh), Nhà hàng Chay Liên Hoa mở hội Đảo Buffet Suối Sen vào mỗi Thứ 4, Thứ 7, Chủ Nhật hàng tuần và nâng cấp lên Đại Tiệc 40+ món vào ngày Rằm, Mùng 1 Âm lịch.",
-        "Vào các ngày Thứ 2, Thứ 3, Thứ 5 và Thứ 6, thực khách yêu thích sự tĩnh lặng có thể thong thả thưởng thức thực đơn Gọi món nóng tại bàn, Lẩu nấm ninh củ quả 8 giờ và trà đạo nơi Tầng 2."
+        "Tọa lạc tại Lô 94.7 đường Trường Chinh (phường Tứ Minh), Nhà hàng Chay Liên Hoa mở hội Đảo Buffet Suối Sen tất cả các ngày trong tuần với nhiều mức tri ân: Thứ 2 Xanh 99.000đ, Thứ 5 Vui Vẻ giảm 20% còn 103.000đ, các ngày khác trong tuần 129.000đ và Đại Tiệc Rằm/Mùng 1 là 159.000đ.",
+        "Song song với Đảo Buffet, thực khách yêu thích sự tĩnh lặng có thể gọi món nóng tại bàn, Lẩu nấm ninh củ quả 8 giờ và trà đạo nơi phòng trà vòm trăng Tầng 2."
       ]
     },
     {
@@ -1454,8 +1520,8 @@ window.LIENHOA_SITE_DATA = {
 
   faqs: [
     {
-      q: "Lịch phục vụ Đảo Buffet Suối Sen và Thực đơn gọi món trong tuần như thế nào?",
-      a: "Đảo Buffet Suối Sen (35+ món nóng & Quầy Chè 9 vị) mở phục vụ đều đặn vào Thứ 4, Thứ 7 & Chủ Nhật hàng tuần; riêng ngày Rằm (15 Âm lịch) và Mùng 1 đầu tháng nâng cấp lên Đại Tiệc Buffet 40+ món đặc sắc. Vào các ngày Thứ 2, Thứ 3, Thứ 5 & Thứ 6 (trừ ngày trùng Rằm/Mùng 1), nhà hàng phục vụ Thực đơn Gọi món nóng tại bàn, Lẩu chay ninh củ quả 8 giờ và Đặt mâm cỗ / tiệc đoàn. Giờ mở cửa cả tuần: Trưa 11:00 – 13:30 & Tối 18:00 – 20:30."
+      q: "Lịch phục vụ và bảng giá Đảo Buffet Suối Sen trong tuần như thế nào?",
+      a: "Đảo Buffet Suối Sen (35+ món nóng & Quầy Chè 9 vị) mở phục vụ TẤT CẢ CÁC NGÀY TRONG TUẦN (Trưa 11:00–13:30 & Tối 18:00–20:30): Thứ 2 Xanh chỉ 99.000đ/khách; Thứ 5 Vui Vẻ giảm 20% còn 103.000đ/khách; các ngày trong tuần (T3, T4, T6, T7, Chủ Nhật) là 129.000đ/khách; riêng Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL) đại tiệc 40+ món là 159.000đ/khách. Đồng thời quán vẫn phục vụ Thực đơn Gọi món nóng, Lẩu củ quả 8 giờ & Đặt 08 mâm cỗ."
     },
     {
       q: "Làm sao để nhận tư vấn chi tiết về ưu đãi đoàn, trẻ em đi cùng hoặc đặt mâm cỗ?",
@@ -1483,16 +1549,16 @@ window.LIENHOA_SITE_DATA = {
 
   // CẤU HÌNH CHỐT ĐƠN TỰ HÀNH 24/7 (Chỉnh nhanh trong 1 phút)
   salesConfig: {
-    priceMode: "meaning-only", // "meaning-only" (thanh cao, AI báo giá khi khách hỏi) | "full" (hiện bảng giá & VietQR tự điền số tiền)
+    priceMode: "buffet-official", // "buffet-official" (hiện bảng giá 4 mức Buffet chính thức từ cô chủ, giữ thông điệp thanh cao cho món lẻ/mâm cỗ)
     proxyEndpoint: "", // Dán URL Google Apps Script Web App (scripts/gas_ai_and_order_proxy.gs) hoặc /api/chat
     earlyBirdRibbon: "🎁 Tri ân đặt sớm: Đặt cỗ/tiệc trước 24h hoặc từ 03 mâm — Hoan hỷ tặng thêm Ấm Trà Hoa Cúc Kim Cương.",
     maxAiTurnsPerSession: 12,
     maxAiQuestionChars: 300
   },
 
-  // BỘ TRI THỨC BÁN HÀNG THẬT 100% TỪ KHO D:\Lienhoa (Nạp cho Trợ lý AI Lai 2 Tầng)
+  // BỘ TRI THỨC BÁN HÀNG THẬT 100% TỪ CÔ CHỦ & KHO D:\Lienhoa (Nạp cho Trợ lý AI Lai 2 Tầng)
   aiKnowledge: {
-    welcome: "Xin chào quý khách 🪷 Em là Trợ lý Chăm sóc Thực khách của Nhà Hàng Chay Liên Hoa Hải Dương. Quý khách cần xem bảng giá Buffet / Mâm cỗ thật, tư vấn chọn bàn hay đặt giao món tận nhà, cứ chạm nút bên dưới hoặc nhắn cho em nhé!",
+    welcome: "Xin chào quý khách 🪷 Em là Trợ lý Chăm sóc Thực khách của Nhà Hàng Chay Liên Hoa Hải Dương. Đảo Buffet Suối Sen mở hằng ngày: Thứ 2 Xanh 99k • Thứ 5 giảm 20% còn 103k • Ngày thường 129k • Rằm & Mùng 1: 159k! Quý khách cần tư vấn thêm cứ chạm nút bên dưới nhé.",
     quickQuestions: [
       { id: "q-price-buffet", label: "💰 Bảng giá & Lịch Buffet" },
       { id: "q-feast-8", label: "🏮 08 gói Mâm Cỗ Rằm" },
@@ -1504,13 +1570,14 @@ window.LIENHOA_SITE_DATA = {
     intents: [
       {
         id: "q-price-buffet",
-        keywords: ["gia", "bao nhieu", "ve", "buffet", "tre em", "lich", "thu may", "ram", "mung 1"],
+        keywords: ["gia", "bao nhieu", "ve", "buffet", "tre em", "lich", "thu may", "ram", "mung 1", "thu 2", "thu 5", "giam 20", "99k", "103k", "129k", "159k"],
         reply: [
-          "Dạ, bảng giá & lịch Đảo Buffet Suối Sen niêm yết tại quầy (đã gồm Quầy Chè 9 vị & Trà thảo mộc, chưa gồm VAT 8%) ạ:",
-          "• Thứ 4, Thứ 7 & Chủ Nhật (35+ món): Người lớn 129.000đ | Trẻ em (1m – dưới 1,3m) 65.000đ.",
-          "• Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL) (40+ món đại tiệc): Người lớn 169.000đ | Trẻ em (1m – dưới 1,3m) 85.000đ.",
-          "• Trẻ dưới 1m đi kèm người lớn: Miễn phí 100%.",
-          "• Thứ 2, 3, 5, 6 (trừ ngày trùng Rằm/Mùng 1): Phục vụ Gọi món nóng & Lẩu củ quả 8 giờ (Lẩu Nấm 249k, Lẩu Thái 229k). Giờ đón khách: Trưa 11:00–13:30 & Tối 18:00–20:30."
+          "Dạ, bảng giá chính thức từ cô chủ tại Đảo Buffet Suối Sen (đã gồm Quầy Chè 9 vị & Trà thảo mộc, chưa gồm VAT 8%) ạ:",
+          "• Thứ 2 Xanh (Green Monday): 99.000đ / khách.",
+          "• Thứ 5 Vui Vẻ (Giảm 20%): 103.000đ / khách (giá gốc 129.000đ).",
+          "• Các ngày trong tuần (Thứ 3, 4, 6, 7 & Chủ Nhật — 35+ món): 129.000đ / khách.",
+          "• Ngày Rằm (15 ÂL) & Mùng 1 (01 ÂL) (40+ món đại tiệc): 159.000đ / khách.",
+          "• Trẻ dưới 1m đi kèm người lớn: Miễn phí 100%. Giờ mở cửa hằng ngày: Trưa 11:00–13:30 & Tối 18:00–20:30 (phục vụ song song Gọi món nóng, Lẩu củ quả 8 giờ & 08 Mâm cỗ)."
         ].join("\n"),
         preset: {
           label: "✨ Giữ bàn Đảo Buffet ngay",
@@ -1615,7 +1682,7 @@ window.LIENHOA_SITE_DATA = {
       heroLine1: "Đảo Buffet Chay Suối Sen",
       heroLine2: "Thưởng Thức 35+ Món Tươi Nóng,",
       heroLine3: "Nuôi Dưỡng Thân Khỏe – Tâm An.",
-      heroSub: "Chốn dừng chân an yên tại Lô 94.7 đại lộ Trường Chinh (P. Tứ Minh, TP. Hải Dương) — nơi hội tụ Đảo Buffet Suối Sen khói sương thanh mát (Thứ 4, 7, CN & Rằm, Mùng 1), nồi nước dùng củ quả ninh chậm 8 giờ, phòng trà Tầng 2 tĩnh lặng và 08 thực đơn Mâm cỗ – Tiệc cưới chay trọn vẹn hiếu kính.",
+      heroSub: "Chốn dừng chân an yên tại Lô 94.7 đại lộ Trường Chinh (P. Tứ Minh, TP. Hải Dương) — Đảo Buffet Suối Sen mở hằng ngày với ưu đãi Thứ 2 Xanh 99k, Thứ 5 giảm 20% (103k), ngày thường 129k & Rằm/Mùng 1 đại tiệc 159k; cùng phòng trà Tầng 2 tĩnh lặng và 08 thực đơn Mâm cỗ – Tiệc cưới chay.",
       heroCtaBuffet: "Giữ bàn thưởng chay ngay",
       heroCtaExplore: "Khám phá 06 quầy Buffet",
       heroFilm: "Xem phim quán",
@@ -1655,7 +1722,7 @@ window.LIENHOA_SITE_DATA = {
       heroLine1: "莲花雾泉素食自助岛",
       heroLine2: "畅享 35+ 道现做热素菜，",
       heroLine3: "滋养身心 · 清净欢喜。",
-      heroSub: "坐落于海阳市长征大道 94.7 号（四明坊，近大安与 VSIP 工业园）— 周三、周六、周日及农历初一、十五开启雾泉纯素自助盛会；平日供应八小时慢熬蔬果火锅与现炒招牌素菜，二楼设静谧茶席包间，承接 08 款传统素食宴席（支持无五辛定制与公司发票）。",
+      heroSub: "坐落于海阳市长征大道 94.7 号（四明坊）— 雾泉纯素自助餐每日开放：绿色星期一 99k，欢喜星期四八折 103k，平日 129k，农历初一及十五盛宴 159k；另设二楼静谧茶室及 08 款素食宴席（支持无五辛与公司发票）。",
       heroCtaBuffet: "立即预订雅座",
       heroCtaExplore: "探索 06 大素食餐台",
       heroFilm: "观看餐厅实景",
@@ -1695,7 +1762,7 @@ window.LIENHOA_SITE_DATA = {
       heroLine1: "Misty Lotus Vegan Buffet",
       heroLine2: "Savor 35+ Fresh Daily Dishes,",
       heroLine3: "Nourish Body – Calm Mind.",
-      heroSub: "A serene culinary sanctuary at Lot 94.7 Truong Chinh Blvd, Tu Minh Ward, Hai Duong City — featuring our Misty Lotus Buffet (Wed, Sat, Sun & Lunar 1st/15th), 8-hour slow-simmered botanical broths, tranquil 2nd-floor tea rooms, and 08 auspicious vegan banquet menus.",
+      heroSub: "A serene plant-based sanctuary at Lot 94.7 Truong Chinh Blvd, Tu Minh Ward, Hai Duong City — Daily Misty Lotus Buffet (Green Monday 99k, Happy Thursday 20% off 103k, Weekdays 129k, Lunar 1st & 15th Grand Feast 159k), tranquil 2nd-floor tea rooms, and 08 vegan banquet menus.",
       heroCtaBuffet: "Reserve Your Table",
       heroCtaExplore: "Explore 6 Buffet Stations",
       heroFilm: "Watch Film",

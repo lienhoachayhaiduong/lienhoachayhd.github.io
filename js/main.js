@@ -196,11 +196,12 @@
     const dd = dateObj.getDate();
     const mm = dateObj.getMonth() + 1;
     const yy = dateObj.getFullYear();
-    const dow = dateObj.getDay(); // 0=CN, 3=Thứ 4, 6=Thứ 7
+    const dow = dateObj.getDay(); // 0=CN, 1=Thứ 2, 4=Thứ 5
     const lunar = solarToLunarVi(dd, mm, yy, 7);
     const dowNames = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
     const dowLabel = dowNames[dow];
 
+    // Ưu tiên Đại lễ Rằm & Mùng 1 trước nếu trùng Thứ 2 hoặc Thứ 5
     if (lunar.day === 1 || lunar.day === 15) {
       const occ = lunar.day === 1 ? "Mùng 1 đầu tháng" : `Rằm tháng ${lunar.month}`;
       return {
@@ -208,26 +209,36 @@
         dowLabel,
         lunar,
         ticketId: "buffet-ram-mung-1",
-        summaryHtml: `🌕 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Đại lễ ${occ}):</strong> Ngày hội <strong>Đại Tiệc Đảo Buffet Suối Sen 40+ món thượng phẩm</strong> — Thanh tịnh thân tâm, trọn lòng hướng thiện (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
+        summaryHtml: `🌕 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Đại lễ ${occ}):</strong> Đảo Buffet Suối Sen 40+ món thượng phẩm — <strong>159.000đ / khách</strong> (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
       };
     }
 
-    if (dow === 3 || dow === 6 || dow === 0) {
+    if (dow === 1) {
       return {
-        mode: "regular-buffet",
+        mode: "green-monday",
         dowLabel,
         lunar,
-        ticketId: "buffet-hang-ngay",
-        summaryHtml: `🪷 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Ngày Hội Đảo Suối Sen):</strong> Phục vụ <strong>Đảo Buffet Chay 35+ món tươi nóng &amp; Quầy Chè 9 vị</strong> — Gieo duyên an lành cùng gia đình (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
+        ticketId: "buffet-thu-2-xanh",
+        summaryHtml: `🌿 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Thứ 2 Xanh):</strong> Ưu đãi đặc biệt Đảo Buffet Suối Sen 35+ món — chỉ <strong>99.000đ / khách</strong> (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
+      };
+    }
+
+    if (dow === 4) {
+      return {
+        mode: "happy-thursday",
+        dowLabel,
+        lunar,
+        ticketId: "buffet-thu-5-vui-ve",
+        summaryHtml: `🎉 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Thứ 5 Vui Vẻ Giảm 20%):</strong> Đảo Buffet Suối Sen 35+ món giảm 20% từ 129k chỉ còn <strong>103.000đ / khách</strong> (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
       };
     }
 
     return {
-      mode: "alacarte",
+      mode: "regular-buffet",
       dowLabel,
       lunar,
-      ticketId: "buffet-doan-hoi-nghi",
-      summaryHtml: `🍲 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Ngày Bàn Cơm Thư Thái):</strong> Phục vụ <strong>Thực đơn Gọi món nóng tại bàn, Lẩu chay ninh củ quả 8 giờ &amp; Đặt mâm cỗ / tiệc đoàn</strong> <em>(Đảo Buffet mở hội vào Thứ 4, Thứ 7, Chủ Nhật &amp; Rằm, Mùng 1)</em>.`
+      ticketId: "buffet-hang-ngay",
+      summaryHtml: `🪷 <strong>${dowLabel} (${lunar.day}/${lunar.month} Âm lịch — Buffet Các Ngày Trong Tuần):</strong> Phục vụ Đảo Buffet Suối Sen 35+ món &amp; Quầy Chè 9 vị — <strong>129.000đ / khách</strong> (Trưa 11:00–13:30 &amp; Tối 18:00–20:30).`
     };
   }
 
@@ -242,12 +253,14 @@
       let msg = "";
       if (info.mode === "lunar-buffet") {
         const occasion = lunar.day === 1 ? "Mùng 1 đầu tháng" : "Ngày Rằm tháng " + lunar.month;
-        msg = `🌕 <strong>Hôm nay đại lễ ${occasion} Âm lịch!</strong> Đảo Buffet Suối Sen hân hoan đón khách với 40+ món chay thanh tịnh — Chúc quý khách một ngày thật nhiều bình an!`;
-      } else if (info.mode === "regular-buffet") {
-        msg = `🪷 <strong>Hôm nay ${info.dowLabel} (${lunar.day}/${lunar.month} ÂL) mở hội Đảo Buffet Suối Sen 35+ món!</strong> “Đi nhẹ – Nói khẽ – Cười duyên • Ăn bao nhiêu – Lấy bấy nhiêu”.`;
+        msg = `🌕 <strong>Hôm nay đại lễ ${occasion} Âm lịch!</strong> Đảo Buffet Suối Sen 40+ món thượng phẩm: <strong>159.000đ / khách</strong> — Kính chúc quý khách thân khỏe tâm an!`;
+      } else if (info.mode === "green-monday") {
+        msg = `🌿 <strong>Hôm nay Thứ 2 Xanh (${lunar.day}/${lunar.month} ÂL)!</strong> Đảo Buffet Suối Sen ưu đãi đặc biệt chỉ <strong>99.000đ / khách</strong> • Mở cửa Trưa 11:00 &amp; Tối 18:00.`;
+      } else if (info.mode === "happy-thursday") {
+        msg = `🎉 <strong>Hôm nay Thứ 5 Vui Vẻ (${lunar.day}/${lunar.month} ÂL)!</strong> Giảm 20% vé Buffet chỉ còn <strong>103.000đ / khách</strong> (giá gốc 129k) • Mời anh chị ghé Liên Hoa!`;
       } else if (lunar.day < 15) {
         const left = 15 - lunar.day;
-        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${left} ngày tới Rằm tháng ${lunar.month}): Thưởng thức <strong>Lẩu củ quả 8 giờ &amp; Đặt sớm Mâm cỗ cúng Rằm</strong> giao nóng đúng giờ.`;
+        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${left} ngày tới Rằm 159k): Đảo Buffet Suối Sen <strong>129k/khách</strong> • Thứ 2 Xanh 99k • T5 -20% (103k).`;
       } else {
         let daysToNextM1 = 1;
         for (let step = 1; step <= 16; step++) {
@@ -258,7 +271,7 @@
             break;
           }
         }
-        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${daysToNextM1} ngày tới Mùng 1): Phục vụ <strong>Gọi món, Lẩu chay &amp; Đặt cỗ</strong> • Đảo Buffet đón khách mỗi <strong>T4, T7, CN &amp; Rằm/M1</strong>.`;
+        msg = `🪷 Hôm nay ${info.dowLabel} (<strong>${lunar.day}/${lunar.month} ÂL</strong> — Còn ${daysToNextM1} ngày tới Mùng 1: 159k): Đảo Buffet Suối Sen <strong>129k/khách</strong> • Thứ 2 Xanh 99k • T5 -20% (103k).`;
       }
       el.innerHTML = msg;
     } catch {
@@ -685,7 +698,7 @@
         </div>
         <div class="hma-info">
           <strong>Đảo Buffet Suối Sen 35+ Món Tươi Nóng</strong>
-          <span>Thứ 4, 7, CN &amp; Rằm, Mùng 1 • Đi nhẹ – Nói khẽ – Cười duyên</span>
+          <span>Thứ 2 Xanh 99k • T5 -20% (103k) • Ngày thường 129k • Rằm/M1: 159k</span>
         </div>
       `;
     }
@@ -745,11 +758,30 @@
         tiersGrid.innerHTML = bf.ticketTiers
           .map(
             (t) => `
-            <article class="buffet-tier-card">
-              <span class="buffet-tier-badge">${esc(t.badge)}</span>
+            <article class="buffet-tier-card ${esc(t.themeClass || "")}">
+              <div class="buffet-tier-top-row">
+                <span class="buffet-tier-badge">${esc(t.badge)}</span>
+                ${t.discountTag ? `<span class="buffet-tier-discount">${esc(t.discountTag)}</span>` : ""}
+              </div>
               <h3 class="balance-text">${balanceVi(t.title)}</h3>
-              <strong class="buffet-tier-price">✨ ${esc(t.meaningText || t.priceText || "Ăn An Lành – Sống Hạnh Phúc")}</strong>
+              ${
+                t.priceAmount
+                  ? `<div class="buffet-tier-price-row">
+                      <strong class="buffet-tier-amount">${esc(t.priceAmount)}</strong>
+                      ${t.oldPrice ? `<span class="buffet-tier-old-price">${esc(t.oldPrice)}</span>` : ""}
+                      <span class="buffet-tier-unit">${esc(t.priceUnit || "/ khách")}</span>
+                    </div>`
+                  : ""
+              }
+              <span class="buffet-tier-meaning">✨ ${esc(t.meaningText || t.priceText || "Ăn An Lành – Sống Hạnh Phúc")}</span>
               <p>${esc(t.detail)}</p>
+              ${
+                t.itemId
+                  ? `<div class="buffet-tier-cta">
+                      <button type="button" class="buffet-tier-btn" data-add-item="${esc(t.itemId)}" data-scroll-booking="true">${esc(t.ctaLabel || "+ Giữ bàn ngay")}</button>
+                    </div>`
+                  : ""
+              }
             </article>
           `
           )
@@ -1309,7 +1341,7 @@
         : `
           <tr>
             <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">1</td>
-            <td style="padding:9px;border:1px solid #cce2c9;"><strong>Đảo Buffet Suối Sen Khói Sương (35–40+ Món Chay Tươi Nóng)</strong><br><span style="font-size:12px;color:#444;">Phục vụ Thứ 4, Thứ 7, Chủ Nhật &amp; Đại lễ Ngày Rằm, Mùng 1 Âm lịch</span></td>
+            <td style="padding:9px;border:1px solid #cce2c9;"><strong>Đảo Buffet Suối Sen Khói Sương (35–40+ Món Chay Tươi Nóng)</strong><br><span style="font-size:12px;color:#444;">Mở hằng ngày: Thứ 2 Xanh 99k • Thứ 5 -20% (103k) • Ngày thường 129k • Rằm &amp; Mùng 1: 159k</span></td>
             <td style="padding:9px;border:1px solid #cce2c9;text-align:center;">—</td>
             <td style="padding:9px;border:1px solid #cce2c9;color:#145A1B;font-weight:600;">✨ Ăn Bao Nhiêu – Lấy Bấy Nhiêu</td>
           </tr>
@@ -1777,10 +1809,13 @@
 
     // Ủy quyền click toàn trang
     document.addEventListener("click", (e) => {
-      // Chọn nhanh suất Buffet / Tiếp khách từ nút quick-pack
+      // Chọn nhanh suất Buffet / Tiếp khách từ nút quick-pack hoặc Bảng giá 4 mức Buffet
       const quickItemBtn = e.target.closest("[data-add-item]");
       if (quickItemBtn) {
         addToCart(quickItemBtn.dataset.addItem, false);
+        if (quickItemBtn.dataset.scrollBooking === "true") {
+          $("#bookingSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         return;
       }
 
